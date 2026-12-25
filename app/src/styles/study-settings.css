@@ -1,0 +1,75 @@
+/* 我的 · 考试计划、学习路线、外观补充设置 */
+.plan-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.plan-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.plan-date input,
+.plan-select {
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--ink);
+  font: 500 14px/1 var(--sans);
+  color-scheme: inherit;
+}
+.plan-small {
+  height: 38px;
+  padding: 0 14px;
+  font-size: 13.5px;
+}
+.plan-band {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  overflow: hidden;
+}
+.plan-band button {
+  width: 38px;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 16px;
+  cursor: pointer;
+}
+.plan-band button:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+.plan-band b {
+  min-width: 40px;
+  text-align: center;
+  font: 600 15px/1 var(--mono);
+}
+.plan-note {
+  margin: -4px 0 10px;
+}
+.plan-volume {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.plan-volume input {
+  width: 140px;
+  accent-color: var(--terra);
+}
+.plan-guides {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}

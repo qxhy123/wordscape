@@ -1,0 +1,209 @@
+{
+  "L01": {
+    "L01-SEC01": [
+      {"from":1,"background":"1-L81/dinner-room","cast":["man","woman"],"props":["food"],"direction":"上海森家，健太郎和绿在备晚饭，瑛士随后入镜；桌边留出彻平尚未回家时的空位。"},
+      {"from":8,"background":"home","cast":["woman","boy"],"props":["telephone"],"direction":"绿用手机上的社团结束消息回答瑛士；门一开，镜头交给刚回来的彻平。"},
+      {"from":15,"background":"1-L81/dinner-room","cast":["woman","boy"],"props":["food"],"direction":"一家人齐声开饭；绿请家人尝尝放足蔬菜的咖喱，瑛士说自己也帮了忙。"},
+      {"from":24,"background":"1-L81/dinner-room","cast":["woman","boy"],"props":["food"],"direction":"从餐桌切到绿去取腌菜，再回到递来的空盘；孩子们接连要添饭。"},
+      {"from":34,"background":"home","cast":["boy","man"],"props":["ball"],"direction":"由添饭转到长高和篮球的愿望；球是周日一家人去练习的预想，并非已经出门。"}
+    ],
+    "L01-SEC02": [
+      {"from":44,"background":"home","cast":[],"props":["food","book"],"motion":"compare","direction":"把菜谱上常被联想到的寿司、天妇罗，与家里常吃的咖喱和饺子作对照。"},
+      {"from":46,"background":"shop","cast":["traveller"],"props":["food"],"direction":"聚焦来日食客面前的咖喱饭；他不认得的正是经本地调味改变后的熟悉菜式。"},
+      {"from":51,"background":"home","cast":["woman"],"props":["food","book"],"motion":"reveal","direction":"菜谱翻到洋食与创作菜，餐桌上再并置传统小菜，呈现吸收、改造、共存。"},
+      {"from":55,"background":"street","cast":[],"props":["food","map"],"direction":"从家庭餐桌拉到各地餐馆；结尾保留作者关于未来家庭菜单的推想。"}
+    ],
+    "L01-SEC03": [
+      {"from":58,"background":"home","cast":[],"props":["food","book"],"motion":"inspect","direction":"备料台和菜谱对应四人份用量、营养标示与耗时，不把单份营养值误作全锅。"},
+      {"from":75,"background":"home","cast":["woman"],"props":["food"],"direction":"把肉与蔬菜分别备好，肉煎上色后暂时盛出；接着炒香料与洋葱、加入根茎菜，再把肉放回。"},
+      {"from":82,"background":"home","cast":["woman"],"props":["food","clock"],"direction":"从加水炖软切到暂时关火拌入咖喱块，再小火煮至适当浓稠。"},
+      {"from":85,"background":"home","cast":[],"props":["food","book"],"motion":"compare","direction":"镜头落在盛好的咖喱饭；回看菜谱上的可选调味与预处理，强调这只是众多家庭做法之一。"}
+    ]
+  },
+  "L02": {
+    "L02-SEC01": [
+      {"from":1,"background":"home","cast":["3-L33/woman-phone","woman"],"props":[],"direction":"左右分别是上海的绿与东京的秀丽；通话的两端用两个人的反应衔接。"},
+      {"from":6,"background":"home","cast":["woman","dog"],"props":["telephone"],"motion":"reveal","direction":"把旅行托付切成回忆：绿以为两三天，直到主人把狗送来才听说要照看一个月。"},
+      {"from":15,"background":"home","cast":["boy","dog"],"props":["1-L109/empty-cup"],"direction":"眼下狗仍在森家，孩子高兴；空碗提示绿没收到预想的狗粮。"},
+      {"from":19,"background":"home","cast":["3-L33/woman-phone","woman"],"props":[],"motion":"compare","direction":"回到通话两端：秀丽也曾为朋友不来依靠自己而寂寞；用两人的经历对照，不做普遍定论。"}
+    ],
+    "L02-SEC02": [
+      {"from":28,"background":"office","cast":["man"],"props":["newspaper"],"direction":"打开北京分公司的通讯，先介绍总务部织田的投稿。"},
+      {"from":37,"background":"3-L47/cafe","cast":["man","worker"],"props":["2-L06/meal-beer"],"direction":"织田与同事张同桌，餐盘和酒交代是张作东的浙江菜聚餐。"},
+      {"from":41,"background":"3-L47/cafe","cast":["man","worker"],"props":["paper","money"],"motion":"compare","direction":"结账单引出分摊与请客两种做法；织田收回付款的手，想下次回请。"},
+      {"from":50,"background":"station","cast":["traveller"],"props":["newspaper","map"],"direction":"通讯翻页换为销售部德川的文章，地点转到他第一次去大连谈生意的出差。"},
+      {"from":58,"background":"office","cast":["traveller","elder"],"props":["paper"],"direction":"谈完生意还未离席；年长的客户接连发问，德川回答含糊，初见的热络变成了尴尬。"},
+      {"from":68,"background":"3-L47/cafe","cast":["traveller"],"props":["cup","paper"],"motion":"hold","direction":"回到王府井咖啡馆的署笔处；德川愿意理解对方的好意，却没有否定自己被问及私生活时的不适。"}
+    ]
+  },
+  "L03": {
+    "L03-SEC01": [
+      {"from":1,"background":"home","cast":["man","girl"],"props":["food"],"direction":"东京佐藤家，九月工作日傍晚；望迎接光一，晚饭已在等他。"},
+      {"from":11,"background":"1-L81/dinner-room","cast":["man","woman"],"props":["cup","telephone"],"direction":"饭后才提出母亲来电的事；两人从望三岁时的参拜谈到这次是否穿和服。"},
+      {"from":26,"background":"home","cast":["man","woman"],"props":["computer","camera"],"motion":"inspect","direction":"居家检索套餐，依次点明租衣、着付和摄影；照片也打算寄给中国的外婆。"},
+      {"from":33,"background":"home","cast":["woman","girl"],"props":["camera"],"direction":"镜头转给秀丽与望：妈妈决定穿婆婆所赠的和服，望也兴奋响应；参拜还在十一月。"}
+    ],
+    "L03-SEC02": [
+      {"from":41,"background":"museum","cast":["woman"],"props":["book"],"direction":"访谈从研究者展示服装图示开始，观察衣襟相叠与束带，提出形制如何演变的问题。"},
+      {"from":48,"background":"museum","cast":[],"props":["stone","print"],"motion":"compare","direction":"把埴轮及壁画里的上下分体衣装与奈良时期宽松的唐式前开衣装并排。"},
+      {"from":52,"background":"museum","cast":[],"props":["print","book"],"motion":"reveal","direction":"图册先翻到平安礼服与人偶，再翻到武家时代日益简化的线条，接近现代形制。"},
+      {"from":57,"background":"street","cast":["woman"],"props":["book"],"direction":"把西化后的日常衣着与仪式场合对照；用街景到资料页的切换说明和服从日常退到特别日子。"},
+      {"from":62,"background":"street","cast":["woman","girl"],"props":["book"],"direction":"从和服杂志与街头聚会收束到节庆体验；结尾是受访者希望穿着的传统一代代延续。"}
+    ]
+  },
+  "L04": {
+    "L04-SEC01": [
+      {"from":1,"background":"office","cast":["man","woman"],"props":["paper"],"direction":"心身堂大山招手让武井带资料过来，标定这是新款便携枕的销售准备。"},
+      {"from":8,"background":"office","cast":["man","woman"],"props":["paper","clock"],"direction":"交货时刻从明天内改为午前；用钟面和待复印的资料承接武井提出十一点、确认五份。"},
+      {"from":19,"background":"office","cast":["man","worker"],"props":["telephone"],"direction":"大山转问张，近藤仍在开会；张稍后用同一部电话重拨落实预约。"},
+      {"from":28,"background":"office","cast":["man","worker"],"props":["clock","paper"],"direction":"张回报明天十四点；两人的日程冲突，最后把访问任务交到将单独赴约的张手里。"}
+    ],
+    "L04-SEC02": [
+      {"from":48,"background":"office","cast":["worker","woman"],"props":["telephone","paper"],"direction":"张在青山商事前台报姓名和十四点预约；柜台人员确认后再切会客。"},
+      {"from":55,"background":"office","cast":["worker","elder"],"props":["2-L15/manager-desk","box"],"motion":"reveal","direction":"会客桌两侧，近藤为时间安排道歉；张道谢并拿出方形收纳件所代表的便携枕。"},
+      {"from":71,"background":"office","cast":["worker","elder"],"props":["box","2-L15/manager-desk"],"motion":"inspect","direction":"用桌面展示压缩和鼓起的两种轮廓；张先区分充气与调节两条带，再演示可变大小和硬度。"},
+      {"from":89,"background":"office","cast":["worker","elder"],"props":["paper"],"motion":"hold","direction":"样品退到背景，镜头留在两人的反应上；张请求经销，近藤只答应提交公司考虑，不出现成交动作。"}
+    ]
+  },
+  "L05": {
+    "L05-SEC01": [
+      {"from":1,"background":"3-L47/cafe","cast":["man","woman"],"props":["clock"],"direction":"望去祖父母家过春假，光一和秀丽有了两人约会的夜晚；看钟后决定不续杯，改租碟回家看。"},
+      {"from":14,"background":"shop","cast":["man","woman"],"props":["2-L89/poster","print"],"direction":"两人沿货架走到中国电影专区；从店员推荐的影片聊到张艺谋。"},
+      {"from":27,"background":"theatre","cast":[],"props":["4-L06/stadium"],"motion":"reveal","direction":"将开幕式作为两人回想的插镜；远景令观众联想到演员协作，不把现场当成现在时。"},
+      {"from":33,"background":"shop","cast":["man","woman"],"props":["print"],"direction":"回到同一排货架，抽出张一心新片，视线停在写有上海爱情故事简介的封套。"}
+    ],
+    "L05-SEC02": [
+      {"from":40,"background":"night","cast":[],"props":["4-L06/stadium","clock"],"motion":"reveal","direction":"用钟面引入北京奥运会开幕夜；鸟巢居中，先点场馆与规模，再从竞技转向备受期待的开幕式。"},
+      {"from":45,"background":"theatre","cast":["man"],"props":["camera","4-L21/screen"],"direction":"用放映屏串起导演张艺谋的电影履历与各地观众守候电视直播的情景。"},
+      {"from":49,"background":"theatre","cast":[],"props":["paper","print"],"motion":"reveal","direction":"将画卷作为场心主体，逐一引出四大发明；以字模队列勾勒从汉字变迁到‘和’的呈现。"},
+      {"from":54,"background":"night","cast":[],"props":["4-L06/stadium","torch"],"motion":"travel","direction":"远景中的火炬沿场馆上缘移动，身后投影重现接力旅程，最终以火光照亮卷纸形火炬台；不展示装置细节。"},
+      {"from":60,"background":"theatre","cast":[],"props":["camera","paper"],"motion":"hold","direction":"从排练记录切到一次完成的演出；以画卷余像收住作者的判断：传统不只是表面的华丽布景。"}
+    ]
+  },
+  "L06": {
+    "L06-SEC01": [
+      {"from":1,"background":"theatre","cast":["woman","teacher"],"props":["paper"],"direction":"从东京音乐会散场开始，以两人拿着同一张节目单衔接到饭后聊天。"},
+      {"from":4,"background":"3-L47/cafe","cast":["woman","teacher"],"props":["cup","paper"],"motion":"hold","direction":"白石赞叹琴声，秀丽想起在北京拉二胡的父亲；把怀乡留在她的停顿和表情里。"},
+      {"from":12,"background":"3-L47/cafe","cast":["woman","teacher"],"props":["paper"],"motion":"reveal","direction":"翻到节目单背面才发现儿童课程，两人分别盘算美和与望的兴趣。"},
+      {"from":30,"background":"3-L47/cafe","cast":["woman","teacher"],"props":["paper","clock"],"direction":"白石指出一小时免费体验；秀丽决定回去先问望，不把尝试表现成已报名。"}
+    ],
+    "L06-SEC02": [
+      {"from":37,"background":"study","cast":["woman"],"props":["computer","3-L59/album"],"direction":"从朱芳丽官网的履历到专辑，按求学、独奏、赴日、跨界及国际合作切换画面。"},
+      {"from":53,"background":"theatre","cast":[],"props":["2-L89/poster","ticket"],"motion":"inspect","direction":"转入网站的2012年演出公告，以海报与票券承接指定曲目、时间、场地和票价，不当作现在仍可购票。"},
+      {"from":65,"background":"study","cast":[],"props":["map","print"],"motion":"compare","direction":"地图提示丝路传入的说法，乐器图示突出二胡弓毛夹在两弦之间、弓的两面均可发声，与小提琴作对照。"},
+      {"from":73,"background":"study","cast":[],"props":["computer","letter"],"motion":"reveal","direction":"访客留言逐个翻页：现场初听后习琴、听曲想见中国风景、每日听专辑获得安慰。"}
+    ]
+  },
+  "L07": {
+    "L07-SEC01": [
+      {"from":1,"background":"3-L47/cafe","cast":["man","worker"],"props":["2-L06/meal-beer"],"direction":"居酒屋的篮球部同学会上，光一坐到须田旁边；两人感叹毕业二十四年还像昨天。"},
+      {"from":11,"background":"school","cast":["boy"],"props":["ball","book"],"motion":"compare","direction":"篮球和课本交替切入当年的回忆；再接回同学会，如今当家长的人也担心孩子兼顾学业。"},
+      {"from":20,"background":"3-L47/cafe","cast":["man","worker"],"props":["ball","cup"],"direction":"谈到须田的儿子进了篮球部、光一的女儿刚上小学；球只提示话题，不是聚餐现场在打球。"},
+      {"from":32,"background":"field","cast":["boy"],"props":["ball","clock"],"motion":"travel","direction":"用传球、终场哨和入篮串起回忆，随后回到两位成年队友互相让功，归结为配合。"}
+    ],
+    "L07-SEC02": [
+      {"from":40,"background":"school","cast":[],"props":["computer","paper"],"motion":"inspect","direction":"把社团网页分成体育与文化两栏，体育栏读棒球、篮球、剑道，文化栏接到管乐和书法。"},
+      {"from":62,"background":"school","cast":["boy","girl"],"props":["book","ball"],"motion":"compare","direction":"说明放学后如何依兴趣参加；并列课本和球，呈现校风、加入政策和课外安排的差异。"},
+      {"from":69,"background":"field","cast":[],"props":["4-L06/stadium","ball"],"direction":"两个赛季共享甲子园场馆；夏季赛事转为单败晋级，最后切到为母校加油的地区观众。"},
+      {"from":78,"background":"theatre","cast":[],"props":["paper","pen"],"motion":"compare","direction":"场馆概念切给管乐、书法与漫画大赛，说明借用‘甲子园’一名；随后区分综合体育大会及其各级预选。"},
+      {"from":86,"background":"school","cast":["boy","girl"],"props":["ball","book"],"motion":"hold","direction":"回到放学后的同伴，不以职业明星作收尾，强化友谊、精神力与成长。"}
+    ]
+  },
+  "L08": {
+    "L08-SEC01": [
+      {"from":1,"background":"office","cast":["woman","man"],"props":["camera","ball"],"direction":"先定性为心身堂为自家网站录制的赞助采访；左侧话筒位置留给采访者，右侧固定给小栗。"},
+      {"from":6,"background":"field","cast":[],"props":["ball","4-L06/stadium"],"motion":"travel","direction":"以场上快速传球的示意配小栗谈日本队能发挥的敏捷优势；作为赛前构想，不先宣布结果。"},
+      {"from":22,"background":"office","cast":["woman","man"],"props":["camera","letter"],"direction":"回到采访机位；德国邀约只是提问中的传闻，不展示已收到的正式信件。"},
+      {"from":31,"background":"office","cast":["woman","man"],"props":["camera","ball"],"direction":"国内联赛话题从个人功劳转到球迷督促；先向受访者征得同意才进入私事。"},
+      {"from":43,"background":"office","cast":["man"],"props":["camera"],"motion":"hold","direction":"采访者让出画面，小栗直视镜头，邀请球迷为齐心迎战的球队加油。"}
+    ],
+    "L08-SEC02": [
+      {"from":50,"background":"3-L47/cafe","cast":["woman","man"],"props":["food"],"direction":"赛后翌日午休，员工在食堂感叹日本出乎意料赢了西班牙；这次不是正式采访。"},
+      {"from":60,"background":"field","cast":[],"props":["ball","4-L06/stadium"],"motion":"compare","direction":"场地插镜回看惊险的下半场，将对方接近进球与日本积极跑动防守并置。"},
+      {"from":67,"background":"3-L47/cafe","cast":["woman","man"],"props":["food","ball"],"direction":"回到两份午餐旁，大家把本场进球与海外球员经验作为看好未来的理由，不预示随后比赛的结果。"}
+    ]
+  },
+  "L09": {
+    "L09-SEC01": [
+      {"from":1,"background":"1-L81/dinner-room","cast":["woman"],"props":["telephone","food"],"direction":"绿收拾早餐时接到日本母亲的电话；一家人已照常出门，青海地震并没有发生在上海。"},
+      {"from":14,"background":"home","cast":["woman","elder"],"props":["telephone","map"],"motion":"compare","direction":"用地图分开青海内陆与上海海岸，母女从电视里的山崩消息谈到为何不必把该次地震与海啸混同。"},
+      {"from":24,"background":"station","cast":["elder"],"props":["train"],"motion":"hold","direction":"插入母亲解释的往事：智利地震所引发的警报令她去镰仓那天遇上电车停运，非青海地震的后续。"},
+      {"from":38,"background":"home","cast":["woman","elder"],"props":["telephone"],"direction":"回到通话，母亲叮嘱绿要和孩子聊紧急应对；得到答复后才道别。"}
+    ],
+    "L09-SEC02": [
+      {"from":45,"background":"sea","cast":[],"props":["map","newspaper"],"direction":"以日期、近海震源位置和震后报道引出东日本大震灾，避免直拍人员伤亡。"},
+      {"from":50,"background":"sea","cast":[],"props":["4-L40/crest-trough","print"],"motion":"compare","direction":"采用海面与海底剖面示意，把普通波浪的波长与整层海水移动形成的海啸区分；保留接续涌来和强力退水两段。"},
+      {"from":57,"background":"study","cast":[],"props":["book","map"],"motion":"inspect","direction":"从明治三陆与贞观地震的记录回看沿海历史，在同一地图上比较发生区域，不把单次地震当作孤立事件。"},
+      {"from":67,"background":"village","cast":["angler"],"props":["map"],"direction":"海边渔业照应当地生计与重建愿望；后续地图另标中国内陆地震，与日本沿海影响作对照。"},
+      {"from":77,"background":"home","cast":[],"props":["radio","bottle"],"motion":"inspect","direction":"从谚语转到备灾物品与避险示意；依原文区分室内防护、远离室外易倒物、沿海就近向高处避难。"}
+    ]
+  },
+  "L10": {
+    "L10-SEC01": [
+      {"from":1,"background":"1-L25/smith-kitchen","cast":["man","boy"],"props":["food"],"direction":"森家饭后，健太郎洗、彻平擦；父亲正要把锅里的油倒进下水口时，彻平出声制止。"},
+      {"from":11,"background":"1-L25/smith-kitchen","cast":["man","boy"],"props":["paper","3-L03/pipes"],"motion":"inspect","direction":"彻平把厨房纸递给父亲；用排水管剖面配合解释堵塞，不显示油真的被倒掉。"},
+      {"from":19,"background":"river","cast":["fish"],"props":["3-L03/pipes"],"motion":"compare","direction":"从厨房插切到彻平所说的河海污染，把‘这点不要紧’与鱼的生存环境形成反差。"},
+      {"from":26,"background":"bedroom","cast":["man","woman"],"props":[],"direction":"夜里健太郎问绿是否知道用过的油不能倒进水槽；用他的窘态承接被儿子教了一课的笑点。"}
+    ],
+    "L10-SEC02": [
+      {"from":37,"background":"home","cast":[],"props":["bottle","3-L03/pipes"],"motion":"compare","direction":"以水龙头供应和富水惯用语引出直觉，再提出日本为何能被说成在‘进口水’。"},
+      {"from":40,"background":"field","cast":[],"props":["cup","ship"],"motion":"reveal","direction":"用杯中牛奶回溯牧草，再回溯棉衣的原料；货船运的是产品，间接进口的是生产所耗的水。"},
+      {"from":50,"background":"3-L47/cafe","cast":[],"props":["food","bottle"],"motion":"compare","direction":"汉堡和咖啡逐项折算成原文例示的用水量，聚合为瓶装水等值，不说是一餐直接喝下的水。"},
+      {"from":53,"background":"space","cast":[],"props":["globe","bottle"],"motion":"inspect","direction":"把课文当时的人口和用水预测作为历史资料，接到水行星上只有极小比例淡水便于利用。"},
+      {"from":62,"background":"river","cast":["fish"],"props":["3-L03/pipes","bottle"],"motion":"compare","direction":"并列排水口和可供鱼生存的水域，以原文油污稀释例子衔接家庭排水、治理与资源循环。"},
+      {"from":70,"background":"study","cast":[],"props":["print","cup"],"motion":"inspect","direction":"以用水量图表收束，保留品目、计量单位、世界平均值与资料年份。"}
+    ]
+  },
+  "L11": {
+    "L11-SEC01": [
+      {"from":1,"background":"street","cast":["man","elder"],"props":["car"],"direction":"周日在上海，森健太郎开新车接客户铃木去打高尔夫，先拍上车和礼貌寒暄。"},
+      {"from":15,"background":"street","cast":["man","elder"],"props":["car","map"],"motion":"compare","direction":"以简明交通示意辅助中国靠右、日本靠左的谈话；绿有驾照却不敢开车，只由健太郎转述。"},
+      {"from":27,"background":"street","cast":["man","elder"],"props":["car","bus"],"direction":"两人注意到混动车的安静，话题再转向纯电动车；公交是铃木回忆在北京坐过的车。"}
+    ],
+    "L11-SEC02": [
+      {"from":37,"background":"street","cast":[],"props":["train","light"],"motion":"reveal","direction":"用停下的交通与熄灭的灯模拟城市停电；这是假设开场，承接保障供电的论题。"},
+      {"from":44,"background":"factory","cast":[],"props":["print","computer"],"motion":"compare","direction":"用纸上的线路图先示意从电厂单向送电，再用电表到计算机的信息回路区分需供协调，不把数据线画成电力。"},
+      {"from":47,"background":"office","cast":[],"props":["computer","car"],"motion":"inspect","direction":"依次串联智能电表、调度、降低线路损耗与蓄电，用电动汽车对应可供利用的电池。"},
+      {"from":53,"background":"field","cast":[],"props":["clock","1-L51/wind"],"motion":"compare","direction":"时钟比较昼夜负荷变化，转到天气影响风能与太阳能供给，说明电网调节所针对的两种波动。"},
+      {"from":60,"background":"study","cast":[],"props":["map","print"],"direction":"并列课文所述日本与中国的推进背景，最后回扣电网是发展可再生能源的基础设施。"}
+    ]
+  },
+  "L12": {
+    "L12-SEC01": [
+      {"from":1,"background":"factory","cast":["worker","man"],"props":["3-L03/pipes"],"direction":"上海近郊新厂开放给参访者；赵副厂长由净水回用谈到一部分水可用于微型水力发电。"},
+      {"from":12,"background":"factory","cast":["worker","man"],"props":["3-L03/pipes","print"],"motion":"travel","direction":"应参访者追问把镜头从示意图带到排水处理区，实际规模远小于常规大坝。"},
+      {"from":20,"background":"factory","cast":["worker","man"],"props":["light","computer"],"motion":"inspect","direction":"回应‘不足以供整厂’的质疑：储电后可补照明和空调；最后转向监测发电量的控制面板。"}
+    ],
+    "L12-SEC02": [
+      {"from":31,"background":"office","cast":["woman"],"props":["computer","tree"],"motion":"reveal","direction":"视察结束才进入大久保的CSR简报；投影片将‘森育’拆为森林保护实践与儿童环境教育。"},
+      {"from":39,"background":"office","cast":["woman","man"],"props":["paper"],"direction":"从单人呈报转为来宾问答：先问术语的来历，再要求举环境教育的具体例子。"},
+      {"from":46,"background":"school","cast":["teacher","girl"],"props":["tree","book"],"direction":"插入出前授课的示意，由向日本小学生介绍各地植林，引到森林资源和生活的联系。"},
+      {"from":57,"background":"forest","cast":["angler"],"props":["tree"],"direction":"渔民参与植林制造反差，画面随后沿雨水流向切往河流和海洋。"},
+      {"from":61,"background":"sea","cast":["fish"],"props":["tree","map"],"motion":"travel","direction":"从林地落叶与土壤，沿河切至海里的小生物与鱼；结尾对应来宾所说森林和海密不可分。"}
+    ]
+  },
+  "R01": {
+    "R01-SEC01": [
+      {"from":1,"background":"school","cast":["boy"],"props":[],"motion":"hold","direction":"用学校二楼的一瞥和旁白建立‘从小莽撞’的自嘲。听到同学挑衅后切空镜，不拍冒险动作。"},
+      {"from":8,"background":"home","cast":["man","boy"],"props":[],"direction":"由校工送返切到父亲责问；停在孩子不肯认输的答话，不把逞强拍成得意一跃。"},
+      {"from":9,"background":"school","cast":["boy"],"props":[],"motion":"hold","direction":"第二段回忆仍聚焦被质疑时的神情，省略器具和伤害过程；结尾用多年后的手部轮廓提示疤痕与代价。"}
+    ]
+  },
+  "R02": {
+    "R02-SEC01": [
+      {"from":1,"background":"village","cast":[],"props":["food","bell"],"motion":"hold","direction":"法隆寺茶摊先见柿子，诗句推进时才让远处钟声打入静画，保留味觉到听觉的转折。"},
+      {"from":3,"background":"bedroom","cast":[],"props":["bed","1-L51/snowfall"],"motion":"hold","direction":"病榻内景不动，只看窗外下雪，留下反复问积雪深浅的停顿。"},
+      {"from":5,"background":"field","cast":[],"props":["flower"],"motion":"inspect","direction":"鸡冠花以成簇、有疏密的花梗表现，呼应约莫十四五株的观察，不将数量当成精确测量。"},
+      {"from":6,"background":"study","cast":[],"props":["paper","1-L51/wind"],"motion":"travel","direction":"夏日大风掠过桌面，白纸飞尽后留下空桌，节奏与前一首的凝视相反。"},
+      {"from":7,"background":"bedroom","cast":[],"props":["flower","1-L109/empty-cup"],"motion":"hold","direction":"三首绝笔用花、病床与空盛器反复回扣；最后只剩未取的丝瓜水所留下的空处，不附会成治疗示范。"}
+    ]
+  },
+  "R03": {
+    "R03-SEC01": [
+      {"from":1,"background":"night","cast":[],"props":["bell","flower"],"motion":"hold","direction":"江户寛政年间仅作叙者推测；春日薄暮由知恩院钟声和飘落的樱花入场。"},
+      {"from":3,"background":"3-L43/canal","cast":["man"],"props":["3-L48/ferry-awake"],"motion":"travel","direction":"沿水边移到系岸的木船，只有喜助一人被送上船，没有前来送别的亲属；船夫不是送行者。"},
+      {"from":6,"background":"3-L43/canal","cast":["man","officer"],"props":[],"motion":"inspect","direction":"在舟上从庄兵卫一侧观察安静而恭敬的喜助，只交代同心此前听闻的罪名，不重现案情。"},
+      {"from":9,"background":"3-L43/canal","cast":["man","officer"],"props":[],"motion":"hold","direction":"同舟夜色中落在庄兵卫细看的目光；把节选停在疑问上，不提前给出喜助的解释。"}
+    ]
+  }
+}

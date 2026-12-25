@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#F6F1E7" />
+    <title>言洲 Wordscape · 新概念英语 × 标准日本语</title>
+    <meta
+      name="description"
+      content="基于词光 Word Atlas 打造的新概念英语全四册沉浸式教学系统：276篇同步双语课文点读、3300+图解词汇、语法精讲、跟读听写与 FSRS 间隔复习。"
+    />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <script>
+      try {
+        var t = "light";
+        try {
+          var s = JSON.parse(localStorage.getItem("nce-atlas:settings") || "{}");
+          if (s.theme) t = s.theme;
+        } catch (e) {}
+        if (t !== "system") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

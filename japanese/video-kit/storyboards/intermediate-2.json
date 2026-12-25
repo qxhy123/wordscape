@@ -1,0 +1,258 @@
+{
+  "L17": {
+    "L17-dialogue": [
+      {"from":1,"background":"office","cast":["woman","man"],"props":["computer"],"direction":"王把采访样稿停在网站栏目页上；佐藤从屏幕转向她，真诚肯定，她把话题引到第二个提议。"},
+      {"from":8,"background":"office","cast":["woman","man"],"props":["bottle","cup"],"motion":"reveal","direction":"王在样稿旁亮出金星酒瓶和调酒杯；日本的受欢迎程度只是她的观察，切回桌对侧保留大山的质疑。"},
+      {"from":13,"background":"office","cast":["woman","man"],"props":["cup","map"],"motion":"compare","direction":"王把杯子移到中国市场示意图旁，提出在都市酒吧试饮；佐藤复述目标人群，画面仍停在方案桌上，不把推测演成销售成果。"},
+      {"from":24,"background":"office","cast":["woman","man"],"props":["bottle","paper"],"direction":"瓶子留给酒厂挑选款式，空白标签稿归到王的一侧；佐藤接下准备工作，双方用桌面交接收束提案。"}
+    ],
+    "L17-reading": [
+      {"from":30,"background":"street","cast":["traveller"],"props":["map","tree"],"motion":"travel","direction":"从景山公园树影和游客切入，沿图上的邻接关系把视线引向周围窄巷，不进入办公室剧情。"},
+      {"from":33,"background":"street","cast":[],"props":["stone","house"],"motion":"compare","direction":"俯视示意先摆石墙与住宅，再沿住宅外缘读出巷道；以元代回溯解释胡同格局。"},
+      {"from":36,"background":"street","cast":["worker"],"props":["bicycle","money"],"motion":"inspect","direction":"早市摊边的自行车交代巷道的日常用途；随后把注意力交给入口旧名，钱市只作地名来历的提示。"},
+      {"from":42,"background":"village","cast":[],"props":["house","map"],"motion":"inspect","direction":"把房屋轮廓和四合院平面并置，中心留作庭院；保留老格局，再谈后来的用途变化。"},
+      {"from":45,"background":"street","cast":[],"props":["map","house"],"motion":"compare","direction":"用巷网的历史增减对照街区更新；末段仍亮着的老屋代表保护区，与新街景同框，不将书中数据当作现况。"}
+    ]
+  },
+  "L18": {
+    "L18-dialogue": [
+      {"from":1,"background":"office","cast":["man","elder"],"props":["bottle","paper"],"direction":"佐藤把金星介绍页推给酒店方；对方迟迟不接，视线转向餐饮客群的顾虑。"},
+      {"from":9,"background":"office","cast":["man","elder"],"props":["bottle","cup"],"motion":"reveal","direction":"先保留原酒，再摆出鸡尾酒试样，按台词依次提示蓝色上海珍珠和红色北京胭脂。"},
+      {"from":19,"background":"office","cast":["man","elder"],"props":["cup","paper"],"direction":"试饮之后酒店方才拿起介绍页；以考虑引进收尾，不演成签约。"}
+    ],
+    "L18-letter1": [
+      {"from":28,"background":"study","cast":[],"props":["letter","pen"],"motion":"inspect","direction":"俯看函件，视线从日期、北上贸易收件栏落到敬启和新春问候，建立商务书信版式。"},
+      {"from":36,"background":"study","cast":[],"props":["letter","telephone"],"motion":"reveal","direction":"沿正文找市场缘由、菊池引荐和约见请求；电话只预示稍后另约时间，最后落在敬具与署名。"}
+    ],
+    "L18-letter2": [
+      {"from":44,"background":"office","cast":[],"props":["letter","book"],"motion":"inspect","direction":"换一份寄送函，收件方变为酒店黑田；镜头从感谢索取转到信旁待寄的五份宣传册。"},
+      {"from":49,"background":"office","cast":[],"props":["letter","telephone"],"motion":"hold","direction":"宣传册离开画面，保留信与联系提示；读完答疑承诺和署名，不把上一封约见事项带入。"}
+    ]
+  },
+  "L19": {
+    "L19-dialogue": [
+      {"from":1,"background":"office","cast":["elder"],"props":["telephone","box"],"direction":"从酒店端听黑田报姓名；打开的到货箱先入画，问题还没说破。"},
+      {"from":7,"background":"office","cast":["elder"],"props":["telephone","bottle"],"motion":"inspect","direction":"黑田指向不能给客人用的裂纹瓶；完整批次与受损数交给台词说明。"},
+      {"from":10,"background":"office","cast":["man"],"props":["telephone","2-L76/calendar"],"direction":"反打佐藤，惊讶后立即道歉；日历强调补货必须赶在周末前，而非已经送达。"},
+      {"from":19,"background":"office","cast":["elder","man"],"props":["telephone","paper"],"direction":"电话两端交替：黑田传达月底解约，佐藤没说完就被打断；收在佐藤仍对着话筒致歉。"}
+    ],
+    "L19-reading": [
+      {"from":31,"background":"home","cast":[],"props":["cup","1-L43/kettle-water"],"motion":"compare","direction":"用一杯水与烧水壶提示东京自来水过去的口碑与家庭做法，随后转入变化。"},
+      {"from":34,"background":"shop","cast":[],"props":["bottle","paper"],"motion":"inspect","direction":"饮水瓶排中聚焦东京水标签；把柜台陈列当成改善计划的入口，不混同矿泉水。"},
+      {"from":38,"background":"factory","cast":[],"props":["3-L47/water","map"],"motion":"compare","direction":"沿供水图分看源头、净水设施和建筑内储水管槽；处理与更换是不同环节。"},
+      {"from":42,"background":"4-L11/headwaters","cast":[],"props":["tree"],"motion":"travel","direction":"把视线从树冠落到林地，再循水势进河，解释作者为何把受保护的森林比作绿色水库。"}
+    ]
+  },
+  "L20": {
+    "L20-dialogue": [
+      {"from":1,"background":"3-L56/backwater","cast":["man","woman"],"props":["telephone"],"direction":"佐藤独看外滩水面，李从侧面走近；电话只用于交代她怎么找到这里。"},
+      {"from":9,"background":"3-L56/backwater","cast":["man","woman"],"props":["paper"],"direction":"佐藤说起投诉和解约，李听完才把谈话转到七転び八起き；不离开水边谈话轴线。"},
+      {"from":19,"background":"3-L56/backwater","cast":["woman","man"],"props":["camera"],"motion":"reveal","direction":"先让佐藤抬眼看江景，再由李说出张一心答应拍广告；相机是工作提示，不切到广告已拍景象。"}
+    ],
+    "L20-reading": [
+      {"from":28,"background":"1-L19/park","cast":["elder","woman"],"props":["tree"],"motion":"hold","direction":"用公园里平缓的集体日常练习代替对打演示，讲述从传统拳法到大众养生活动的过渡；健康表述归于原文。"},
+      {"from":35,"background":"school","cast":["elder"],"props":["radio","clock"],"motion":"reveal","direction":"从海外爱好者缩到日本一城，看公共场地和晨间广播如何将练习带入社区。"},
+      {"from":44,"background":"1-L19/park","cast":["elder","traveller"],"props":["map"],"motion":"travel","direction":"用地图的双向相访引回公园的交流场景；奥运之后的全球愿景仍是作者展望。"}
+    ]
+  },
+  "L21": {
+    "L21-dialogue": [
+      {"from":1,"background":"shop","cast":["woman","man"],"props":["cup"],"direction":"柜台店员递上空试饮杯，顾客先被对方的日语吸引，再答应试茶。"},
+      {"from":14,"background":"shop","cast":["woman","man"],"props":["1-L43/teapot","cup"],"motion":"inspect","direction":"茶壶倾向顾客一侧，顾客尝普洱后才问价；陈年、醇厚和香气由原台词带出。"},
+      {"from":23,"background":"shop","cast":["man","woman"],"props":["1-L41/tea-packet","money"],"motion":"compare","direction":"两份茶同列，先核对各三百五十克，再围绕总价往返议价，勿把单斤价格和总价混读。"},
+      {"from":30,"background":"shop","cast":["woman","man"],"props":["1-L41/tea-packet","money"],"direction":"店员提出二百八十元并加送袋泡茶，顾客点头后才准备装袋。"}
+    ],
+    "L21-reading": [
+      {"from":36,"background":"field","cast":[],"props":["1-L41/tea-packet","3-L25/tea-chest"],"motion":"travel","direction":"以茶从旧时药用到日常饮用、唐代增产的顺序展开，茶箱代表栽培扩大后进入流通。"},
+      {"from":41,"background":"study","cast":[],"props":["flower","cup"],"motion":"compare","direction":"以杯色和花朵提示按制法与香气区分茶类，再借福建、云南跳转产地；不把旧课文的功效说法做成建议。"},
+      {"from":49,"background":"study","cast":[],"props":["globe","1-L43/teapot"],"motion":"travel","direction":"地图由中国分送至外地，分开追踪チャ与テ两个读音家族，最后停在日本的药用与饮用两个时期。"}
+    ]
+  },
+  "L22": {
+    "L22-dialogue": [
+      {"from":1,"background":"office","cast":["woman","man"],"props":["telephone"],"direction":"电话两端交替露出李和榎本；听不清时维持同一接线画面，李重报名及找谁。"},
+      {"from":10,"background":"office","cast":["man"],"props":["telephone","2-L76/calendar"],"direction":"榎本在日历上指向下周三的返程，李顺势把来电目的改成留言。"},
+      {"from":17,"background":"office","cast":["man"],"props":["paper","pen"],"motion":"inspect","direction":"纸上按顺序记香港拍摄两日及下周内寄送台本、计划书；复述时沿两条事项回看。"},
+      {"from":25,"background":"office","cast":["woman","man"],"props":["telephone","camera"],"direction":"最后补上勘景双方各备一台相机的请求；双方道别后才结束电话镜头。"}
+    ],
+    "L22-reading": [
+      {"from":36,"background":"study","cast":[],"props":["camera","lens"],"motion":"reveal","direction":"像旧产品型录一样展示小机身与镜头，原书的发售日期随标题交代。"},
+      {"from":39,"background":"night","cast":[],"props":["camera","flower"],"motion":"compare","direction":"分开看夜景背景和近拍对象，突出模式切换及视频功能，而不是重演勘景对话。"},
+      {"from":44,"background":"study","cast":[],"props":["camera","2-L13/tour-calendar"],"motion":"inspect","direction":"从控制键特写切到一整天出行的示意，讲单手操作和原广告列出的续航条件。"},
+      {"from":48,"background":"study","cast":[],"props":["camera","computer"],"motion":"compare","direction":"转向机身尺寸、铝质外观和三色；电脑只提示连接用途，最后报随机附件。"}
+    ]
+  },
+  "L23": {
+    "L23-dialogue": [
+      {"from":1,"background":"3-L56/backwater","cast":["man","traveller"],"props":["ship","house"],"direction":"先看水中瓦屋倒影，再随访客的问话把视线移到乌篷船示意。"},
+      {"from":5,"background":"river","cast":["man","traveller"],"props":["ship","bottle"],"direction":"向导以船和酒坛的关系讲酿酒传统；两人从水与米谈到与日本酒的相似处。"},
+      {"from":16,"background":"river","cast":["man","traveller"],"props":["map"],"motion":"travel","direction":"访客提起学生时代来绍兴的旧事；向导指往鉴湖酒厂，镜头仍留在出发地点。"},
+      {"from":24,"background":"street","cast":["man","traveller"],"props":["book","map"],"direction":"书本提示鲁迅在日本教材也有介绍，路线再添咸亨酒店与纪念馆，随两人出发收尾。"}
+    ],
+    "L23-reading": [
+      {"from":31,"background":"river","cast":[],"props":["map","house"],"motion":"travel","direction":"地图先界定江南再显出五个古镇，沿运河进入早春的水乡总景。"},
+      {"from":36,"background":"3-L17/bridge","cast":[],"props":["stone","ship"],"motion":"compare","direction":"从乌镇石板窄巷切到周庄水路与桥，以地面和船上两个视角区分古镇看点；沈厅雕刻另留特写提示。"},
+      {"from":43,"background":"3-L56/backwater","cast":[],"props":["house","tree"],"motion":"inspect","direction":"檐廊沿河拉长代表西塘，再转到同里的庭园绿意和老建筑。"},
+      {"from":47,"background":"street","cast":[],"props":["house","map"],"motion":"travel","direction":"从朱家角两排店屋间的窄天空转到放生桥方位，最后回到上海、杭州、苏州的出发地图。"}
+    ]
+  },
+  "L24": {
+    "L24-dialogue": [
+      {"from":1,"background":"3-L41/city-evening","cast":["woman","man"],"props":["camera"],"direction":"勘景人员先被香港夜景吸引；相机停在栏前，李把眼前景色引入山顶机位提案。"},
+      {"from":9,"background":"3-L41/city-evening","cast":["man","woman"],"props":["cup","map"],"motion":"compare","direction":"用杯子在地图上试摆山顶与船上位置，说明为什么船上干杯更自然；只演讨论，不进入成片。"},
+      {"from":19,"background":"3-L41/city-evening","cast":["woman","man"],"props":["paper","pen"],"motion":"reveal","direction":"道具杯让位给脚本页，李准备删掉产品动作，只留品牌在片末出现的方案。"}
+    ],
+    "L24-reading": [
+      {"from":24,"background":"home","cast":["woman"],"props":["1-L27/television"],"motion":"compare","direction":"从看节目的观众切入，以电视画面切换提示节目中断，再把视点转到依广告运营的媒体一方。"},
+      {"from":29,"background":"theatre","cast":["man"],"props":["3-L45/tv-camera","radio"],"motion":"compare","direction":"并列广告歌和熟悉的艺人两种记忆抓手，随着反复播放让同一声音和面孔重新进入画面。"},
+      {"from":37,"background":"theatre","cast":[],"props":["4-L21/film-camera","watch"],"motion":"inspect","direction":"表盘强调十几到几十秒的篇幅；从获奖短故事转向公益讯息与企业形象，落回制作投入。"}
+    ]
+  },
+  "L25": {
+    "L25-dialogue": [
+      {"from":1,"background":"office","cast":["woman","man"],"props":["2-L37/hotel","3-L45/tv-camera"],"direction":"李逐项确认饭店、采访和嘉宾评委；佐藤的惊喜随着三个消息到齐才释放。"},
+      {"from":6,"background":"office","cast":["man","woman"],"props":["paper","cup"],"direction":"佐藤致谢，李把话题交还给整个团队；投稿数字分别对应料理与鸡尾酒组。"},
+      {"from":15,"background":"office","cast":["woman","man"],"props":["food","paper"],"motion":"inspect","direction":"翻看参赛创意的示例，再落到上海水都酒楼与陈总厨的协助，示例不当成比赛名次。"},
+      {"from":22,"background":"office","cast":["man","woman"],"props":["paper"],"direction":"佐藤追问特级厨师的含义，李说明多次拜访后才获同意；双人收在客气回礼。"}
+    ],
+    "L25-reading": [
+      {"from":31,"background":"shop","cast":[],"props":["food","globe"],"motion":"travel","direction":"超市熟食柜作为切口，地图从日本扩至各地，再缩到中国大城市与地方城市。"},
+      {"from":36,"background":"1-L43/tea-kitchen","cast":["fish"],"props":["food"],"motion":"compare","direction":"以鱼剪影提示原料，俯视比较卷寿司的里外层，强调反卷把米饭置外，再轮换馅料，区别于单纯增加生鱼。"},
+      {"from":43,"background":"1-L43/tea-kitchen","cast":[],"props":["food","map"],"motion":"compare","direction":"先以日本改编意面回应传统派疑问，再让各地风味沿地图回到日本，形成反向传播。"}
+    ]
+  },
+  "L26": {
+    "L26-dialogue": [
+      {"from":1,"background":"theatre","cast":["man","woman"],"props":["light"],"direction":"大厅正面先交代次日场地；两人看灯光与布置，顺势提起饭店的节能表彰。"},
+      {"from":6,"background":"theatre","cast":["woman","man"],"props":["food","paper"],"direction":"厨房方向只用食材提示，帮忙的请求从搬运转成会场检查，检查单留在大厅。"},
+      {"from":19,"background":"theatre","cast":["man","woman"],"props":["plane","2-L13/tour-calendar"],"motion":"compare","direction":"以末班飞机与办公室会程区分李、佐藤的去处，两人并不在香港同行。"},
+      {"from":26,"background":"theatre","cast":["woman","man"],"props":["paper"],"direction":"从工作清单抬头看向对方，搭档挖苦王的迟钝；不另插恋爱闪回。"}
+    ],
+    "L26-reading": [
+      {"from":31,"background":"sea","cast":[],"props":["globe","house"],"motion":"compare","direction":"先以极端天气类别引入，再从高山和极地的冰退看向海边低地；温度和海平面数值都标作原书时期。"},
+      {"from":39,"background":"space","cast":[],"props":["globe","light"],"motion":"inspect","direction":"围绕地球示意反复比较适度保温与气体增多后的升温，不把大气画成封闭硬壳。"},
+      {"from":42,"background":"factory","cast":[],"props":["car","tree"],"motion":"compare","direction":"一侧看生产交通的排放，一侧看森林减少导致的吸收来源下降，分清两股作用。"},
+      {"from":46,"background":"field","cast":[],"props":["light","tree"],"motion":"reveal","direction":"从节能和能源替代切到植树，再对照排放仍未改善的段落，落在跨国合作而非宣布问题解决。"}
+    ]
+  },
+  "L27": {
+    "L27-dialogue": [
+      {"from":1,"background":"theatre","cast":["woman","man"],"props":["3-L45/tv-camera","flower"],"direction":"先把记者放在布有樱花的会场前，再把采访视线交给佐藤。"},
+      {"from":7,"background":"theatre","cast":["woman","man"],"props":["3-L45/tv-camera","bottle"],"direction":"现场采访连续推进，从销量与铺货追问到市场为何接受；酒瓶只作比赛背景。"},
+      {"from":13,"background":"theatre","cast":["man","woman"],"props":["3-L45/tv-camera"],"direction":"佐藤把功劳归给中方同事，给出视线接力，记者跟着转去采访李。"},
+      {"from":22,"background":"theatre","cast":["woman","man"],"props":["telephone"],"motion":"reveal","direction":"采访突然中断，人物集中到李的一侧并请人呼叫急救；留在会场反应，不演医疗处置。"}
+    ],
+    "L27-reading1": [
+      {"from":28,"background":"study","cast":[],"props":["flower","computer"],"motion":"reveal","direction":"把报刊标题和超级计算机并置，花枝只作预报对象，不延续比赛采访。"},
+      {"from":34,"background":"study","cast":[],"props":["computer","2-L76/calendar"],"motion":"compare","direction":"按历史花期与气温资料、当季实测和预报、计算结果三步推进，特别区分五十年旧样本与三十年新样本。"},
+      {"from":37,"background":"1-L19/park","cast":[],"props":["flower","2-L76/calendar"],"motion":"compare","direction":"一边是预报日历，一边是尚未开的花枝；去年预测误差与今年寒潮均只作原报道语境，以悬问结尾。"}
+    ],
+    "L27-reading2": [
+      {"from":40,"background":"1-L19/park","cast":["woman","elder"],"props":["flower","food"],"motion":"reveal","direction":"从盼报花讯、担忧风雨过渡到带便当的赏花人群，表现专栏的生活观察。"},
+      {"from":46,"background":"study","cast":[],"props":["flower","food"],"motion":"inspect","direction":"按花、叶、木、树皮逐项聚焦其用途；花茶和樱饼在前，木器和茶罐放在后段。"},
+      {"from":51,"background":"1-L19/park","cast":[],"props":["flower","map"],"motion":"compare","direction":"从日本公园切到北京公园的地图标记，把赠树和原文约三周的花期差分开理解。"}
+    ]
+  },
+  "L28": {
+    "L28-dialogue": [
+      {"from":1,"background":"2-L65/clinic","cast":["woman","man"],"props":["bed"],"direction":"李在病床边认出佐藤；佐藤停在床旁，先用顺路来访的说法掩饰关切。"},
+      {"from":6,"background":"2-L65/clinic","cast":["woman","man"],"props":["bed","paper"],"direction":"她担心比赛被耽误，他说明比赛圆满，随即把话题带回休息与出院。"},
+      {"from":17,"background":"2-L65/clinic","cast":["man","woman"],"props":["bed","box"],"motion":"reveal","direction":"佐藤把当初的鼓励还给李，才想起手中的探病礼，把礼物递到床旁。"},
+      {"from":27,"background":"2-L65/clinic","cast":["man","woman"],"props":["box"],"direction":"礼物停在李这侧；她听到明天还会来，用同一句顺路反问收尾。"}
+    ],
+    "L28-reading": [
+      {"from":30,"background":"theatre","cast":["man"],"props":["computer","cup"],"motion":"reveal","direction":"宴会杯与技术展示提示特殊亲善大使登场；外形以旁白交代，不用人类演员冒充真实 ASIMO。"},
+      {"from":33,"background":"factory","cast":[],"props":["computer","box"],"motion":"compare","direction":"对照观众熟悉的人形概念与生产线上固定位置的机械臂，再借狭长缝隙提示搜救机器为何不同形。"},
+      {"from":38,"background":"home","cast":["elder"],"props":["clock","telephone"],"motion":"inspect","direction":"从拟人研究转到照护场景，把聊天、提醒与联络分成不同设想，不演成已经由机器全面替代照护。"},
+      {"from":43,"background":"museum","cast":[],"props":["flower","book"],"motion":"hold","direction":"菊花放在恰佩克作品旁，让文学中的反叛与今天的友伴设想形成反差，保留作者提问。"}
+    ]
+  },
+  "L29": {
+    "L29-dialogue": [
+      {"from":1,"background":"home","cast":["man","woman"],"props":["cup"],"direction":"庆功席上先等众人到齐，佐藤说完赛事回响才第一次举杯。"},
+      {"from":9,"background":"home","cast":["woman","man"],"props":["food","cup"],"direction":"焦点落到刚康复的李，席间把宫保鸡丁递向她；随后旁人注意到佐藤异常安静。"},
+      {"from":28,"background":"home","cast":["man","woman"],"props":["paper","cup"],"direction":"同事把总部召回猜成升迁，佐藤先澄清只是汇报；纸只代表通知，不呈现任命书。"},
+      {"from":43,"background":"home","cast":["woman","man"],"props":["cup"],"direction":"庆贺夹着可能分别的寂寞，再一次举杯，和开头为赛事干杯形成呼应。"}
+    ],
+    "L29-reading": [
+      {"from":50,"background":"space","cast":[],"props":["food","box"],"motion":"compare","direction":"把舱内工作与补充能量并置，从早期软管糊状食物跳到后来接近地面餐点的形态。"},
+      {"from":56,"background":"space","cast":[],"props":["cup","computer"],"motion":"inspect","direction":"依次读重量、气味、不飞散的条件；仅以液滴远离仪器的示意解释洒溅顾虑。"},
+      {"from":64,"background":"space","cast":[],"props":["food","box"],"motion":"compare","direction":"分开陈列向井千秋携带的日式食品与杨利伟的中华菜，表现菜单从维生走向享用。"}
+    ]
+  },
+  "L30": {
+    "L30-dialogue": [
+      {"from":1,"background":"office","cast":["elder","man"],"props":["paper"],"direction":"大阪会议桌上主持人把发言交给佐藤，佐藤请在座人先翻开手头资料。"},
+      {"from":5,"background":"office","cast":["man","elder"],"props":["paper","computer"],"direction":"佐藤先呈市场调查，再指出媒介普及不等于宣传有效；不补教材未提供的数据图。"},
+      {"from":10,"background":"office","cast":["man","elder"],"props":["computer","camera"],"motion":"compare","direction":"以采访相机提示中国同事的视角，屏幕上将故乡专栏与商品介绍分栏；最后引回资料里的访问量。"}
+    ],
+    "L30-reading": [
+      {"from":18,"background":"street","cast":[],"props":["house","map"],"motion":"compare","direction":"从阪神淡路转到苏门答腊近海与印度洋沿岸，用地图定位原书列举的灾害，不复演伤亡。"},
+      {"from":23,"background":"study","cast":[],"props":["stone","globe"],"motion":"inspect","direction":"用相邻岩块的慢移、积压、突然错动三态示意常见成因，再提示地层变形与回弹。"},
+      {"from":29,"background":"study","cast":[],"props":["map","computer"],"motion":"compare","direction":"从日本附近板块交界缩放到亚洲观测与共同研究；原书的预知展望不做成确定预报。"}
+    ]
+  },
+  "L31": {
+    "L31-dialogue": [
+      {"from":1,"background":"office","cast":["elder","man"],"props":["paper"],"direction":"前辈探问社长谈话，佐藤说出海外事业部部长的邀约；前辈前倾追问是否接受。"},
+      {"from":10,"background":"office","cast":["man","elder"],"props":["map","paper"],"motion":"compare","direction":"升迁邀约与中国地图同桌，佐藤坚持负责中国才接；两个角色的反应分开，不显示任命生效。"},
+      {"from":26,"background":"office","cast":["elder","man"],"props":["ticket","map"],"direction":"前辈把争论转成返程时间，佐藤谈上海与这一年自己如何改变。"},
+      {"from":36,"background":"office","cast":["elder","man"],"props":["cup"],"motion":"reveal","direction":"前辈突然追问是否有喜欢的人，佐藤短暂停顿后承认；最后由前辈提议请喝酒。"}
+    ],
+    "L31-reading": [
+      {"from":43,"background":"study","cast":["spider"],"props":["book"],"motion":"compare","direction":"书页上的蛛丝先是小说的脆弱象征，合上书后再转入真实材料，坠落只用叙述交代。"},
+      {"from":48,"background":"forest","cast":["spider"],"props":["tree"],"motion":"inspect","direction":"从独丝转为许多丝组成的束，树间只作承重试验的背景，以比例感区别独丝与丝束，不复现悬挂试验。"},
+      {"from":53,"background":"study","cast":["spider"],"props":["paper"],"motion":"compare","direction":"用单只蜘蛛与研究记录对照自然量产的困难和人工材料的研究方向；环保纤维是条件性的前景。"}
+    ]
+  },
+  "L32": {
+    "L32-dialogue": [
+      {"from":1,"background":"office","cast":["woman","man"],"props":["clock"],"direction":"先让李请示提前下班，再切到另一处办公位的同类告辞；时钟为去见面的铺垫。"},
+      {"from":10,"background":"3-L56/backwater","cast":["woman","man"],"props":["chair"],"motion":"reveal","direction":"李先占据水边座位，佐藤从画外问能否坐下；两人保持左右位置，让她认出声音。"},
+      {"from":18,"background":"3-L56/backwater","cast":["man","woman"],"props":["light"],"direction":"外滩的灯光联系这里的鼓励与香港夜景，只用当下江面承接回忆，听到最重要的人才拉近两人。"},
+      {"from":26,"background":"3-L56/backwater","cast":["woman","man"],"props":["chair"],"motion":"hold","direction":"李说出分别时的牵挂，佐藤提出在上海续写回忆；最后的询问留在同框，不替对方作答。"}
+    ],
+    "L32-reading": [
+      {"from":32,"background":"river","cast":["bird"],"props":["map"],"motion":"compare","direction":"先看东亚原有分布，再看衰减与原文记录的陕西栖地；通用鸟剪影只指代朱鹮。"},
+      {"from":36,"background":"field","cast":["bird"],"props":["book"],"motion":"reveal","direction":"从洋县重新发现七只转入保护中心与儿童宣教，再说明日本观察团及基金的合作。"},
+      {"from":41,"background":"river","cast":["bird"],"props":["map"],"motion":"travel","direction":"地图定位佐渡，读清原有种群的消失，再沿另一条路线交代中国赠鸟到达，不把两代种群混在一起。"},
+      {"from":47,"background":"field","cast":["bird"],"props":["tree"],"motion":"hold","direction":"历史繁殖数字落在保护阶段，结尾把镜头留给适宜栖地；自然飞翔是长期维护的目标。"}
+    ]
+  },
+  "R01": {
+    "R01-reading": [
+      {"from":1,"background":"shop","cast":["woman"],"props":["handbag","box"],"motion":"compare","direction":"用购物自带袋和居家分投两件小事开篇，建立家庭视角而非接续会话人物。"},
+      {"from":5,"background":"home","cast":[],"props":["handbag","bottle"],"motion":"compare","direction":"同样两件物品依次对应少产生、反复用、成为资源三个不同去向，按原文顺序读三个 R。"},
+      {"from":9,"background":"street","cast":[],"props":["box","computer"],"motion":"compare","direction":"街边集中点区分常规回收与大件付费；指定袋写名、减少至三分之一只归于所举地方。"},
+      {"from":16,"background":"home","cast":[],"props":["bottle","3-L19/cardboard-box"],"motion":"inspect","direction":"顺着原文的地方分类例子看瓶、纸盒和另行收集的食用油，不把示例剪成全国统一规则。"},
+      {"from":26,"background":"field","cast":[],"props":["box","handbag"],"motion":"compare","direction":"远处的处置空间与近处的自带袋构成对照，以源头少丢一点回应场地压力。"}
+    ]
+  },
+  "R02": {
+    "R02-reading": [
+      {"from":1,"background":"3-L03/temple","cast":["traveller"],"props":["book"],"motion":"inspect","direction":"年轻访客在入口停步，先辨庙与孔子的含义，再由原文追问为何日本有孔子庙。"},
+      {"from":4,"background":"study","cast":[],"props":["book","map"],"motion":"travel","direction":"从儒学进入江户教育谈校与庙的关系；地图由岩手移到冲绳，交代至圣庙重建。"},
+      {"from":10,"background":"3-L03/temple","cast":[],"props":["book","paper"],"motion":"compare","direction":"汤岛圣堂与学问所侧重教学历史，纸页转到昌平的地名来源，不与冲绳至圣庙混为一处。"},
+      {"from":14,"background":"museum","cast":["traveller"],"props":["stone","book"],"motion":"inspect","direction":"长崎段先看石像和附设博物馆，再回到庙宇祭礼；通用场景不是建筑实录。"},
+      {"from":20,"background":"3-L03/temple","cast":[],"props":["book"],"motion":"hold","direction":"入口的有朋自远方来引到翻开的论语，落在这些文字也进入学校阅读。"}
+    ]
+  },
+  "R03": {
+    "R03-reading": [
+      {"from":1,"background":"street","cast":["woman"],"props":["lens","tree"],"motion":"reveal","direction":"从初春行人不适转向杉林；镜片只提示花粉肉眼难见，不夸张地把花粉画成可见威胁。"},
+      {"from":3,"background":"forest","cast":[],"props":["map","tree"],"motion":"compare","direction":"按原文比较日本杉树、美国豚草、欧洲禾草，再从林地接到日本的季节性天气预报。"},
+      {"from":6,"background":"home","cast":["woman"],"props":["newspaper"],"motion":"hold","direction":"从生活受扰带到课文对过敏的解释与应对概览，报纸承载信息，画面不示范疗法或用药。"},
+      {"from":13,"background":"forest","cast":[],"props":["tree","paper"],"motion":"compare","direction":"依次回看战后植林、树龄增长及原文的飞散量观察，再保留防洪与水源之间的林地取舍。"},
+      {"from":18,"background":"forest","cast":["dog"],"props":["tree"],"motion":"hold","direction":"从长期林地管理计划回到与宠物散步的日常，保留作者谈长期相处的语气。"}
+    ]
+  },
+  "R04": {
+    "R04-reading": [
+      {"from":1,"background":"study","cast":[],"props":["book","paper"],"motion":"travel","direction":"从短歌称呼回溯和歌，书页铺开显示贵族社会到各阶层的创作，再聚焦万叶集的不同题材。"},
+      {"from":9,"background":"mountains","cast":[],"props":["coat","tree"],"motion":"hold","direction":"用绿山和鲜亮衣物作古歌意象，保留春尽夏来与白衣之间的视觉停顿。"},
+      {"from":12,"background":"study","cast":[],"props":["book","pen"],"motion":"compare","direction":"以五七五七七的分段来读三十一拍，再从古诗集翻到近现代振兴与口语短歌；读到冷时留给回应的停顿。"},
+      {"from":17,"background":"study","cast":[],"props":["book","flower"],"motion":"compare","direction":"将俳句三段十七拍与短歌五段区分，用梅与新茶提醒季语不能直接按现行月份判断。"},
+      {"from":22,"background":"3-L56/backwater","cast":[],"props":["book","stone"],"motion":"hold","direction":"从芭蕉及俳句传播过渡到古池一首；落点是水响后的静止，不用额外解说抢掉意象。"}
+    ]
+  }
+}

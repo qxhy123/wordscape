@@ -1,0 +1,62 @@
+[
+  {
+    "id": "beginner-1",
+    "title": "标准日本语 · 初级上册",
+    "level": "初级",
+    "description": "基本课文、应用课文，以及单元末独立阅读和实用场景对话。",
+    "totalUnits": 30,
+    "lessonCount": 24,
+    "authoredUnits": 30,
+    "sentenceCount": 969
+  },
+  {
+    "id": "beginner-2",
+    "title": "标准日本语 · 初级下册",
+    "level": "初级",
+    "description": "基本课文、应用课文，以及单元末独立阅读和实用场景对话。",
+    "totalUnits": 30,
+    "lessonCount": 24,
+    "authoredUnits": 30,
+    "sentenceCount": 989
+  },
+  {
+    "id": "intermediate-1",
+    "title": "标准日本语 · 中级上册",
+    "level": "中级",
+    "description": "每课会话与课文，以及附录的独立专栏日译；保留实际角色、段落和页码。",
+    "totalUnits": 20,
+    "lessonCount": 16,
+    "authoredUnits": 20,
+    "sentenceCount": 754
+  },
+  {
+    "id": "intermediate-2",
+    "title": "标准日本语 · 中级下册",
+    "level": "中级",
+    "description": "每课会话与课文，以及附录的独立专栏日译；保留实际角色、段落和页码。",
+    "totalUnits": 20,
+    "lessonCount": 16,
+    "authoredUnits": 20,
+    "sentenceCount": 904
+  },
+  {
+    "id": "advanced-1",
+    "title": "标准日本语 · 高级上册",
+    "level": "高级",
+    "description": "每课导入与正文或双场景商务会话，以及单元末名作の世界。",
+    "totalUnits": 15,
+    "lessonCount": 12,
+    "authoredUnits": 15,
+    "sentenceCount": 973
+  },
+  {
+    "id": "advanced-2",
+    "title": "标准日本语 · 高级下册",
+    "level": "高级",
+    "description": "每课导入与正文或双场景商务会话，以及单元末名作の世界。",
+    "totalUnits": 15,
+    "lessonCount": 12,
+    "authoredUnits": 15,
+    "sentenceCount": 1111
+  }
+]

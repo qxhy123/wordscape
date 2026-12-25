@@ -1,0 +1,63 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      # 言洲 React 前端即整个站点，部署在 /<仓库>/；课文数据、逐句录音等私有内容读资源源 ASSET_BASE/site。
+      - name: Build Wordscape app
+        working-directory: app
+        env:
+          NCE_BASE: /${{ github.event.repository.name }}/
+          VITE_ASSET_BASE: ${{ vars.ASSET_BASE || vars.VITE_ASSET_BASE }}
+          ASSET_BASE: ${{ vars.ASSET_BASE || vars.VITE_ASSET_BASE }}
+        run: |
+          npm ci
+          VITE_CONTENT_BASE="${ASSET_BASE:+${ASSET_BASE%/}/site}" npm run build
+
+      # 旧地址 /<仓库>/app/#/… 跳到根目录，保留 hash。
+      - name: Assemble site
+        run: |
+          cp -R app/dist _site
+          mkdir -p _site/app
+          printf '<!doctype html><meta charset="utf-8"><script>location.replace("../"+location.hash)</script>\n' > _site/app/index.html
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

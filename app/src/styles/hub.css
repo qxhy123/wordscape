@@ -1,0 +1,270 @@
+/* 言洲 · 学习总览 hubs (Today / Books / Me) — ported from assets/home.css + japanese/index.html */
+
+.hub-section {
+  margin: 28px 0;
+}
+.hub-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-bottom: 14px;
+}
+.hub-section-head h2 {
+  margin: 0;
+  font: 600 clamp(19px, 2.4vw, 24px) / 1.25 var(--serif);
+  color: var(--ink);
+}
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 14px;
+}
+.hub-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 20px;
+  border-radius: var(--r);
+  border: 1px solid var(--line);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+}
+.hub-kicker {
+  margin: 0;
+  font: 600 11.5px/1.3 var(--sans);
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+}
+.hub-big {
+  font: 600 30px/1.1 var(--serif);
+  color: var(--terra);
+  font-variant-numeric: tabular-nums;
+}
+.hub-big.is-zero {
+  color: var(--ink-4);
+}
+.hub-big small {
+  font: 400 13.5px var(--sans);
+  color: var(--ink-3);
+  margin-left: 4px;
+}
+.hub-meta {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-3);
+}
+.hub-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+.hub-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: border-color 0.2s var(--ease), color 0.2s, background-color 0.2s;
+}
+.hub-pill:hover {
+  border-color: var(--ink-4);
+  color: var(--ink);
+}
+.hub-pill.is-main {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.hub-pill.is-terra {
+  background: var(--terra-soft);
+  border-color: transparent;
+  color: var(--terra-ink);
+}
+
+/* ---------- tool tiles (entry links) ---------- */
+.hub-tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 10px;
+}
+.hub-tool {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--r);
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  transition: border-color 0.2s var(--ease), transform 0.25s var(--spring), box-shadow 0.2s;
+}
+.hub-tool:hover {
+  border-color: var(--terra);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+.hub-tool-ico {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--terra-soft);
+  color: var(--terra-ink);
+}
+.hub-tool.tone-sage .hub-tool-ico { background: var(--sage-soft); color: var(--sage-ink); }
+.hub-tool.tone-sky .hub-tool-ico { background: var(--sky-soft); color: var(--sky); }
+.hub-tool.tone-ochre .hub-tool-ico { background: var(--ochre-soft); color: var(--ochre); }
+.hub-tool b {
+  display: block;
+  font: 600 15px/1.3 var(--serif);
+}
+.hub-tool span {
+  display: block;
+  margin-top: 3px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+/* ---------- per-book study entries in Books banner ---------- */
+.hub-book-entries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* ---------- Japanese library ---------- */
+.hub-lib-intro {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 72ch;
+}
+.hub-lib-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 12px;
+}
+.hub-lib-card {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  border-radius: var(--r);
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  transition: border-color 0.2s var(--ease);
+}
+.hub-lib-card:hover,
+.hub-lib-card.is-on {
+  border-color: var(--terra);
+}
+.hub-lib-card h3 {
+  margin: 0;
+  font: 600 17px/1.3 var(--serif);
+}
+.hub-lib-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-3);
+}
+
+/* ---------- continue cards ---------- */
+.hub-continue {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 14px;
+}
+.hub-continue .hub-card {
+  border-left: 4px solid var(--terra);
+}
+.hub-continue h3 {
+  margin: 0;
+  font: 600 18px/1.3 var(--serif);
+}
+
+/* ---------- backup / sync / source boxes on Me ---------- */
+.hub-box {
+  display: grid;
+  gap: 12px;
+  padding: 18px 20px;
+  border-radius: var(--r);
+  border: 1px solid var(--line);
+  background: var(--card-2);
+  margin-top: 16px;
+}
+.hub-box h4 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 15px/1.3 var(--serif);
+  color: var(--ink);
+}
+.hub-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.hub-status {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-3);
+  min-height: 1.3em;
+}
+.hub-status.is-ok { color: var(--sage-ink); }
+.hub-status.is-err { color: var(--terra-ink); }
+.hub-input {
+  flex: 1 1 260px;
+  min-width: 0;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 14px;
+}
+.hub-input:focus {
+  outline: none;
+  border-color: var(--terra);
+}
+.hub-lan {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.hub-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--ink-4);
+  display: inline-block;
+}
+.hub-dot.is-on { background: var(--sage); }
+.hub-dot.is-err { background: var(--terra); }

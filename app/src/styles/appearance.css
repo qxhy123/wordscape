@@ -1,0 +1,12 @@
+/* 我的 → 英文字体 / 插画风格。Latin fonts come first; CJK glyphs fall through to the serif stack. */
+:root[data-font-style="sans"] {
+  --serif: "Helvetica Neue", "Segoe UI", Roboto, Arial, "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", serif;
+}
+:root[data-font-style="retro"] {
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", serif;
+}
+
+/* 经典插画：暖色、略带印刷感。 */
+:root[data-image-style="classic"] .illo img {
+  filter: sepia(0.28) saturate(0.82) contrast(1.06);
+}

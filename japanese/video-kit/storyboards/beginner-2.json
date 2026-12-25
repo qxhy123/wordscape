@@ -1,0 +1,535 @@
+{
+  "L25": {
+    "L25-basic": [
+      {"from":1,"background":"office","cast":["woman"],"props":["paper"],"direction":"她举起资料，翻至明天会议要用的那一页。"},
+      {"from":2,"background":"airport","cast":["woman"],"props":["ticket","plane"],"direction":"她对照手里的机票和窗外的飞机，限定明天要乘坐的航班。"},
+      {"from":3,"background":"home","cast":["woman","man"],"props":["radio"],"direction":"把镜头落在音响旁两人交接唱片的位置，强调递出的是在中国买的那张。"},
+      {"from":4,"background":"shop","cast":["woman"],"props":["computer"],"direction":"她在卖场试用样机，几次简单操作便确认选择。"},
+      {"from":5,"background":"office","cast":["man","woman"],"props":["paper"],"direction":"职员指着杂志中的人物提问；小李举起杂志向他介绍女演员。"},
+      {"from":7,"background":"office","cast":["man","woman"],"props":["telephone"],"direction":"切至接待台，前景男人循窗方向转头，远处的小戴守着电话。"},
+      {"from":9,"background":"study","cast":["man","woman"],"props":["book"],"direction":"问者探身看向桌边，她不合上书，只把昨天收到的书举给对方看。"},
+      {"from":11,"background":"office","cast":["man","woman"],"direction":"两位职员面对面谈论公司里的好歌手，回答者思考片刻才提出森的名字。"}
+    ],
+    "L25-application": [
+      {"from":13,"background":"street","cast":["man","woman"],"props":["car","map"],"direction":"森和小李在接机车上核对天安饭店的位置，先住旅店、再慢慢找房。"},
+      {"from":17,"background":"street","cast":[],"props":["car","plane"],"motion":"travel","direction":"随车远离机场，直路通向市区；逐渐拉远的飞机交代出发端。"},
+      {"from":19,"background":"street","cast":["man","woman"],"props":["radio"],"direction":"森听出日本歌，两人的视线转向音响；小李说唱片来自日本朋友。"},
+      {"from":25,"background":"factory","cast":[],"props":["car"],"motion":"reveal","direction":"车窗视点转向远处的新厂房，先留给听者观察，再揭晓它生产汽车零件。"},
+      {"from":29,"background":"street","cast":[],"props":["car","3-L51/route"],"motion":"hold","direction":"车的前进节奏放缓，三环路位置和拥堵同时成为话题，收在仍未走出车流的视点。"}
+    ]
+  },
+  "L26": {
+    "L26-basic": [
+      {"from":1,"background":"street","cast":["man","woman"],"props":["bicycle"],"direction":"两人站在只有一个座位的单车旁，后方那位抬手制止双人共乘。"},
+      {"from":2,"background":"home","cast":["man"],"props":["letter"],"direction":"出门归来才发现本该寄掉的信仍留在桌上。"},
+      {"from":3,"background":"home","cast":["woman"],"props":["radio","umbrella"],"direction":"听到明早可能有大雨，把伞预先放在门边，画面不切到明早。"},
+      {"from":4,"background":"office","cast":["woman"],"props":["chair"],"direction":"看向森的空座推测他今天也许不来，不将推测当成已确认的事。"},
+      {"from":5,"background":"study","cast":["man","woman"],"props":["paper","pen"],"direction":"男方问起桌上的画；小李把笔举起来，愉快地点头后略羞赧地笑笑。"},
+      {"from":8,"background":"office","cast":["man","woman"],"direction":"同事靠近告知吉田调职，对方诧异地回头，停一下才承认先前不知道。"},
+      {"from":11,"background":"office","cast":["woman","man"],"props":["clock"],"direction":"询问散会时间，用目光对到墙钟，只估计两点左右能结束。"},
+      {"from":13,"background":"office","cast":["man","woman"],"props":["chair"],"direction":"镜头转到马的席位，二人从仍无人落座推测他也许缺席。"}
+    ],
+    "L26-application": [
+      {"from":15,"background":"office","cast":["man","woman"],"direction":"初见时一方准备伸手，森先欠身；双方在方才错开的动作之后正式互报姓名。"},
+      {"from":19,"background":"office","cast":["woman","man"],"direction":"把刚才收回的手放在前景；杨提到握手习惯，森转问中国一般怎样招呼。"},
+      {"from":24,"background":"office","cast":["woman","man"],"direction":"森先略想，再依次抬手示意、作握手手势，最后用最常见的欠身收束。"},
+      {"from":27,"background":"office","cast":["woman","man"],"props":["clock","map"],"direction":"把谈话拉回眼前的行程：看一点半的钟、沿地图估算四五站，未实际拜访。"},
+      {"from":32,"background":"office","cast":["woman","man"],"direction":"临别时杨再伸手提醒，这次森看见手势才回应。"}
+    ]
+  },
+  "L27": {
+    "L27-basic": [
+      {"from":1,"background":"home","cast":["boy"],"props":["cup"],"direction":"童年回忆里的杯面轻晃，孩子停下来感受震动；不展示伤害。"},
+      {"from":2,"background":"theatre","cast":["man"],"props":["chair"],"motion":"travel","direction":"观众沿过道越过前排，径直走向习惯坐的末排。"},
+      {"from":3,"background":"home","cast":["woman"],"props":["food"],"direction":"小李手上吃饭，眼睛继续望着电视方向，同一镜头容下两个动作。"},
+      {"from":4,"background":"office","cast":["woman","man"],"direction":"职员在离开前回头向小李确认次日聚会。"},
+      {"from":5,"background":"school","cast":["woman","man"],"props":["book"],"direction":"话题回到学生时代，受问者展开经济学课本回想所学内容。"},
+      {"from":7,"background":"office","cast":["woman","man"],"props":["paper"],"direction":"在马仍忙着时先把待整理文件放在桌边，提醒有空再做。"},
+      {"from":9,"background":"shop","cast":["girl"],"props":["book"],"direction":"叶子在打工的柜台旁留着课本，用两个物件位置交代同时维持工作和学业。"},
+      {"from":12,"background":"station","cast":["man","woman"],"props":["cup","paper"],"direction":"以站前咖啡杯和工作文件提示昨天的地点与会面原因。"}
+    ],
+    "L27-application": [
+      {"from":15,"background":"field","cast":["man","elder"],"direction":"沿晨间公园小路靠近聚集处，前景散步人停下来看老人做锻炼。"},
+      {"from":20,"background":"field","cast":["elder","woman"],"direction":"平移到另一组，两人随节拍转身，其中一边转步一边唱。"},
+      {"from":23,"background":"field","cast":["man","elder"],"props":["ticket","money"],"direction":"切到入口回忆，两类入园者持票通过，话题从收费转到常客折扣。"},
+      {"from":29,"background":"field","cast":["girl","elder"],"props":["ball"],"direction":"童年回忆中孩子玩球，祖母在旁缓缓移步打太极，孩子不时抬头看。"},
+      {"from":33,"background":"field","cast":["woman"],"motion":"travel","direction":"回到成年后休息日的公园，放慢跟移，让跑者在凉爽时段舒展地通过画面。"}
+    ]
+  },
+  "L28": {
+    "L28-basic": [
+      {"from":1,"background":"office","cast":["man","woman"],"props":["map"],"direction":"马把地图递进叙述者手里，镜头跟到接收方。"},
+      {"from":2,"background":"station","cast":["man","elder"],"props":["handbag"],"direction":"森从老人手边接过沉重行李，替老人拎着往前走。"},
+      {"from":3,"background":"street","cast":["woman","man"],"props":["map"],"direction":"小李走在前面指点路线，森跟随她的指向看北京街景。"},
+      {"from":4,"background":"street","cast":["woman","man"],"props":["money"],"direction":"女士从路面捡起遗落的钱包，交还给来寻找的人。"},
+      {"from":5,"background":"home","cast":["man","woman"],"props":["coat"],"direction":"先点出颈边那件漂亮的衣饰，受礼人抚着它说明是生日礼物。"},
+      {"from":7,"background":"home","cast":["man","woman"],"props":["box"],"direction":"看到已封好的搬家纸箱，两人谈好第二天一起帮森。"},
+      {"from":9,"background":"study","cast":["man","woman"],"props":["paper"],"direction":"指着读不懂的那段文字，把文件移到一旁留待小戴翻译。"},
+      {"from":12,"background":"home","cast":["woman","man"],"props":["cup","box"],"direction":"用刚拆开的邮包和倒好的茶交代感谢的缘由。"}
+    ],
+    "L28-application": [
+      {"from":14,"background":"office","cast":["man","woman"],"props":["paper","map"],"direction":"森桌上摊开房源与地图，还没有落定；他点向刚联络到的中介。"},
+      {"from":18,"background":"office","cast":["man","woman"],"props":["map"],"direction":"已找到住处后，森把手指落在国贸附近，经理顺着地图答应以后带路。"},
+      {"from":28,"background":"home","cast":["man","woman"],"props":["box"],"direction":"在封箱中的房间说到明天帮忙搬的人，箱子还留在原处。"},
+      {"from":31,"background":"home","cast":["man","woman"],"props":["chair","paper"],"direction":"用家具订单和新居的摆放位置提示送货计划，最后提到经理送的冰箱。"}
+    ]
+  },
+  "L29": {
+    "L29-basic": [
+      {"from":1,"background":"home","cast":["man"],"props":["light"],"direction":"紧促指令之后手移向开关，灯光熄下。"},
+      {"from":2,"background":"school","cast":["teacher"],"props":["paper","pen"],"direction":"教师从题面上的阅读段落划到下方作答处。"},
+      {"from":3,"background":"street","cast":["officer"],"props":["car"],"direction":"车还没停稳，制服人员就在路边示意这里不能停车。"},
+      {"from":4,"background":"office","cast":["woman"],"props":["paper"],"direction":"走近张贴的告示并指向划线禁烟图识，不出现吸烟动作。"},
+      {"from":5,"background":"office","cast":["man","woman"],"props":["paper"],"direction":"同事压低声音转述部长原话，另一人立刻理齐待交的文件。"},
+      {"from":7,"background":"home","cast":["woman","boy"],"props":["book","pen"],"direction":"母亲在门口催促，孩子把笔停在没写完的作业页，示意母亲先洗。"},
+      {"from":10,"background":"factory","cast":["man","woman"],"props":["paper"],"direction":"两人在张贴警示的入口止步，一个问读法，一个指着告示解释含义。"},
+      {"from":13,"background":"field","cast":["man","woman"],"props":["flower"],"direction":"问者仰头指花，回答者顺着视线解释紫藤的名称。"}
+    ],
+    "L29-application": [
+      {"from":15,"background":"theatre","cast":["man","woman"],"direction":"卡拉OK座席里麦克风要交给森，小戴跟着席间的直白语气催森开唱。"},
+      {"from":18,"background":"theatre","cast":["woman","man"],"direction":"同伴先制止催促的手势，再用双手递麦表示礼貌的请托；小戴回身向森道歉。"},
+      {"from":23,"background":"theatre","cast":["woman","man"],"direction":"小戴回忆好友间的招手方式，谈话者用远近不同的坐位提示亲疏差别。"},
+      {"from":28,"background":"theatre","cast":["woman","man"],"direction":"让手势保持不变、称呼语气变换，以凸显中日对亲近者说法的比较。"},
+      {"from":32,"background":"field","cast":["woman"],"props":["ball"],"direction":"短切球场看台，观众随着球向前探身喊加油，说明时间紧迫时的例外。"}
+    ]
+  },
+  "L30": {
+    "L30-basic": [
+      {"from":1,"background":"bedroom","cast":["man"],"props":["clock","light"],"direction":"从深夜时钟移到床头灯，已经十一点，于是准备关灯就寝。"},
+      {"from":2,"background":"home","cast":["man"],"props":["telephone"],"direction":"他看了一眼工作包，转向电话考虑今天不去上班，不演成已请假。"},
+      {"from":3,"background":"home","cast":["woman"],"props":["paper"],"direction":"她将就诊所需纸张放在明天出门会拿的位置。"},
+      {"from":4,"background":"home","cast":["man"],"props":["box","paper"],"direction":"提起纸箱感到太沉，又把它放下准备填写快递单。"},
+      {"from":5,"background":"office","cast":["man","woman"],"props":["clock"],"direction":"下班时一人邀约，另一人在答应前想起明早得早起，带着歉意婉拒。"},
+      {"from":8,"background":"office","cast":["woman","man"],"props":["handbag"],"direction":"提包的动作引出准备告辞，留在原地的人朝门边道别。"},
+      {"from":11,"background":"river","cast":["man","woman"],"props":["map","ship"],"direction":"在地图上比划黄金周的长江航程，远处船只仅作计划的视觉参照。"},
+      {"from":14,"background":"office","cast":["woman","man"],"props":["paper"],"direction":"翻到周六的行程安排，指出去机场接客，而非一般的坐班。"}
+    ],
+    "L30-application": [
+      {"from":17,"background":"office","cast":["man","woman"],"props":["map"],"direction":"提议周末野餐，说到去哪儿时把地图展开并指向香山。"},
+      {"from":21,"background":"street","cast":["woman","man"],"props":["telephone"],"direction":"集合处森赶到后先道歉；用电话特写提示正要出门时有来电。"},
+      {"from":26,"background":"street","cast":["man","woman"],"props":["car","map"],"direction":"人到齐才收起地图准备出发，回程拟去的植物园仍是计划。"},
+      {"from":31,"background":"mountains","cast":["man","woman"],"direction":"香山步道上二人稍缓脚步让游人先过，谈起春游旺季。"},
+      {"from":34,"background":"mountains","cast":["man","woman"],"props":["tree"],"direction":"用当下春景收尾，森仰望山坡想象下回来看红叶，不跳到秋天。"}
+    ]
+  },
+  "L31": {
+    "L31-basic": [
+      {"from":1,"background":"office","cast":["woman"],"props":["computer"],"motion":"reveal","direction":"近看手指按下电源键，再移到亮起的屏幕，把条件和结果紧贴在一起。"},
+      {"from":2,"background":"office","cast":["man"],"props":["computer"],"direction":"另一台电脑偶尔无响应；保留男子一次停顿观察，不演成每次都坏。"},
+      {"from":3,"background":"office","cast":["man"],"props":["paper"],"direction":"马把散页合成顺序分明的一叠，在桌上展出完成的报告。"},
+      {"from":4,"background":"office","cast":["man","woman"],"direction":"有人朝门口看，转回同事询问小李会不会来。"},
+      {"from":5,"background":"street","cast":["man","woman"],"props":["map"],"direction":"问路人拦下路人，路人沿直街划线、以百货店作路标再指它旁边。"},
+      {"from":10,"background":"home","cast":["man","woman"],"props":["food"],"direction":"把早餐碟拉近边问是否每天吃，对方点头后补充偶尔会跳过。"},
+      {"from":13,"background":"street","cast":["woman","man"],"props":["umbrella"],"direction":"两人察觉下雨，抬头确认之后加快脚步回家。"},
+      {"from":16,"background":"office","cast":["woman","man"],"props":["chair"],"direction":"访客停在空办公桌边，接待者往门口示意马刚出去。"}
+    ],
+    "L31-application": [
+      {"from":18,"background":"field","cast":["boy","girl"],"props":["ball"],"motion":"reveal","direction":"拐过街角见到小公园，先发现正在对打的孩子，再看他们身前的固定球台。"},
+      {"from":22,"background":"field","cast":["man","woman"],"props":["ball"],"direction":"前景两位散步者观察球台的硬质边缘，球在台间来回说明可以随时来玩。"},
+      {"from":27,"background":"street","cast":["man","woman"],"props":["map","money"],"direction":"沿步行方向指去体育中心，二人问答开放对象和收费条件。"},
+      {"from":32,"background":"street","cast":["man","woman"],"props":["ticket","clock"],"direction":"仍在中心外谈游泳，焦点在会员身份与八点后的限制，不把办理画成已经完成。"},
+      {"from":38,"background":"street","cast":["woman","man"],"props":["watch"],"motion":"travel","direction":"看表发现快一点一刻，谈话结束，两人转身加快步子往会场赶。"}
+    ]
+  },
+  "L32": {
+    "L32-basic": [
+      {"from":1,"background":"home","cast":["woman"],"props":["ticket","paper"],"direction":"把游乐园门票放到周日那格行程旁，仍停在安排阶段。"},
+      {"from":2,"background":"theatre","cast":["woman","man"],"props":["ticket"],"direction":"两人确认第二天能参加的场次，目光落在同一张电影时刻单。"},
+      {"from":3,"background":"office","cast":["man"],"props":["paper","money"],"direction":"职员拿到通知后指向下月工资栏，并非现在就拿到涨幅。"},
+      {"from":4,"background":"school","cast":["man","woman"],"direction":"两人在小学门外聊听来的入学消息，不演孩子已经报到。"},
+      {"from":5,"background":"shop","cast":["man","woman"],"props":["car","money"],"direction":"拿奖金的职员在店外指着中意的车，对方顺着手势看过去。"},
+      {"from":7,"background":"station","cast":["woman","man"],"props":["train","ticket"],"direction":"一人以为搭列车，另一人把已选定的机票递到眼前纠正。"},
+      {"from":9,"background":"office","cast":["woman","man"],"props":["paper","handbag"],"direction":"小李指着公派行程的起止日，准备周一起三天的香港出差。"},
+      {"from":11,"background":"home","cast":["man","woman"],"props":["radio"],"direction":"两人听冬季流感的新闻预报，相互提醒留意，不展示真的有人染病。"}
+    ],
+    "L32-application": [
+      {"from":14,"background":"office","cast":["man","woman"],"props":["map","radio"],"direction":"小李展开北京路线，森担心天气；天气预报提供的是出游前的判断。"},
+      {"from":18,"background":"office","cast":["woman","man"],"props":["computer"],"direction":"屏幕前比对两人得到的消息，确认都会应邀去太田家。"},
+      {"from":21,"background":"office","cast":["man","woman"],"props":["computer","food"],"direction":"邮件中的包饺子聚会是想象插景，不把尚未开始的聚餐拍成现实。"},
+      {"from":25,"background":"office","cast":["man","woman"],"props":["paper"],"direction":"移开聚会邮件，转谈主人好相处以及宣传工作；收在留存联络方式的动作。"}
+    ]
+  },
+  "L33": {
+    "L33-basic": [
+      {"from":1,"background":"station","cast":[],"props":["train"],"motion":"hold","direction":"列车原在前行，突然止住，保持停下后的状态。"},
+      {"from":2,"background":"1-L119/dark-dining","cast":["woman"],"props":["light"],"direction":"进门先看灯，房间本来就是暗的，不表现谁把它关了。"},
+      {"from":3,"background":"home","cast":["man"],"props":["paper","money"],"direction":"森面前只剩消费单据，把奖金已花光的结果摆在桌面。"},
+      {"from":4,"background":"shop","cast":["woman"],"props":["food"],"motion":"inspect","direction":"糕点被放到视线中心，观者凑近觉得好吃但还没尝。"},
+      {"from":5,"background":"home","cast":["man","woman"],"props":["paper"],"direction":"两人看向打开的窗，风把桌纸吹起，答者以此指出并非人开窗。"},
+      {"from":7,"background":"study","cast":["woman","man"],"props":["paper"],"direction":"桌上要裁的纸没有工具，问者顺同伴指向俯身拉开抽屉。"},
+      {"from":9,"background":"home","cast":["man","woman"],"props":["watch"],"direction":"把祖父送的表摊在掌心，给对方看停住的指针。"},
+      {"from":11,"background":"school","cast":["woman","man"],"props":["ball","umbrella"],"direction":"运动器材仍待在场边，两人望天猜可能下雨和取消，不演出确定结果。"}
+    ],
+    "L33-application": [
+      {"from":13,"background":"airport","cast":["woman"],"props":["handbag"],"direction":"早到的小李在接机队伍旁踮脚寻找，一声呼唤让她转身。"},
+      {"from":16,"background":"airport","cast":["woman","traveller"],"direction":"小李和小野相认，面对面打量对方并笑着问候。"},
+      {"from":20,"background":"airport","cast":["man","traveller"],"direction":"森从队伍外赶来欠身道歉，小野转向他端详仍然熟悉的神情。"},
+      {"from":24,"background":"airport","cast":["man","traveller"],"props":["handbag"],"direction":"森预备帮提看似沉的行李，小野轻松扶起，解释留了空间装纪念品。"},
+      {"from":28,"background":"street","cast":["man","traveller"],"props":["car","handbag"],"direction":"行李已经移到接机车旁，先确认后备箱关着，再转向司机求助。"}
+    ]
+  },
+  "L34": {
+    "L34-basic": [
+      {"from":1,"background":"home","cast":["woman"],"props":["paper"],"direction":"从房间推向已挂在墙上的日历，强调挂好后的状态而非挂起动作。"},
+      {"from":2,"background":"home","cast":["woman"],"props":["chair"],"direction":"客人尚未到，她先收好座椅旁杂物，把房间预备齐整。"},
+      {"from":3,"background":"study","cast":["man"],"props":["letter","pen"],"direction":"太田提笔试写中文信，写一段停一下端详。"},
+      {"from":4,"background":"home","cast":["man"],"props":["money","paper"],"direction":"把钱收入留学储蓄，存款和桌上的留学资料组成目的关系。"},
+      {"from":5,"background":"field","cast":["woman","man"],"props":["car"],"direction":"问车的去向，森指向公园门前已经停好的车。"},
+      {"from":7,"background":"office","cast":["man","woman"],"props":["paper"],"direction":"一人拿着会议原稿请示，另一人示意先准备十份副本。"},
+      {"from":9,"background":"home","cast":["woman","man"],"props":["food"],"direction":"把试做好的咖喱端上桌，请先看再尝。"},
+      {"from":13,"background":"office","cast":["woman","man"],"direction":"太田应答时轻摇手，确认已经为健康改掉旧习惯，不示范吸烟。"}
+    ],
+    "L34-application": [
+      {"from":15,"background":"shop","cast":["woman","traveller"],"props":["paper"],"direction":"小李领小野到预订餐位，入座时才揭晓特意安排了擅长做烤鸭的店。"},
+      {"from":19,"background":"shop","cast":["woman","traveller"],"props":["food"],"motion":"reveal","direction":"烤鸭上桌先看颜色，尝过之后才露出惊喜，区分外观和真实味道。"},
+      {"from":26,"background":"shop","cast":["traveller","woman"],"props":["food"],"direction":"小野从观摩转为亲手包烤鸭，小李顺势把其他盘子推近，提醒明天行程紧。"},
+      {"from":30,"background":"shop","cast":["woman","traveller"],"props":["food","box"],"direction":"发现还有剩菜，于是拿出容器打包，不以满桌食物直接跳成空桌。"},
+      {"from":34,"background":"shop","cast":["woman","traveller"],"direction":"临离桌时小李提到另有卡拉OK预约，小野马上转身应邀。"}
+    ]
+  },
+  "L35": {
+    "L35-basic": [
+      {"from":1,"background":"field","cast":["woman"],"props":["umbrella","paper"],"direction":"在比赛告示前看天，保留雨天才取消的两种可能。"},
+      {"from":2,"background":"airport","cast":["woman"],"props":["book","ticket"],"direction":"送行人把中文书放在机票旁，叮嘱回国后也继续学习。"},
+      {"from":3,"background":"office","cast":["man"],"props":["paper"],"direction":"手指划过假期安排三天就到头，表现觉得不够长。"},
+      {"from":4,"background":"office","cast":["woman"],"props":["chair"],"motion":"reveal","direction":"先见空座，再带到独自在会议室的小李。"},
+      {"from":5,"background":"school","cast":["woman","man"],"props":["globe"],"direction":"问毕业后的打算，面向地球仪说到国外工作。"},
+      {"from":7,"background":"office","cast":["man","woman"],"direction":"马垂着眼，同事问不出缘由，镜头停在未得到答案的另一方。"},
+      {"from":10,"background":"office","cast":["woman","man"],"props":["paper"],"direction":"资料还没齐，小李按住手上的半叠纸，请对方稍等。"},
+      {"from":12,"background":"field","cast":["boy","man"],"props":["car"],"direction":"成人停在卡丁车外，身侧孩子才是获准乘坐的对象。"}
+    ],
+    "L35-application": [
+      {"from":14,"background":"home","cast":["woman","man"],"props":["cup","bottle"],"direction":"包饺子的桌边，一人持杯示意放多少酒，另一人等听清分量才作势调整。"},
+      {"from":17,"background":"home","cast":["woman","man"],"props":["food","book"],"direction":"小李捏好一枚饺子，对比照书做仍不顺手的人，最后约好有空再练。"},
+      {"from":24,"background":"home","cast":["woman","man"],"props":["cup","food"],"direction":"饺子备好后才举杯；说完祝词让杯口短暂相接。"},
+      {"from":26,"background":"home","cast":["man","woman"],"props":["food"],"direction":"从森面前的盘子切到女方的估量；三十个只是森对小野手艺的夸口。"}
+    ]
+  },
+  "L36": {
+    "L36-basic": [
+      {"from":1,"background":"office","cast":["man","woman"],"props":["clock"],"direction":"晚到的人到门边先欠身道歉，墙钟留作迟到线索。"},
+      {"from":2,"background":"study","cast":["woman"],"props":["paper","camera"],"direction":"把证件照放在护照申请表的贴照位置。"},
+      {"from":3,"background":"home","cast":["man"],"props":["bottle","cup"],"direction":"同一人一直以酒杯为关注中心，表现光顾着喝的偏重。"},
+      {"from":4,"background":"airport","cast":["officer"],"direction":"从入口外望进去，拉开景别才看清站着的警察。"},
+      {"from":5,"background":"office","cast":["woman","man"],"props":["paper"],"direction":"看看明天的工作安排，陈因此婉拒聚会。"},
+      {"from":7,"background":"street","cast":["woman","man"],"props":["camera"],"direction":"把袖珍相机放到掌心供对方看，单手即可收起。"},
+      {"from":10,"background":"home","cast":["woman","man"],"props":["food"],"direction":"用餐时对方注意到她总挑蔬菜，问原因后才提到减重。"},
+      {"from":12,"background":"office","cast":["woman","man"],"direction":"一人转向声音方向询问，另一人摇头表示没听见。"}
+    ],
+    "L36-application": [
+      {"from":14,"background":"field","cast":["woman","man"],"direction":"先侧耳听，顺另一人的手势抬头望空中，随着风筝的起伏确认声源。"},
+      {"from":19,"background":"field","cast":["woman","man"],"direction":"散步中谈从初来语言不通到现在能应付日常；说到流利时她摆手否认。"},
+      {"from":26,"background":"shop","cast":["woman"],"props":["food","money"],"direction":"转入她独自逛市场的插景：摊前以同一分量比较两种食材，体现重复用会说的话。"},
+      {"from":34,"background":"field","cast":["woman","man"],"direction":"回到并肩聊天，问及旅行时她摇头，说丈夫总忙着工作。"}
+    ]
+  },
+  "L37": {
+    "L37-basic": [
+      {"from":1,"background":"field","cast":["man"],"props":["ticket"],"direction":"把赛事终点和下一场入场资格并置；不表现已赢得冠军。"},
+      {"from":2,"background":"station","cast":["man","woman"],"props":["train","map"],"direction":"乘客问天安门，答者顺着地铁线路指出最方便的办法。"},
+      {"from":3,"background":"theatre","cast":["woman","man"],"props":["ticket"],"direction":"指向影院向朋友随口邀约，停在还没选定的时刻。"},
+      {"from":4,"background":"home","cast":["woman","man"],"props":["cup"],"direction":"从一位访客转向另一位，表现聚会见到的只是诸多来客中的例子。"},
+      {"from":5,"background":"office","cast":["man","woman"],"props":["telephone"],"direction":"找不到号码的一方把电话搁回去，同事指引他向小李询问。"},
+      {"from":7,"background":"street","cast":["man","woman"],"props":["watch"],"direction":"小李看过今天的时间婉拒，把视线抬回表示明天有空。"},
+      {"from":10,"background":"field","cast":["woman","man"],"props":["bicycle"],"direction":"两人边走边谈近来变胖，朋友指向休闲运动作建议。"},
+      {"from":12,"background":"shop","cast":["girl","woman"],"props":["coat","shoe"],"direction":"叶子先举外套，再展示鞋，给出特卖会带回的几样例子。"}
+    ],
+    "L37-application": [
+      {"from":14,"background":"street","cast":["man","woman"],"props":["map","car"],"direction":"地图上从北京比划到八达岭，先提高速，再对比铁路用时。"},
+      {"from":17,"background":"station","cast":["man","woman"],"props":["map","train"],"direction":"把路线焦点切换到北京北站的直达列车，接着点明八达岭是景点。"},
+      {"from":23,"background":"mountains","cast":["man","woman"],"props":["book"],"motion":"reveal","direction":"画册只占前景一角，移开才见远处山岭上的城墙意象，人物抬头看尺度。"},
+      {"from":25,"background":"mountains","cast":["woman","man"],"props":["map"],"direction":"手指沿着地图延伸，停在两种里程单位的对照处，只按课文展开。"},
+      {"from":28,"background":"shop","cast":["man","woman"],"props":["coat","money"],"direction":"到纪念品柜台比较衣物和纪念章，还留有继续慢慢挑选的余地。"}
+    ]
+  },
+  "L38": {
+    "L38-basic": [
+      {"from":1,"background":"office","cast":["woman","man"],"direction":"小戴接过和来访者交谈的任务，对话自然接续以表现能用英语交流。"},
+      {"from":2,"background":"study","cast":["man"],"props":["paper","pen"],"direction":"写大字后把纸举到稍远的阅读位置，突出写大的目的。"},
+      {"from":3,"background":"street","cast":["man"],"direction":"恢复后先试迈短步，再稳稳走出两步，表现重新能走路。"},
+      {"from":4,"background":"home","cast":["woman"],"props":["newspaper"],"direction":"早餐桌上主动把英文报展开，表现她规律坚持读报。"},
+      {"from":5,"background":"shop","cast":["woman","man"],"props":["food"],"direction":"寿司被推到小戴面前，待她肯定能吃再接近试吃。"},
+      {"from":8,"background":"office","cast":["woman","man"],"props":["clock","handbag"],"direction":"到约定时刻前包已备妥，小李让对方看随时能走的状态。"},
+      {"from":11,"background":"home","cast":["woman","elder"],"props":["coat"],"direction":"先看小野自己整理日式衣襟，只短提示这是随母亲学来的能力。"},
+      {"from":13,"background":"field","cast":["man","woman"],"props":["watch"],"direction":"两人谈保健习惯，清晨散步者看表控制每天约一小时。"}
+    ],
+    "L38-application": [
+      {"from":15,"background":"street","cast":["woman","traveller"],"props":["camera"],"direction":"在胡同口认出老街区，小李轻按小野手中的相机，提示居民区不要拍照。"},
+      {"from":19,"background":"street","cast":["traveller","woman"],"props":["map"],"motion":"travel","direction":"小野担心走不通，小李沿弯道比划出口并带她转进巷子。"},
+      {"from":22,"background":"street","cast":["woman","traveller"],"direction":"两人在幽窄巷中放慢脚步看传统街面，小李说平日有机会也来。"},
+      {"from":25,"background":"shop","cast":["woman","traveller"],"props":["food"],"direction":"油条递到手边尚冒热气，小野表示爱吃，小李先示意别急着入口。"},
+      {"from":28,"background":"street","cast":["traveller","woman"],"props":["house"],"direction":"从近处老房檐移视远处高楼方向，两人感叹还看得到的胡同少了。"}
+    ]
+  },
+  "L39": {
+    "L39-basic": [
+      {"from":1,"background":"study","cast":["woman"],"props":["book"],"direction":"先把眼镜扶正，再在戴着眼镜的状态下低头读书。"},
+      {"from":2,"background":"street","cast":["worker"],"props":["car"],"direction":"施工人员在车道旁，车辆贴近排队缓行，让拥堵和施工同时可见。"},
+      {"from":3,"background":"office","cast":["woman"],"props":["handbag"],"direction":"小李匆匆提包转向门外，不在原地磨蹭。"},
+      {"from":4,"background":"theatre","cast":["man"],"props":["ticket"],"direction":"用留存的票根带入去年日本观剧回忆，再回到现时叙述。"},
+      {"from":5,"background":"home","cast":["woman","man"],"props":["umbrella"],"direction":"伞靠在玄关，森已经出门；用未带走的伞回答问题。"},
+      {"from":7,"background":"station","cast":["woman","man"],"props":["train","clock"],"direction":"从晚到的小李和时钟讲到列车耽搁，不补拍事故细节。"},
+      {"from":10,"background":"station","cast":["man","woman"],"props":["train"],"direction":"两人来不及后退，一拨乘客挤上车，呈现早高峰。"},
+      {"from":12,"background":"home","cast":["man","woman"],"props":["letter"],"direction":"原本要去寄一封信，临出门从对方手里再接过一封。"}
+    ],
+    "L39-application": [
+      {"from":14,"background":"street","cast":["woman","traveller"],"props":["house"],"direction":"从仰望现存城门进入历史话题，旧火灾只在对白中交代。"},
+      {"from":17,"background":"street","cast":["woman","traveller"],"props":["ticket","handbag"],"direction":"入口先买票，再把随身包留在寄存处，之后才转向门内。"},
+      {"from":21,"background":"street","cast":["traveller","woman"],"props":["house"],"direction":"抬高视点往前望，远处屋影留得淡，回应晨雾看不远。"},
+      {"from":24,"background":"museum","cast":["woman","traveller"],"direction":"在已经进入的建筑群间停步，提到电影引起的向往，不插入虚构电影场面。"},
+      {"from":28,"background":"museum","cast":["traveller","woman"],"props":["camera"],"direction":"视线沿黄色瓦顶到蓝天，随后相机换到合照位置，建筑保留为背景。"}
+    ]
+  },
+  "L40": {
+    "L40-basic": [
+      {"from":1,"background":"street","cast":["woman","man"],"props":["handbag"],"direction":"朋友在门边等齐，准备转向餐馆方向，暂不坐下吃饭。"},
+      {"from":2,"background":"office","cast":["man"],"props":["paper"],"direction":"森的手还在归拢缺页中的资料，明确是正在准备。"},
+      {"from":3,"background":"airport","cast":["man"],"props":["ticket"],"direction":"马刚踏进入口，手中的票还没收，停在抵达瞬间。"},
+      {"from":4,"background":"station","cast":[],"props":["train"],"motion":"travel","direction":"镜头跟着单轨列车进站，去年刚开通由对白交代。"},
+      {"from":5,"background":"home","cast":["man"],"props":["telephone","handbag"],"direction":"森边接电话边准备迈出家门，但仍站在门内。"},
+      {"from":7,"background":"office","cast":["man","woman"],"props":["computer"],"direction":"森继续在屏幕前找末班飞机，示意查完再答。"},
+      {"from":10,"background":"office","cast":["woman","man"],"direction":"话题到结婚消息，答者立刻表示自己也是刚听到。"},
+      {"from":12,"background":"study","cast":["woman","man"],"props":["book"],"direction":"小李把书翻回开头附近，指出昨天才开始而非已读完。"}
+    ],
+    "L40-application": [
+      {"from":14,"background":"theatre","cast":["woman","man"],"direction":"迟到的人赶来前双手微抬道歉，先到的人迎上去说明也才刚到。"},
+      {"from":19,"background":"theatre","cast":["man","woman"],"props":["ticket"],"direction":"仍没买票，森走向售票处，让同伴留在入口等。"},
+      {"from":23,"background":"theatre","cast":["woman","traveller"],"direction":"抬眼打量新剧场外观，保留现在的建筑，旧楼由对话回顾。"},
+      {"from":26,"background":"theatre","cast":["traveller","woman"],"direction":"演出刚结束，小野跟着余韵轻点拍子，转身表达赞叹。"},
+      {"from":29,"background":"theatre","cast":["traveller","man"],"props":["camera"],"motion":"reveal","direction":"先向旁座找人，再跟手势转到舞台，小野已和演员摆好合影。"}
+    ]
+  },
+  "L41": {
+    "L41-basic": [
+      {"from":1,"background":"office","cast":["woman","man"],"props":["paper"],"direction":"部长看完材料夸奖小李，镜头落在受表扬的人身上。"},
+      {"from":2,"background":"office","cast":["man","woman"],"props":["camera"],"direction":"把不再工作的相机交回马的视线范围，关注物主反应而非演坏的过程。"},
+      {"from":3,"background":"home","cast":["woman","bird"],"motion":"hold","direction":"小鸟在窗边，养鸟的人留在原位目送，不演成有意放生。"},
+      {"from":4,"background":"street","cast":[],"props":["house","globe"],"direction":"用上海会址的概念画面和地球仪示意课文中的历史时间展望。"},
+      {"from":5,"background":"office","cast":["man","woman"],"direction":"太田在座位旁低头，问者走近才得知他被批评了。"},
+      {"from":9,"background":"office","cast":["woman","man"],"direction":"只留小李和同事交谈的当下，前因由朗读交代，不呈现咬伤。"},
+      {"from":11,"background":"forest","cast":["man","woman"],"props":["umbrella"],"direction":"营地回忆里雨伞先入画，二人谈的是遇雨的不便而非露营趣事。"},
+      {"from":15,"background":"shop","cast":["man","woman"],"props":["car"],"direction":"问答都围绕正在展示的车，沿外形轮廓引出设计者。"}
+    ],
+    "L41-application": [
+      {"from":18,"background":"office","cast":["woman","man"],"props":["clock"],"direction":"森回来先放慢脚步，墙钟提示晚归；问候引出堵车和通勤烦恼。"},
+      {"from":25,"background":"office","cast":["man","woman"],"props":["paper"],"direction":"话题落到调查报告的交付，森指着原稿回述经理的批评。"},
+      {"from":28,"background":"office","cast":["man"],"props":["paper","bottle"],"direction":"从署名页进入报告，摆出不同软饮示意类别，把重点留给最畅销的一瓶。"},
+      {"from":32,"background":"factory","cast":["worker"],"props":["computer","bottle"],"motion":"travel","direction":"镜头沿瓶子到电脑管控的生产出货，再回到产品包装作为命名和设计论点。"}
+    ]
+  },
+  "L42": {
+    "L42-basic": [
+      {"from":1,"background":"home","cast":["woman"],"props":["light","handbag"],"direction":"提包的人离开玄关后，镜头留在仍亮着的电视方向，交代原状态未变。"},
+      {"from":2,"background":"bedroom","cast":["man"],"props":["clock"],"direction":"闹钟已经设过，醒来的人发现仍错过了起床时间。"},
+      {"from":3,"background":"office","cast":["woman"],"props":["clock","paper"],"direction":"看会议结束时间，再看快到五点的钟，作出尚待确认的判断。"},
+      {"from":4,"background":"home","cast":["woman"],"props":["map","telephone"],"direction":"听到张仍住院后把旅行地图放下，明示推不出他会去旅行。"},
+      {"from":5,"background":"bedroom","cast":["man","woman"],"props":["paper"],"direction":"动一下窗边的帘影提示昨夜没关窗，现时的人谈起感冒后相互关照。"},
+      {"from":8,"background":"office","cast":["woman","man"],"props":["computer"],"direction":"电脑电源已亮却没有动静，两人发现并非没有开机，而是机器故障。"},
+      {"from":10,"background":"office","cast":["woman","man"],"props":["clock","chair"],"direction":"视点在空座与时间之间，离开一小时只是推断已到家的根据。"},
+      {"from":12,"background":"office","cast":["man","woman"],"props":["clock","paper"],"direction":"大家看着写好负责人安排的会议材料等太田，对照按说不迟到与仍未到场。"}
+    ],
+    "L42-application": [
+      {"from":15,"background":"office","cast":["woman","man"],"props":["telephone","paper"],"direction":"电话带出策划案未收到，女方看向森的送件记录，两人都觉得不对劲。"},
+      {"from":23,"background":"office","cast":["man","worker"],"props":["paper"],"direction":"把手上的策划案作为回忆转场，森到对方公司后只把文件托给代收者。"},
+      {"from":27,"background":"office","cast":["man"],"props":["telephone","paper"],"direction":"回到电话的另一端，太田终于看到文件，原来同事留着还未转交。"},
+      {"from":32,"background":"office","cast":["man","woman"],"props":["telephone","paper"],"direction":"双方在电话里相继致歉；太田重新打开策划案准备看，下周答复仍是预期。"}
+    ]
+  },
+  "L43": {
+    "L43-basic": [
+      {"from":1,"background":"home","cast":["woman","boy"],"props":["globe","handbag"],"direction":"陈让儿子准备留学，指向美国位置，画面停在出发前。"},
+      {"from":2,"background":"office","cast":["man","worker"],"props":["paper","pen"],"direction":"部长把任务纸推给太田，太田拿笔开始写报告。"},
+      {"from":3,"background":"office","cast":["worker","man"],"props":["chair"],"direction":"累了的人先指向椅子，得到许可前不急着坐下。"},
+      {"from":5,"background":"study","cast":["woman"],"props":["pen","paper"],"direction":"手持圆珠笔流畅划过纸面，突出笔写起来顺手。"},
+      {"from":6,"background":"home","cast":["boy","woman"],"props":["handbag"],"direction":"家长把购物袋交给孩子，聊天从这次差事转到平时让孩子帮忙。"},
+      {"from":9,"background":"street","cast":["man","woman"],"props":["map"],"direction":"接待方指向远处车站并提出叫部下送，客人欠身婉拒。"},
+      {"from":12,"background":"office","cast":["worker","man"],"props":["clock"],"direction":"不舒服的人先向部长请求早退，得到允许才转向门口。"},
+      {"from":15,"background":"station","cast":["man","woman"],"props":["map","train"],"direction":"两人为换乘站在复杂线路图前反复找交会点。"}
+    ],
+    "L43-application": [
+      {"from":17,"background":"office","cast":["man","woman"],"props":["paper"],"direction":"出发前决定派森和小李，先把客户汇报材料交到代表手中。"},
+      {"from":19,"background":"4-L08/conference","cast":["man","woman"],"props":["bottle","paper"],"direction":"把瓶子和产品名草案摆到讲台前，从质量转到名称是否简单亲切。"},
+      {"from":23,"background":"4-L08/conference","cast":["man","woman"],"props":["paper","bottle"],"direction":"提出“动力”时用名称和瓶子连起来，英语举例仅是讨论中的备选。"},
+      {"from":27,"background":"4-L08/conference","cast":["woman","man"],"props":["bottle","paper"],"direction":"转向红黄设计草样，把试制中的样品和讲台上的设想区分开。"},
+      {"from":30,"background":"4-L08/conference","cast":["man","woman"],"props":["bottle","money"],"direction":"对着样品谈略高定价与形象的关联，不表现消费者已经购买。"}
+    ]
+  },
+  "L44": {
+    "L44-basic": [
+      {"from":1,"background":"home","cast":["woman"],"direction":"她听到动静朝玄关望去，只保留疑似有人而不揭晓来客。"},
+      {"from":2,"background":"office","cast":["man","woman"],"direction":"同事察觉小野对森的关注，镜头只让观者看到一个眼神，不坐实两人的关系。"},
+      {"from":3,"background":"office","cast":["woman","man"],"props":["map"],"direction":"交谈者顺员工旅行听来的消息指向韩国，不演出已出行。"},
+      {"from":4,"background":"home","cast":["man"],"props":["food"],"direction":"午饭后推开吃得太多的餐盘，用饱胀姿势表示超出分量。"},
+      {"from":5,"background":"home","cast":["woman","girl"],"props":["paper"],"direction":"叶子收到结果消息，两人相互恭喜，公布前保持“好像”的语气。"},
+      {"from":7,"background":"home","cast":["man","woman"],"props":["radio"],"direction":"从炎热天色转到天气预报，两人听到热势可能持续。"},
+      {"from":10,"background":"street","cast":["woman","man"],"props":["ticket"],"direction":"游乐园入口客流多，两人从眼前人气谈到听说马下周也要去。"},
+      {"from":13,"background":"night","cast":["man","woman"],"props":["cup"],"direction":"举杯触发对昨晚露天座席的回忆，再由收回杯子的动作表示喝得有点多。"}
+    ],
+    "L44-application": [
+      {"from":16,"background":"office","cast":["man","woman"],"props":["bottle","map"],"direction":"视线从样品移到北京和上海两个首发地，两人谈目前看来不错的销路。"},
+      {"from":19,"background":"office","cast":["woman","man"],"props":["bottle"],"direction":"先把瓶子转向自己品评，再递给对方端详外观；口味、容器和命名按发言依次成为焦点。"},
+      {"from":26,"background":"office","cast":["man","woman"],"props":["map","bottle"],"direction":"从两个城市到全国的展望留在地图上，以举瓶时的笑意表示期待，不显示已卖得很好。"},
+      {"from":30,"background":"office","cast":["woman","man"],"props":["bottle","cup"],"direction":"下一种商品仍在研发；饮用镜头仅表现甜度和好喝，传闻中的健康评价不以医学图像背书。"}
+    ]
+  },
+  "L45": {
+    "L45-basic": [
+      {"from":1,"background":"office","cast":[],"props":["paper"],"direction":"用逐段降低的预测图示意少子化下的趋势，避免添加数字与既定年份。"},
+      {"from":2,"background":"study","cast":["woman"],"props":["book"],"direction":"读着读着视线慢下来，揉眼后把书略微放低。"},
+      {"from":3,"background":"home","cast":["man"],"props":["food","box"],"direction":"从包装取出易于准备的一餐，体现频繁选择它的两个理由。"},
+      {"from":4,"background":"study","cast":["man"],"props":["book"],"direction":"页数越翻越多，读者向前探身不舍得放下。"},
+      {"from":5,"background":"airport","cast":["man","woman"],"props":["ticket","plane"],"direction":"候机人谈赴中国游客渐增，机票和行李提示出行条件便利。"},
+      {"from":7,"background":"home","cast":["woman","boy"],"props":["coat"],"direction":"窗外才开始下雨，诚从窗边回头，母亲指向晒着的衣物。"},
+      {"from":10,"background":"mountains","cast":["woman","man"],"props":["shoe"],"direction":"休息日一人发出邀约，另一人看向步道调整鞋准备徒步。"},
+      {"from":13,"background":"shop","cast":["man","woman"],"props":["money","box"],"direction":"一人拿起便宜的商品，另一人看见品质问题后仍决定不买。"}
+    ],
+    "L45-application": [
+      {"from":16,"background":"night","cast":["woman","man"],"props":["house","light"],"motion":"reveal","direction":"从陈的指向抬到亮灯的上海市区，森驻足继续看夜景。"},
+      {"from":21,"background":"street","cast":["woman","man"],"props":["house"],"direction":"二人走向现代街面，陈对住久后的认识与森想到东京的印象形成对话。"},
+      {"from":27,"background":"station","cast":["woman","man"],"props":["train","map"],"direction":"沿机场到市中心的磁悬浮交通谈出行便利，把日后更多变化留作预测。"},
+      {"from":30,"background":"street","cast":["man","woman"],"props":["umbrella"],"direction":"察觉雨势将大，两人改变行走方向，到咖啡馆门口。"},
+      {"from":34,"background":"shop","cast":["woman","man"],"props":["cup","food"],"direction":"入店先看空座和整洁桌面，再因渐饿把菜单话题转到吃点东西。"}
+    ]
+  },
+  "L46": {
+    "L46-basic": [
+      {"from":1,"background":"shop","cast":["woman"],"props":["coat"],"direction":"手掌压过柔软面料，再放开看回弹，触感好比真皮草而不是证明是真货。"},
+      {"from":2,"background":"shop","cast":["woman"],"props":["coat"],"direction":"展开和服衣料一角，让视线停在版式和日式纹样上。"},
+      {"from":3,"background":"office","cast":["man"],"props":["paper","clock"],"direction":"叠起未完成文件，画面以九点的截止提示给仍在赶稿的职员。"},
+      {"from":4,"background":"street","cast":["man"],"props":["house"],"direction":"回家时停在熟悉街口，重新辨认留学期间变化的住家周边。"},
+      {"from":5,"background":"home","cast":["woman","man"],"props":["food"],"direction":"尝同一种菜后对看，水果联想只以口感比拟，不露出菜里混入柠檬的画面。"},
+      {"from":8,"background":"home","cast":["boy","woman"],"props":["globe"],"direction":"孩子指着地球仪说梦想，大人温和地笑着回应。"},
+      {"from":10,"background":"office","cast":["man","woman"],"props":["paper","letter"],"direction":"手在邮寄文件和月底标记之间来回，区分寄出与送达的期限。"},
+      {"from":13,"background":"shop","cast":["man","woman"],"props":["money"],"direction":"站在车行外谈价格，把未来假期打工留作筹钱计划。"}
+    ],
+    "L46-application": [
+      {"from":16,"background":"office","cast":["woman","man"],"props":["paper","map"],"direction":"先摊开今日候选点和下月初的时间表，树立必须尽快办完的目标。"},
+      {"from":19,"background":"office","cast":["woman","man"],"props":["chair"],"direction":"同步看进光线和空地；一人觉得像教室，另一人以宽敞明亮为优点。"},
+      {"from":22,"background":"street","cast":["man","woman"],"props":["car"],"direction":"用先前场地窗外车流的回忆解释更宽也更吵，再回到当前地点决定取舍。"},
+      {"from":27,"background":"street","cast":["woman","man"],"props":["house"],"direction":"出门看到沿街老建筑时确认是外滩，以眼前街景触发欧洲印象。"},
+      {"from":31,"background":"street","cast":["man","woman"],"props":["watch","map"],"direction":"看尚有时间后沿图指向南京路，出发前把顺路游览提上安排。"}
+    ]
+  },
+  "L47": {
+    "L47-basic": [
+      {"from":1,"background":"airport","cast":["teacher","woman"],"props":["ticket","plane"],"direction":"向周老师送行时递上明天的机票，谈话体现对老师的敬意。"},
+      {"from":2,"background":"office","cast":["woman"],"props":["chair"],"direction":"接待员指向已经空出的客座，客人不再在场。"},
+      {"from":3,"background":"office","cast":["worker","traveller"],"props":["chair"],"direction":"接待人微欠身，以掌心示意客座让来客坐下。"},
+      {"from":4,"background":"shop","cast":["teacher","woman"],"props":["food","paper"],"direction":"晚辈双手向老师递菜单，在老师选择前等候。"},
+      {"from":5,"background":"shop","cast":["woman","man"],"props":["box"],"direction":"礼貌询问是否买好了纪念品，答者把已买的包装提起来。"},
+      {"from":7,"background":"office","cast":["man","woman"],"props":["paper"],"direction":"请对方确认资料是否已看，听到太忙还没看才将原件轻放桌边。"},
+      {"from":10,"background":"shop","cast":["traveller","worker"],"props":["shoe"],"direction":"顾客问鞋区楼层，店员伸手朝通往四楼的扶梯方向指引。"},
+      {"from":13,"background":"office","cast":["woman","man"],"props":["clock"],"direction":"问部长几点回来，小野从进门方向转回说明已经回来了。"}
+    ],
+    "L47-application": [
+      {"from":16,"background":"airport","cast":["woman","man"],"props":["handbag","plane"],"direction":"接到社长后先问吃过没有，让航站远景承担他在机上用过餐的背景。"},
+      {"from":18,"background":"airport","cast":["woman","man"],"props":["map","car"],"direction":"把酒店和办公室两个去处作为选项，社长指向办公室一侧决定直奔现场。"},
+      {"from":23,"background":"office","cast":["woman","man"],"props":["chair"],"direction":"陈为社长让出入口，先环视宽敞明亮的室内再转向墙面。"},
+      {"from":25,"background":"office","cast":["man","woman"],"props":["paper"],"direction":"社长驻足看墙上赠画，随后谈话者把视线从画移回到小李调配事项。"},
+      {"from":31,"background":"office","cast":["woman","man"],"props":["telephone","paper"],"direction":"另一次汇报里传达社长满意，再指着次日东京行程说明不会顺访其他地点。"}
+    ]
+  },
+  "L48": {
+    "L48-basic": [
+      {"from":1,"background":"station","cast":["worker","traveller"],"props":["handbag"],"direction":"服务者先向旅客示意，再接过他手边的行李。"},
+      {"from":2,"background":"office","cast":["woman","man"],"props":["paper"],"direction":"说话人欠身并指次日时间，谦逊地约赴对方地点拜访。"},
+      {"from":3,"background":"office","cast":["woman","man"],"props":["paper"],"direction":"职员从对方手中接下待复印原件，主动承担工作。"},
+      {"from":4,"background":"study","cast":["woman","teacher"],"props":["paper"],"direction":"把审阅过的论文展开，学生动作聚焦于接受教授帮助。"},
+      {"from":5,"background":"office","cast":["woman","man"],"props":["computer"],"direction":"从昨日发信转到刚刚收到的回复，二人确认同一封来往邮件。"},
+      {"from":8,"background":"airport","cast":["traveller","worker"],"props":["map"],"direction":"问到来处，旅客自己指向地图上的北京回答。"},
+      {"from":10,"background":"home","cast":["traveller","woman"],"props":["handbag"],"direction":"来访者提包欠身告辞，主人在门边欠身送客。"},
+      {"from":13,"background":"shop","cast":["traveller","worker"],"props":["coat"],"direction":"客人把过小的衣服递给店员，店员承接并请客人稍候。"}
+    ],
+    "L48-application": [
+      {"from":16,"background":"office","cast":["man","woman"],"direction":"山田面向新同事完成初日自我介绍，欠身后耐心听接纳和鼓励。"},
+      {"from":24,"background":"office","cast":["woman"],"props":["telephone","letter"],"direction":"小李接到佐藤来电，手边邀请函提示对方已阅，两边以礼貌语往来。"},
+      {"from":30,"background":"office","cast":["woman"],"props":["telephone","paper"],"direction":"从礼貌客套进入新产品开发的请求，电话旁的资料仍待送出。"},
+      {"from":35,"background":"office","cast":["woman"],"props":["telephone","pen"],"direction":"小李记下明日下午的赴约，再用报姓名和复述拜访时间收束。"}
+    ]
+  },
+  "R01": {
+    "R01-reading": [
+      {"from":1,"background":"street","cast":["man"],"props":["house","train"],"direction":"用搬家后的新居和近旁地铁建立国贸一带的便利，旅客停在楼前辨认住址。"},
+      {"from":4,"background":"home","cast":["man","woman"],"props":["box"],"direction":"搬家箱从一位同事手中转给森，点明同事的实际帮助。"},
+      {"from":7,"background":"shop","cast":[],"props":["camera","paper"],"direction":"从欢迎会合照进入王府井餐馆回忆，照片成为介绍同事的引子。"},
+      {"from":12,"background":"shop","cast":["man","woman"],"props":["paper","computer"],"direction":"先在合影中指认小李与加藤，再用加藤发邮件的插景提示父女联系。"},
+      {"from":15,"background":"office","cast":["woman","worker"],"props":["telephone","book"],"direction":"陈的严谨和小戴的接待、上学分用工作台与课本表现，不把同事混成一人。"},
+      {"from":20,"background":"airport","cast":["man","woman"],"props":["cup","car"],"direction":"从照片里端杯的马切到当初和小李到机场接森，最后用并肩的接机动作承接同事相助。"}
+    ],
+    "R01-scene": [
+      {"from":25,"background":"office","cast":["man","woman"],"props":["paper","map"],"direction":"看房人先说明交通与租金要求，中介才摊开新建公寓的资料。"},
+      {"from":30,"background":"street","cast":["man","woman"],"props":["bus","map"],"direction":"手指从公寓到公交站划出行程，比划约十分钟和班次频率。"},
+      {"from":33,"background":"home","cast":["man","woman"],"props":["paper"],"direction":"中介请决定，看房人犹豫片刻仍想看别处，没有表现当场签约。"}
+    ]
+  },
+  "R02": {
+    "R02-reading": [
+      {"from":1,"background":"study","cast":["woman"],"props":["computer"],"direction":"先以邮箱画面承接日期、主题和称呼，再转向正在写回信的小野；无须另画邮箱地址。"},
+      {"from":7,"background":"study","cast":["woman"],"props":["computer","ticket"],"direction":"视线从森的邀请移到自己安排的去回日期，以另一侧姿态提示母亲劝阻。"},
+      {"from":12,"background":"study","cast":["woman"],"props":["computer","paper"],"direction":"在回信里读到太田的工作，看向假期安排把拜访和邀请森连成下一步。"},
+      {"from":17,"background":"mountains","cast":[],"props":["camera","paper"],"direction":"打开附件切到香山野餐照片，再收回这封信对北京相见的期待。"}
+    ],
+    "R02-scene": [
+      {"from":22,"background":"office","cast":["man","woman"],"props":["handbag"],"direction":"同事注意到铃木脸色欠佳，示意让他提包早回去。"},
+      {"from":26,"background":"office","cast":["man","woman"],"props":["paper"],"direction":"听说住院后二人对看，翻开日程商量分开探视的时间。"},
+      {"from":30,"background":"home","cast":["man","woman"],"props":["paper"],"direction":"铃木对着时间表说出院及复工打算；探望者在旁提醒别勉强。"}
+    ]
+  },
+  "R03": {
+    "R03-reading": [
+      {"from":1,"background":"home","cast":["woman","man"],"props":["food"],"direction":"在太田家聚会桌上落到小野带来的拿手菜，突出与饺子并列的新菜。"},
+      {"from":4,"background":"home","cast":["woman","man"],"props":["food"],"direction":"结子尝过后端详鸡肉，称赞软嫩和番茄入味，再向小野讨食谱。"},
+      {"from":9,"background":"home","cast":["woman"],"props":["food","box"],"direction":"小野指向留出的汤汁，解释储存及另作意面酱的用途。"},
+      {"from":12,"background":"home","cast":[],"props":["food","bottle"],"direction":"先把主要材料摆在台面上，用未下锅的一份食材引出顺序。"},
+      {"from":13,"background":"home","cast":["woman"],"props":["food"],"direction":"食材从调味裹粉到煎好变色，切换时保留同一个料理台的位置。"},
+      {"from":16,"background":"home","cast":["woman"],"props":["food","clock"],"direction":"从加入番茄到短暂炖煮，再在软嫩时回到最终调味，不改课文步骤。"}
+    ],
+    "R03-scene": [
+      {"from":18,"background":"street","cast":["woman","man"],"props":["money"],"direction":"失主停下翻随身物品，友人一起沿来路找，没有找到才决定报失。"},
+      {"from":23,"background":"office","cast":["officer","woman"],"props":["paper","pen"],"direction":"办事员边听钱包里的几类物品边登记，请失主等联系。"},
+      {"from":28,"background":"study","cast":["woman","man"],"props":["book","money"],"direction":"以图书馆桌边作为找回地点插景，最后回到失主松一口气的反应。"}
+    ]
+  },
+  "R04": {
+    "R04-reading": [
+      {"from":1,"background":"street","cast":["traveller"],"props":["telephone","house"],"direction":"小野站在天安门前打去日本，先见通话状态再揭示新换的手机。"},
+      {"from":6,"background":"study","cast":[],"props":["telephone","camera"],"direction":"手机旁依次让相机和通话功能入主构图，再过渡到视频与可视通话的例子。"},
+      {"from":9,"background":"street","cast":["traveller"],"props":["telephone","map"],"direction":"先展开纸地图又收回，视线改跟手中设备导航往前走。"},
+      {"from":12,"background":"shop","cast":["traveller","worker"],"props":["telephone","money"],"direction":"付款时让手机取代原本伸向现金的手，表现课文所说的支付功能。"},
+      {"from":15,"background":"street","cast":["traveller"],"props":["telephone","house"],"direction":"回到天安门前举手机取景，拍完转向写邮件发送的准备动作。"}
+    ],
+    "R04-scene": [
+      {"from":19,"background":"school","cast":["teacher","girl"],"props":["newspaper","book"],"direction":"教师从听懂多少问到能否独立读报，小徐边看报边翻词典查音。"},
+      {"from":24,"background":"school","cast":["teacher","girl"],"props":["paper"],"direction":"翻到面试安排，表示下周要面试但工作还未确定。"},
+      {"from":27,"background":"school","cast":["girl","teacher"],"props":["chair"],"direction":"用等候椅前的短练习让小徐挺直身体，清楚明快地向老师作答。"}
+    ]
+  },
+  "R05": {
+    "R05-reading": [
+      {"from":1,"background":"office","cast":[],"props":["bottle","map"],"direction":"运动饮料样品与中国、日本两处位置开篇，画面仍停在准备进军日本。"},
+      {"from":4,"background":"shop","cast":["woman","man"],"props":["bottle","money"],"direction":"手从价格移回容器，把红黄配色作为年轻顾客喜欢的视觉重点。"},
+      {"from":7,"background":"office","cast":["scientist"],"props":["bottle","paper"],"direction":"将营养与口味陈述放在研发者资料及课文转述里，不用身体或医疗图像把宣传背书为事实。"},
+      {"from":10,"background":"office","cast":["man"],"props":["map","bottle"],"direction":"手沿沿海销售地比划至内陆以及日本，扩大市场保持是报道当时的计划。"},
+      {"from":13,"background":"shop","cast":[],"props":["bottle"],"direction":"留在待售商品正面，让能否延续中国销路的问题不获预演答案。"}
+    ],
+    "R05-scene": [
+      {"from":16,"background":"office","cast":["man","woman"],"props":["paper"],"direction":"送资料的人到空办公位，接待同事用还摊着的文件说明铃木应会很快回来。"},
+      {"from":20,"background":"office","cast":["man","woman"],"props":["chair","paper"],"direction":"访客在等待椅边放下资料，请有空再见铃木，接待方歉意欠身。"},
+      {"from":24,"background":"office","cast":["man","worker"],"props":["paper"],"direction":"铃木回来先为久候道歉，吴起身回应，手中的资料仍待交接。"}
+    ]
+  },
+  "R06": {
+    "R06-reading": [
+      {"from":1,"background":"study","cast":["woman"],"props":["letter","pen"],"direction":"写信人望向初秋窗外，再在信纸上写给吉田的问候。"},
+      {"from":4,"background":"office","cast":["woman","man"],"props":["paper"],"direction":"旧日片段里同事把材料挪到一起帮忙，衔接对在日本受照顾的感谢。"},
+      {"from":8,"background":"office","cast":["woman","man"],"props":["paper","map"],"direction":"切回上海的新工位，地图提示调动；再让新人山田在旁整理宣传资料。"},
+      {"from":12,"background":"street","cast":["woman"],"props":["map","house"],"direction":"把上海名胜放在设想中的导览路线，保留邀请的条件，不表现吉田已经到访。"},
+      {"from":14,"background":"study","cast":["woman"],"props":["letter","pen"],"direction":"回到信纸写祝福和署名，待笔离纸后留住收件位置作为结尾。"}
+    ],
+    "R06-scene": [
+      {"from":20,"background":"office","cast":["girl","worker"],"props":["paper"],"direction":"小徐报姓名后，前台核对并示意在等候室等顺序叫名。"},
+      {"from":24,"background":"office","cast":["girl","man"],"props":["chair"],"direction":"召入后面试者在门边欠身，再走向座位。"},
+      {"from":26,"background":"office","cast":["man","girl"],"props":["paper"],"direction":"面试结束才告知最迟下周通知结果，小徐致谢起身离开，结果不预演。"}
+    ]
+  }
+}

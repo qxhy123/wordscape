@@ -1,0 +1,25 @@
+# Dependencies & build output
+node_modules/
+dist/
+tsconfig.tsbuildinfo
+
+# Local environment & logs
+.env
+.env.*
+!.env.example
+*.log
+
+# OS & Python artifacts
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+.venv/
+
+# Copyrighted NCE 1-4 lesson texts, excerpts & generated/recorded audio packs
+# Keep locally for development or host privately on Cloudflare R2 / CDN
+public/data/lessons/
+public/data/private/
+public/audio/
+scripts/modernization_log.json
+scripts/apply_modernizations.py

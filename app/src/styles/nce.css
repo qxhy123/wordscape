@@ -1,0 +1,2216 @@
+/* 言洲 · Wordscape — Curriculum, Classroom, Audio Dock, Dictation & Notes styles
+   Built strictly on Word Atlas design tokens for seamless light & dark themes. */
+
+/* ---------- Shared NCE tokens & helpers ---------- */
+
+.tone-sage {
+  --tone: var(--sage);
+  --tone-ink: var(--sage-ink);
+  --tone-soft: var(--sage-soft);
+}
+.tone-sky {
+  --tone: var(--sky);
+  --tone-ink: var(--sky);
+  --tone-soft: var(--sky-soft);
+}
+.tone-ochre {
+  --tone: var(--ochre);
+  --tone-ink: var(--ochre);
+  --tone-soft: var(--ochre-soft);
+}
+.tone-terra {
+  --tone: var(--terra);
+  --tone-ink: var(--terra-ink);
+  --tone-soft: var(--terra-soft);
+}
+
+.nce-cefr-badge {
+  background: var(--tone-soft, var(--paper-2));
+  color: var(--tone-ink, var(--ink-2));
+}
+
+.nce-bar {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--paper-2);
+  overflow: hidden;
+}
+.nce-bar > i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--tone, var(--terra));
+  transition: width 0.5s var(--ease);
+}
+
+.nce-spin {
+  animation: nce-spin 0.9s linear infinite;
+}
+@keyframes nce-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.nce-empty {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 56px 24px;
+  border-radius: var(--r-lg);
+  background: var(--card);
+  border: 1px dashed var(--line-strong);
+  color: var(--ink-3);
+}
+.nce-empty h3 {
+  font-family: var(--serif);
+  font-size: 20px;
+  color: var(--ink);
+}
+
+/* ---------- Books Page (四册课程目录) ---------- */
+
+.nce-books-head .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nce-book-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.nce-book-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 12px;
+  padding: 18px 18px 16px;
+  border-radius: var(--r-lg);
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 0.25s var(--spring),
+    border-color 0.2s var(--ease),
+    box-shadow 0.25s var(--ease),
+    background-color 0.2s var(--ease);
+  overflow: hidden;
+}
+.nce-book-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--tone);
+  opacity: 0.4;
+  transition: opacity 0.2s var(--ease), height 0.2s var(--ease);
+}
+.nce-book-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in oklab, var(--tone) 55%, var(--line-strong));
+  box-shadow: var(--shadow);
+}
+.nce-book-card:hover::before {
+  opacity: 0.9;
+}
+.nce-book-card.is-active {
+  border-color: var(--tone);
+  background: color-mix(in oklab, var(--tone-soft) 28%, var(--card));
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--tone) 32%, transparent),
+    var(--shadow);
+}
+.nce-book-card.is-active::before {
+  opacity: 1;
+  height: 4px;
+}
+
+.nce-book-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.nce-book-numeral {
+  font: 700 11px/1 var(--mono);
+  letter-spacing: 0.14em;
+  color: var(--tone-ink);
+}
+.nce-book-titles {
+  display: grid;
+  gap: 2px;
+}
+.nce-book-title {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.nce-book-en {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+.nce-book-sub {
+  font-size: 12.5px;
+  color: var(--ink-3);
+  margin-top: 2px;
+}
+.nce-book-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.nce-book-prog {
+  display: grid;
+  gap: 6px;
+  margin-top: auto;
+}
+.nce-book-prog-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.nce-book-prog-head b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.nce-book-pct {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--tone-ink);
+  font-weight: 600;
+}
+.nce-book-foot {
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.nce-book-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--tone-ink);
+}
+.nce-book-indicator.is-idle {
+  color: var(--ink-3);
+  font-weight: 500;
+}
+.nce-book-card:hover .nce-book-indicator.is-idle {
+  color: var(--ink);
+}
+
+/* Active Book Overview Banner */
+.nce-book-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 24px 28px;
+  border-radius: var(--r-xl);
+  background:
+    radial-gradient(460px 220px at 100% 0%, color-mix(in oklab, var(--tone) 12%, transparent), transparent 72%),
+    var(--card);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.nce-book-banner-main {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 10px;
+}
+.nce-book-banner-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.nce-book-banner-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.8vw, 30px);
+  line-height: 1.2;
+  color: var(--ink);
+}
+.nce-book-banner-en {
+  font-size: 0.62em;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink-3);
+}
+.nce-book-banner-desc {
+  color: var(--ink-2);
+  font-size: 14.5px;
+  line-height: 1.65;
+  max-width: 66ch;
+}
+.nce-book-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 6px;
+}
+.nce-book-continue-title {
+  font-size: 13.5px;
+  color: var(--ink-3);
+}
+.nce-book-banner-ring {
+  flex: none;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+.nce-ring-inner {
+  display: grid;
+  justify-items: center;
+  line-height: 1.15;
+}
+.nce-ring-inner strong {
+  font-family: var(--serif);
+  font-size: 24px;
+  color: var(--ink);
+}
+.nce-ring-inner span {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+.nce-ring-caption {
+  font-size: 12px;
+  color: var(--ink-3);
+  font-weight: 500;
+}
+
+/* Filter bar */
+.nce-books-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.nce-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 240px;
+  max-width: 420px;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s var(--ease);
+}
+.nce-search-box:focus-within {
+  border-color: var(--terra);
+}
+.nce-search-ico {
+  color: var(--ink-3);
+  flex: none;
+  margin-right: 9px;
+}
+.nce-search-box input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  outline: none;
+  font-size: 14px;
+  color: var(--ink);
+}
+.nce-search-box input::placeholder {
+  color: var(--ink-4);
+}
+.nce-search-clear {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  color: var(--ink-3);
+}
+.nce-search-clear:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+.nce-chip-count {
+  margin-left: 6px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  opacity: 0.72;
+}
+
+/* Unit Groups & Cards */
+.nce-groups {
+  display: grid;
+  gap: 32px;
+}
+.nce-group {
+  display: grid;
+  gap: 14px;
+}
+.nce-group-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.nce-group-title {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.nce-group-note {
+  font-size: 13px;
+  color: var(--ink-3);
+  margin-top: 2px;
+}
+.nce-group-stat {
+  font-size: 12.5px;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.nce-group-stat b {
+  color: var(--ink);
+}
+
+.nce-unit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+  gap: 14px;
+}
+.nce-unit-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px 14px;
+  border-radius: var(--r);
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 0.22s var(--spring),
+    border-color 0.2s var(--ease),
+    box-shadow 0.22s var(--ease);
+}
+.nce-unit-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in oklab, var(--terra) 48%, var(--line-strong));
+  box-shadow: var(--shadow);
+}
+.nce-unit-card.is-done {
+  border-color: color-mix(in oklab, var(--sage) 42%, var(--line));
+}
+.nce-unit-card.is-recent {
+  border-color: var(--terra);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--terra) 22%, transparent), var(--shadow-sm);
+}
+
+.nce-unit-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.nce-unit-label {
+  font: 600 12px/1 var(--mono);
+  letter-spacing: 0.03em;
+  color: var(--ink-3);
+}
+.nce-unit-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.nce-unit-status.is-new {
+  background: var(--paper-2);
+  color: var(--ink-3);
+}
+.nce-unit-status.is-learning {
+  background: var(--ochre-soft);
+  color: var(--ochre);
+}
+.nce-unit-status.is-done {
+  background: var(--sage-soft);
+  color: var(--sage-ink);
+}
+
+.nce-unit-body {
+  display: grid;
+  gap: 3px;
+}
+.nce-unit-en {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.nce-unit-zh {
+  font-size: 13.5px;
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+
+.nce-unit-foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.nce-unit-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  background: var(--paper-2);
+  color: var(--ink-2);
+}
+.nce-unit-pill.is-notes {
+  background: var(--sky-soft);
+  color: var(--sky);
+}
+.nce-unit-pill.is-dict {
+  background: var(--terra-soft);
+  color: var(--terra-ink);
+}
+.nce-unit-dur {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+/* ---------- Lesson Classroom Page ---------- */
+
+.nce-lesson-page {
+  max-width: 980px;
+  padding-bottom: calc(var(--tab) + 132px);
+}
+
+.nce-lesson-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.nce-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px 6px 8px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  transition: color 0.18s, border-color 0.18s, background-color 0.18s;
+}
+.tabbar {
+  grid-template-columns: repeat(5, 1fr);
+}
+.nce-back-link {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.nce-back-link:hover {
+  color: var(--ink);
+  border-color: var(--ink-4);
+}
+.nce-lesson-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.nce-step-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: var(--ink-2);
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  transition: color 0.18s, border-color 0.18s;
+}
+.nce-step-btn:hover:not(.is-disabled) {
+  color: var(--ink);
+  border-color: var(--ink-4);
+}
+.nce-step-btn.is-disabled {
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+/* Lesson Header */
+.nce-lesson-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+.nce-lesson-head-main {
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+}
+.nce-lesson-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.nce-lesson-title {
+  font-size: clamp(28px, 4.2vw, 44px);
+}
+.nce-lesson-zh {
+  font-size: 17px;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+.nce-lesson-head-actions {
+  flex: none;
+}
+.nce-done-btn {
+  height: 42px;
+  padding: 0 18px;
+  font-size: 14px;
+}
+
+/* Warm-up Listening Question Card */
+.nce-warmup-card {
+  padding: 16px 20px;
+  border-radius: var(--r);
+  background:
+    linear-gradient(135deg, color-mix(in oklab, var(--ochre-soft) 50%, transparent), transparent 70%),
+    var(--card);
+  border: 1px solid color-mix(in oklab, var(--ochre) 32%, var(--line));
+  margin-bottom: 22px;
+  display: grid;
+  gap: 8px;
+}
+.nce-warmup-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.nce-warmup-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ochre);
+}
+.nce-warmup-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: var(--ink-2);
+  background: var(--paper-2);
+  transition: color 0.16s, background-color 0.16s;
+}
+.nce-warmup-toggle:hover {
+  color: var(--ink);
+  background: var(--paper-3);
+}
+.nce-warmup-en {
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.nce-warmup-zh {
+  font-size: 14px;
+  color: var(--ink-2);
+  padding-top: 6px;
+  border-top: 1px dashed var(--line-strong);
+}
+
+/* 4 Classroom Mode Tabs */
+.nce-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  border-radius: var(--r);
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  margin-bottom: 20px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nce-tabs::-webkit-scrollbar {
+  display: none;
+}
+.nce-tab {
+  flex: 1;
+  min-width: max-content;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-3);
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.nce-tab:hover {
+  color: var(--ink);
+}
+.nce-tab.is-on {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+.nce-tab.is-on svg {
+  color: var(--terra);
+}
+.nce-tab-badge {
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--paper-2);
+  color: var(--ink-3);
+}
+.nce-tab.is-on .nce-tab-badge {
+  background: var(--terra-soft);
+  color: var(--terra-ink);
+}
+.nce-tab-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sky);
+}
+
+.nce-panel {
+  display: grid;
+  gap: 16px;
+}
+.nce-panel-title {
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---------- Tab 1: 精读点读 ---------- */
+
+.nce-read-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.nce-read-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.nce-toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.18s var(--ease);
+}
+.nce-toggle-pill:hover {
+  border-color: var(--ink-4);
+  color: var(--ink);
+}
+.nce-toggle-pill.is-on {
+  background: var(--terra-soft);
+  border-color: color-mix(in oklab, var(--terra) 45%, transparent);
+  color: var(--terra-ink);
+  font-weight: 600;
+}
+
+.nce-shadow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: var(--ochre-soft);
+  color: var(--ochre);
+  font: 600 12.5px/1 var(--mono);
+  animation: nce-pulse 1.2s ease-in-out infinite;
+}
+@keyframes nce-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
+.nce-read-hint {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.nce-lines {
+  display: grid;
+  gap: 10px;
+}
+.nce-line {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 14px;
+  padding: 16px 20px;
+  border-radius: var(--r);
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition:
+    border-color 0.2s var(--ease),
+    background-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+.nce-line:hover {
+  border-color: var(--line-strong);
+}
+.nce-line.is-active {
+  border-color: color-mix(in oklab, var(--terra) 55%, var(--line));
+  background: color-mix(in oklab, var(--terra-soft) 24%, var(--card));
+  box-shadow:
+    inset 3px 0 0 var(--terra),
+    var(--shadow-sm);
+}
+
+.nce-line-gutter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding-top: 2px;
+}
+.nce-line-play {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: var(--paper-2);
+  color: var(--ink-2);
+  transition: background-color 0.18s, color 0.18s, transform 0.2s var(--spring);
+}
+.nce-line-play:hover {
+  background: var(--terra-soft);
+  color: var(--terra-ink);
+  transform: scale(1.06);
+}
+.nce-line-play.is-on {
+  background: var(--terra);
+  color: #fff;
+}
+.nce-line-loop {
+  width: 26px;
+  height: 22px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  color: var(--ink-3);
+  background: transparent;
+  border: 1px solid transparent;
+  transition: background-color 0.16s, color 0.16s, border-color 0.16s;
+}
+.nce-line-loop:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+.nce-line-loop.is-on {
+  background: color-mix(in oklab, var(--terra-soft) 72%, var(--card));
+  border-color: color-mix(in oklab, var(--terra) 48%, transparent);
+  color: var(--terra-ink);
+}
+.nce-line.is-looping {
+  border-color: color-mix(in oklab, var(--terra) 65%, var(--line));
+}
+.nce-inline-ico {
+  display: inline-block;
+  vertical-align: -2px;
+  margin: 0 1px;
+}
+.nce-line-num {
+  font: 600 11px/1 var(--mono);
+  color: var(--ink-3);
+  margin-top: 2px;
+}
+.nce-line-time {
+  font: 500 10.5px/1 var(--mono);
+  color: var(--ink-4);
+}
+
+/* Subtle 3-bar waveform */
+.nce-wave {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 13px;
+}
+.nce-wave i {
+  display: block;
+  width: 2.5px;
+  border-radius: 2px;
+  background: currentColor;
+  animation: nce-wave-bar 0.8s ease-in-out infinite;
+}
+.nce-wave i:nth-child(1) {
+  height: 6px;
+  animation-delay: 0s;
+}
+.nce-wave i:nth-child(2) {
+  height: 12px;
+  animation-delay: 0.18s;
+}
+.nce-wave i:nth-child(3) {
+  height: 8px;
+  animation-delay: 0.34s;
+}
+@keyframes nce-wave-bar {
+  0%,
+  100% {
+    transform: scaleY(0.45);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.nce-line-body {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+.nce-line-en {
+  font-family: var(--serif);
+  font-size: clamp(18px, 2.1vw, 21px);
+  line-height: 1.62;
+  color: var(--ink);
+  cursor: text;
+}
+.nce-line-zh {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.nce-line-zh.is-primary {
+  font-size: 16.5px;
+  color: var(--ink);
+}
+
+/* Lesson vocabulary inline underline highlight */
+.nce-vocab-hit .lookup-word {
+  background: color-mix(in oklab, var(--ochre-soft) 72%, transparent);
+  border-bottom: 2px solid color-mix(in oklab, var(--ochre) 75%, transparent);
+  padding: 0 3px;
+  margin: 0 -1px;
+  border-radius: 5px;
+  font-weight: 500;
+}
+.nce-vocab-hit .lookup-word:hover,
+.nce-vocab-hit .lookup-word.is-open {
+  background: var(--terra-soft);
+  color: var(--terra-ink);
+  border-bottom-color: var(--terra);
+}
+
+/* ---------- Syntax constituent coloring (editorial pigments) ---------- */
+.nce-syntax-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border-radius: var(--r-sm);
+  background: var(--card-2);
+  border: 1px solid var(--line);
+}
+
+.nce-syn-chip {
+  --syn-fg: var(--ink-2);
+  --syn-bg: var(--paper-2);
+  --syn-line: var(--line-strong);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--syn-line);
+  background: var(--card);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.16s var(--ease);
+}
+
+.nce-syn-chip:hover {
+  border-color: var(--syn-fg);
+  color: var(--ink);
+}
+
+.nce-syn-chip.is-active {
+  background: var(--syn-bg);
+  border-color: var(--syn-fg);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.nce-syn-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--syn-fg);
+  flex-shrink: 0;
+}
+
+.nce-syn-chip-sub {
+  --syn-fg: var(--sky);
+  --syn-bg: var(--sky-soft);
+  --syn-line: color-mix(in oklab, var(--sky) 36%, transparent);
+}
+.nce-syn-chip-pred {
+  --syn-fg: var(--terra);
+  --syn-bg: var(--terra-soft);
+  --syn-line: color-mix(in oklab, var(--terra) 36%, transparent);
+}
+.nce-syn-chip-obj {
+  --syn-fg: var(--sage);
+  --syn-bg: var(--sage-soft);
+  --syn-line: color-mix(in oklab, var(--sage) 36%, transparent);
+}
+.nce-syn-chip-prep {
+  --syn-fg: var(--ochre);
+  --syn-bg: var(--ochre-soft);
+  --syn-line: color-mix(in oklab, var(--ochre) 38%, transparent);
+}
+.nce-syn-chip-conn {
+  --syn-fg: var(--plum);
+  --syn-bg: color-mix(in oklab, var(--plum) 14%, transparent);
+  --syn-line: color-mix(in oklab, var(--plum) 36%, transparent);
+}
+.nce-syn-chip-mod {
+  --syn-fg: var(--ink-3);
+  --syn-bg: color-mix(in oklab, var(--ink-3) 12%, transparent);
+  --syn-line: color-mix(in oklab, var(--ink-3) 34%, transparent);
+}
+
+.nce-syn-legend-tip {
+  margin-left: auto;
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+.nce-syn {
+  --syn-fg: var(--ink-2);
+  --syn-bg: transparent;
+  --syn-border: var(--line-strong);
+  padding: 1px 3px;
+  border-radius: 5px;
+  background: var(--syn-bg);
+  border-bottom: 2px solid var(--syn-border);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: opacity 0.16s var(--ease), background-color 0.16s var(--ease);
+}
+
+.nce-syn-sub {
+  --syn-fg: var(--sky);
+  --syn-bg: color-mix(in oklab, var(--sky-soft) 70%, transparent);
+  --syn-border: color-mix(in oklab, var(--sky) 65%, transparent);
+}
+
+.nce-syn-pred {
+  --syn-fg: var(--terra);
+  --syn-bg: color-mix(in oklab, var(--terra-soft) 76%, transparent);
+  --syn-border: color-mix(in oklab, var(--terra) 72%, transparent);
+}
+
+.nce-syn-obj {
+  --syn-fg: var(--sage);
+  --syn-bg: color-mix(in oklab, var(--sage-soft) 72%, transparent);
+  --syn-border: color-mix(in oklab, var(--sage) 68%, transparent);
+}
+
+.nce-syn-prep {
+  --syn-fg: var(--ochre);
+  --syn-bg: color-mix(in oklab, var(--ochre-soft) 68%, transparent);
+  --syn-border: color-mix(in oklab, var(--ochre) 66%, transparent);
+}
+
+.nce-syn-conn {
+  --syn-fg: var(--plum);
+  --syn-bg: color-mix(in oklab, var(--plum) 12%, transparent);
+  --syn-border: color-mix(in oklab, var(--plum) 58%, transparent);
+}
+
+.nce-syn-mod {
+  --syn-fg: var(--ink-3);
+  --syn-bg: color-mix(in oklab, var(--ink-3) 8%, transparent);
+  --syn-border: color-mix(in oklab, var(--ink-3) 44%, transparent);
+  border-bottom-style: dashed;
+}
+
+.nce-syn.is-dim {
+  opacity: 0.28;
+  background: transparent;
+  border-bottom-color: transparent;
+}
+
+/* Keep lesson-vocab highlight cleanly legible inside syntax spans */
+.is-syntax-on .nce-vocab-hit .lookup-word {
+  background: transparent;
+  border-bottom: none;
+  padding: 0;
+  margin: 0;
+  font-weight: 700;
+  text-decoration: underline wavy color-mix(in oklab, var(--terra) 75%, transparent);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+
+.is-syntax-on .nce-vocab-hit .lookup-word:hover,
+.is-syntax-on .nce-vocab-hit .lookup-word.is-open {
+  background: color-mix(in oklab, var(--paper) 65%, transparent);
+  color: var(--ink);
+  border-radius: 3px;
+}
+
+.nce-line-reveal-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.nce-line-eye {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-3);
+  background: var(--paper-2);
+  transition: color 0.16s, background-color 0.16s;
+}
+.nce-line-eye:hover {
+  color: var(--ink);
+  background: var(--paper-3);
+}
+
+/* ---------- Tab 2: 本课词汇 ---------- */
+
+.nce-vocab-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 22px;
+  border-radius: var(--r-lg);
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-sm);
+}
+.nce-vocab-breakdown {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-3);
+  margin-top: 4px;
+}
+.nce-vocab-breakdown .is-mastered {
+  color: var(--sage-ink);
+  font-weight: 600;
+}
+.nce-vocab-breakdown .is-learning {
+  color: var(--ochre);
+  font-weight: 600;
+}
+.nce-fsrs-btn {
+  height: 44px;
+  padding: 0 20px;
+}
+
+.nce-vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+.nce-vocab-card {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  gap: 14px;
+  padding: 14px;
+  border-radius: var(--r);
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition:
+    transform 0.22s var(--spring),
+    border-color 0.18s var(--ease),
+    box-shadow 0.22s var(--ease);
+}
+.nce-vocab-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in oklab, var(--terra) 45%, var(--line-strong));
+  box-shadow: var(--shadow);
+}
+.nce-vocab-thumb {
+  width: 82px;
+  height: 82px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--paper-2);
+  flex: none;
+}
+.nce-vocab-thumb .illo {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: inherit;
+}
+.nce-vocab-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.nce-vocab-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.nce-vocab-word {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nce-vocab-pill {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.nce-vocab-pill.is-done {
+  background: var(--sage-soft);
+  color: var(--sage-ink);
+}
+.nce-vocab-pill.is-learning {
+  background: var(--ochre-soft);
+  color: var(--ochre);
+}
+.nce-vocab-pill.is-new {
+  background: var(--paper-2);
+  color: var(--ink-3);
+}
+.nce-vocab-phon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.nce-vocab-speaks {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.nce-vocab-zh {
+  font-size: 13.5px;
+  color: var(--ink-2);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.nce-vocab-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+.nce-mini-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-3);
+  background: var(--paper-2);
+  transition: color 0.16s, background-color 0.16s;
+}
+.nce-mini-action:hover {
+  color: var(--ink);
+  background: var(--paper-3);
+}
+.nce-mini-action.is-on {
+  background: var(--sage-soft);
+  color: var(--sage-ink);
+}
+.nce-mini-action.is-saved {
+  background: var(--terra-soft);
+  color: var(--terra-ink);
+}
+
+/* ---------- Tab 3: 语法精讲 & MarkdownView ---------- */
+
+.nce-notes-card {
+  padding: 26px 28px;
+  border-radius: var(--r-lg);
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-sm);
+}
+.nce-notes-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.nce-md {
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.78;
+}
+.nce-md > * + * {
+  margin-top: 12px;
+}
+.nce-md-h {
+  font-family: var(--serif);
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.35;
+  margin-top: 24px;
+}
+.nce-md > .nce-md-h:first-child {
+  margin-top: 0;
+}
+.nce-md-h1,
+.nce-md-h2 {
+  font-size: 21px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.nce-md-h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 17.5px;
+  color: var(--terra-ink);
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px dashed var(--line-strong);
+}
+.nce-md > .nce-md-h3:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.nce-md-h3::before {
+  content: "";
+  width: 4px;
+  height: 16px;
+  border-radius: 99px;
+  background: var(--terra);
+  flex: none;
+}
+.nce-md-h4 {
+  font-size: 15.5px;
+  color: var(--ink);
+  margin-top: 18px;
+}
+.nce-md-h5,
+.nce-md-h6 {
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nce-md-h5::before,
+.nce-md-h6::before {
+  content: "";
+  width: 4px;
+  height: 15px;
+  border-radius: 99px;
+  background: var(--terra);
+  flex: none;
+}
+.nce-md ul,
+.nce-md ol {
+  margin: 10px 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 6px;
+}
+.nce-md li {
+  color: var(--ink-2);
+}
+.nce-md strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.nce-md code {
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: color-mix(in oklab, var(--paper-2) 85%, var(--line));
+  border: 1px solid var(--line);
+  font: 500 13.5px/1.45 var(--mono);
+  color: var(--ink);
+}
+.nce-md blockquote {
+  margin: 14px 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--ochre);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  background: color-mix(in oklab, var(--ochre-soft) 45%, var(--paper));
+  color: var(--ink-2);
+}
+.nce-md blockquote p + p {
+  margin-top: 6px;
+}
+.nce-md-example {
+  margin: 14px 0;
+  padding: 14px 18px;
+  border-radius: var(--r-sm);
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+.nce-md-example p + p {
+  margin-top: 6px;
+}
+.nce-md-example-gap {
+  height: 8px;
+}
+.nce-md-pre {
+  margin: 14px 0;
+  padding: 14px 16px;
+  border-radius: var(--r-sm);
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  overflow-x: auto;
+  font: 500 13.5px/1.6 var(--mono);
+}
+.nce-md-pre code {
+  background: none;
+  padding: 0;
+}
+.nce-md-table-wrap {
+  margin: 16px 0;
+  overflow-x: auto;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-strong);
+}
+.nce-md-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.nce-md-table th,
+.nce-md-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  line-height: 1.65;
+}
+.nce-md-table thead th {
+  background: var(--paper-2);
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.nce-md-table tbody tr:nth-child(even) td {
+  background: color-mix(in oklab, var(--paper-2) 38%, transparent);
+}
+.nce-md-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.nce-md hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 20px 0;
+}
+
+/* Fallback curated notes */
+.nce-notes-fallback {
+  display: grid;
+  gap: 22px;
+}
+.nce-notes-fallback-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.nce-notes-block {
+  display: grid;
+  gap: 10px;
+}
+.nce-notes-block h4 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 17px;
+  color: var(--ink);
+}
+.nce-notes-q-en {
+  font-family: var(--serif);
+  font-size: 17px;
+  color: var(--ink);
+}
+.nce-notes-q-zh {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.nce-notes-entry-list {
+  display: grid;
+  gap: 12px;
+}
+.nce-notes-entry {
+  padding: 14px 16px;
+  border-radius: var(--r-sm);
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 8px;
+}
+.nce-notes-entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+.nce-notes-entry-word {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--terra-ink);
+  border-bottom: 1px dotted currentColor;
+}
+.nce-notes-entry-zh {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.nce-notes-entry-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.nce-notes-entry-tip svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--ochre);
+}
+.nce-notes-cols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.nce-notes-col-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--paper-2);
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.nce-notes-key-lines {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 10px;
+}
+
+/* ---------- Tab 4: 句子听写 ---------- */
+
+.nce-dict-wrap {
+  display: grid;
+  gap: 16px;
+}
+.nce-dict-top {
+  display: grid;
+  gap: 12px;
+  padding: 16px 20px;
+  border-radius: var(--r);
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+}
+.nce-dict-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.nce-dict-counter {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.nce-dict-counter b {
+  font-family: var(--serif);
+  font-size: 18px;
+  color: var(--ink);
+}
+.nce-dict-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.nce-dict-dot {
+  min-width: 30px;
+  height: 28px;
+  padding: 0 7px;
+  border-radius: 8px;
+  font: 600 12px/1 var(--mono);
+  background: var(--paper-2);
+  color: var(--ink-3);
+  border: 1px solid transparent;
+  transition: all 0.16s var(--ease);
+}
+.nce-dict-dot:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+.nce-dict-dot.is-good {
+  background: var(--sage-soft);
+  color: var(--sage-ink);
+}
+.nce-dict-dot.is-warn {
+  background: var(--ochre-soft);
+  color: var(--ochre);
+}
+.nce-dict-dot.is-cur {
+  border-color: var(--terra);
+  box-shadow: 0 0 0 2px var(--terra-soft);
+  color: var(--ink);
+}
+
+.nce-dict-card {
+  display: grid;
+  gap: 14px;
+  padding: 22px 24px;
+  border-radius: var(--r-lg);
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-sm);
+}
+.nce-dict-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.nce-dict-play {
+  height: 40px;
+  padding: 0 18px;
+  font-size: 14px;
+}
+.nce-dict-zh-hint {
+  padding: 10px 14px;
+  border-radius: var(--r-sm);
+  background: var(--paper-2);
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.nce-dict-label {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.nce-dict-textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: var(--r-sm);
+  background: var(--paper);
+  border: 1.5px solid var(--line-strong);
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--ink);
+  resize: vertical;
+  min-height: 92px;
+  transition: border-color 0.18s var(--ease), box-shadow 0.18s var(--ease);
+}
+.nce-dict-textarea:focus {
+  outline: none;
+  border-color: var(--terra);
+  box-shadow: 0 0 0 3px var(--terra-soft);
+}
+.nce-dict-textarea:disabled {
+  opacity: 0.72;
+}
+
+.nce-dict-result {
+  display: grid;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: var(--r);
+  background: var(--card-2);
+  border: 1px solid var(--line-strong);
+}
+.nce-dict-score-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.nce-dict-score {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.nce-dict-score.is-good {
+  background: var(--sage-soft);
+  color: var(--sage-ink);
+}
+.nce-dict-score.is-warn {
+  background: var(--terra-soft);
+  color: var(--terra-ink);
+}
+.nce-dict-diff-box {
+  display: grid;
+  gap: 10px;
+}
+.nce-dict-diff-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 10px;
+}
+.nce-dict-diff-tag {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.nce-dict-tokens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.5;
+}
+.nce-tok {
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+.nce-tok.is-same {
+  background: var(--sage-soft);
+  color: var(--sage-ink);
+}
+.nce-tok.is-wrong {
+  background: var(--terra-soft);
+  color: var(--terra-ink);
+  text-decoration: line-through;
+}
+.nce-tok.is-extra {
+  background: var(--paper-2);
+  color: var(--ink-3);
+  text-decoration: line-through;
+}
+.nce-tok.is-missing {
+  background: var(--ochre-soft);
+  color: var(--ochre);
+  font-weight: 600;
+}
+
+.nce-dict-chars {
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1.7;
+  word-break: break-word;
+}
+.nce-ch.is-same {
+  color: var(--sage-ink);
+}
+.nce-ch.is-wrong,
+.nce-ch.is-extra {
+  background: var(--terra-soft);
+  color: var(--terra-ink);
+  text-decoration: line-through;
+  border-radius: 3px;
+}
+.nce-ch.is-missing {
+  background: var(--ochre-soft);
+  color: var(--ochre);
+  font-weight: 700;
+  border-radius: 3px;
+}
+.nce-dict-ans-zh {
+  font-size: 13.5px;
+  color: var(--ink-2);
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+}
+
+.nce-dict-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 6px;
+}
+.nce-dict-actions-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- Sticky Bottom Audio Dock ---------- */
+
+.nce-dock {
+  position: fixed;
+  z-index: 40;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  width: min(940px, calc(100vw - 24px));
+  padding: 10px 16px;
+  border-radius: 22px;
+  background: color-mix(in oklab, var(--card) 92%, transparent);
+  backdrop-filter: saturate(1.4) blur(18px);
+  -webkit-backdrop-filter: saturate(1.4) blur(18px);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-lg);
+}
+.nce-dock-inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+}
+.nce-dock-transport {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.nce-dock-play {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: var(--terra);
+  color: #fff;
+  box-shadow: 0 8px 20px -8px color-mix(in oklab, var(--terra) 85%, transparent);
+  transition: transform 0.2s var(--spring), filter 0.18s;
+}
+.nce-dock-play:hover {
+  transform: scale(1.05);
+  filter: brightness(1.04);
+}
+.nce-dock-play:active {
+  transform: scale(0.95);
+}
+.nce-play-nudge {
+  transform: translateX(1px);
+}
+
+.nce-dock-scrub {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.nce-dock-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.nce-dock-time {
+  font-family: var(--mono);
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.nce-dock-line-status {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nce-dock-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--paper-2);
+  color: var(--ink-2);
+}
+.nce-dock-badge.is-shadow {
+  background: var(--ochre-soft);
+  color: var(--ochre);
+}
+.nce-dock-badge.is-tts {
+  background: var(--sky-soft);
+  color: var(--sky);
+}
+
+.nce-scrub-wrap {
+  position: relative;
+  height: 18px;
+  display: flex;
+  align-items: center;
+}
+.nce-scrub-track {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--paper-3);
+  overflow: hidden;
+}
+.nce-scrub-track > i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--terra);
+  transition: width 0.08s linear;
+}
+.nce-scrub-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.nce-dock-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.nce-dock-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  color: var(--ink-2);
+  font: 600 12.5px/1 var(--sans);
+  white-space: nowrap;
+  transition: all 0.16s var(--ease);
+}
+.nce-dock-pill:hover {
+  border-color: var(--ink-4);
+  color: var(--ink);
+}
+.nce-dock-pill.is-on {
+  background: var(--terra-soft);
+  border-color: color-mix(in oklab, var(--terra) 48%, transparent);
+  color: var(--terra-ink);
+}
+
+.nce-rate-wrap {
+  position: relative;
+}
+.nce-rate-menu {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  min-width: 84px;
+  padding: 5px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-lg);
+  display: grid;
+  gap: 2px;
+}
+.nce-rate-menu button {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 9px;
+  font: 600 12.5px/1 var(--mono);
+  color: var(--ink-2);
+  text-align: center;
+  transition: background-color 0.14s, color 0.14s;
+}
+.nce-rate-menu button:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+.nce-rate-menu button.is-on {
+  background: var(--terra-soft);
+  color: var(--terra-ink);
+}
+
+/* ---------- Today Page Curriculum Cards ---------- */
+
+.nce-today-card {
+  display: grid;
+  gap: 16px;
+  padding: 22px 24px;
+  border-radius: var(--r-xl);
+  background:
+    radial-gradient(500px 240px at 100% 0%, color-mix(in oklab, var(--terra) 10%, transparent), transparent 72%),
+    var(--card);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow);
+}
+.nce-today-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.nce-today-books {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.nce-today-book-pill {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: var(--r);
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  transition: border-color 0.18s, transform 0.2s var(--spring);
+}
+.nce-today-book-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--line-strong);
+}
+
+/* ---------- Responsive Breakpoints ---------- */
+
+@media (max-width: 1020px) {
+  .nce-book-grid,
+  .nce-today-books {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 759px) {
+  .nce-book-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+  }
+  .nce-book-banner-ring {
+    align-self: center;
+  }
+  .nce-lesson-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .nce-line {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 10px;
+    padding: 14px 14px;
+  }
+  .nce-notes-card {
+    padding: 18px 16px;
+  }
+  .nce-dict-card {
+    padding: 16px;
+  }
+  .nce-dict-diff-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .nce-dock {
+    bottom: calc(74px + env(safe-area-inset-bottom));
+    width: calc(100vw - 16px);
+    padding: 10px 12px;
+    border-radius: 18px;
+  }
+  .nce-dock-inner {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px 12px;
+  }
+  .nce-dock-controls {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    padding-top: 6px;
+    border-top: 1px solid var(--line);
+  }
+  .nce-lesson-page {
+    padding-bottom: calc(var(--tab) + 168px);
+  }
+}
+
+@media (max-width: 520px) {
+  .nce-book-grid,
+  .nce-today-books {
+    grid-template-columns: 1fr;
+  }
+  .nce-vocab-grid {
+    grid-template-columns: 1fr;
+  }
+  .nce-dock-pill-label {
+    font-size: 12px;
+  }
+}
+
+/* Cross-link banner to the spoken theatre (English shelf) */
+.nce-spoken-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  margin-bottom: 18px;
+  border-radius: var(--r-lg);
+  background: linear-gradient(120deg, color-mix(in oklab, var(--terra) 10%, var(--card)) 0%, color-mix(in oklab, var(--sky) 10%, var(--card)) 100%);
+  border: 1px solid color-mix(in oklab, var(--terra) 28%, var(--line-strong));
+  box-shadow: var(--shadow-sm);
+  color: var(--ink);
+  transition: transform 0.2s var(--spring), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.nce-spoken-banner:hover {
+  transform: translateY(-1px);
+  border-color: var(--terra);
+  box-shadow: var(--shadow);
+}
+.nce-spoken-banner-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.nce-spoken-banner-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--terra-ink);
+  letter-spacing: 0.02em;
+}
+.nce-spoken-banner-copy strong {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.nce-spoken-banner-copy > span:last-child {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.nce-spoken-banner-cta {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+@media (max-width: 720px) {
+  .nce-spoken-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

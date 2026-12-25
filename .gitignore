@@ -1,0 +1,43 @@
+# OS & editor junk
+.DS_Store
+Thumbs.db
+tmp/
+user-data.json
+user-data.json.tmp
+videos/kit/node_modules/
+videos/kit/output/
+
+# Large offline binary media (keep locally on disk, manage outside Git)
+sentence-audio/audio/
+sentence-audio/natural/audio/
+vocab/media/
+japanese/sentence-audio/audio/
+japanese/kanji/audio/
+japanese/vocab/audio/
+japanese/expressions/audio/
+japanese/kana/audio/
+videos/*.mp4
+book*/videos/*.mp4
+japanese/*/videos/*.mp4
+
+# Raw OCR page scans
+**/source/ocr/
+
+# Heavy verification screenshots & audio artifacts
+verification/**/*.png
+verification/**/*.webp
+verification/**/*.jpg
+verification/**/*.mp3
+japanese/verification/**/*.png
+japanese/verification/**/*.webp
+japanese/verification/**/*.jpg
+japanese/verification/**/*.mp3
+
+# Brooklyn Days spoken drama audio (mirrored from R2 audio/spoken/)
+spoken/audio/
+
+# 言洲 React 前端：依赖、构建产物与私有课文数据（经 sync-r2.sh 上传）
+app/node_modules/
+app/dist/
+app/public/data/lessons/
+app/public/data/private/

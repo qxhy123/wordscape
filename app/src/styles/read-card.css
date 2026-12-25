@@ -1,0 +1,524 @@
+/* 逐句精读器 · 单句拆解卡片、句法着色、盲听 */
+
+.rd-card {
+  position: relative;
+  padding: 22px 24px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow);
+  scroll-margin-top: calc(var(--top) + 16px);
+}
+.is-all-expanded .rd-card.is-active {
+  border-color: var(--terra);
+  box-shadow: 0 0 0 3px var(--terra-soft), var(--shadow);
+}
+.rd-card-tools {
+  float: right;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px 12px;
+}
+.rd-bookmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink-3);
+  font-size: 12px;
+  cursor: pointer;
+}
+.rd-bookmark:hover {
+  color: var(--ochre);
+  border-color: var(--ochre);
+}
+.rd-bookmark.is-saved {
+  color: var(--ochre);
+  border-color: var(--ochre);
+  background: var(--ochre-soft);
+}
+.rd-sid {
+  font: 500 12px/1 var(--mono);
+  color: var(--ink-3);
+  text-decoration: none;
+}
+.rd-sid:hover {
+  color: var(--terra-ink);
+}
+.rd-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px 14px;
+}
+.rd-text {
+  flex: 1 1 320px;
+  margin: 0;
+  font: 400 22px/1.65 var(--serif);
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.rd-text[lang="ja"] {
+  font-size: 21px;
+  line-height: 1.8;
+}
+.rd-line-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.rd-meaning {
+  margin: 12px 0;
+  padding: 10px 14px;
+  border-radius: var(--r-sm);
+  background: var(--paper-2);
+  color: var(--ink);
+}
+.rd-meaning strong {
+  color: var(--ink-2);
+}
+.rd-context {
+  margin: 16px 0;
+  padding: 14px 16px;
+  border-radius: var(--r);
+  background: var(--sky-soft);
+}
+.rd-context h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.rd-context p {
+  margin: 0;
+}
+.rd-atitle {
+  margin: 22px 0 10px;
+  font: 600 16px/1.35 var(--serif);
+  color: var(--terra-ink);
+}
+.rd-roles-part {
+  margin: 8px 0;
+}
+.rd-roles-part > strong {
+  display: block;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.rd-roles {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 2px 0;
+  margin: 6px 0;
+}
+.rd-roles dt {
+  color: var(--ink-3);
+  font-size: 13.5px;
+}
+.rd-roles dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.rd-grammar-deep {
+  margin: 14px 0 20px;
+  scroll-margin-top: calc(var(--top) + 16px);
+}
+.rd-grammar-deep h4 {
+  margin: 14px 0 10px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.rd-structure {
+  padding: 12px 16px;
+  border-left: 3px solid var(--terra);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  background: var(--paper-2);
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+}
+.rd-struct-layers {
+  margin-top: 6px;
+  padding-left: 14px;
+  border-left: 1px dashed var(--line-strong);
+}
+.rd-struct-chunk {
+  display: inline;
+  padding: 1px 6px;
+  margin: 0 1px;
+  border-radius: 6px;
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  font-family: var(--serif);
+}
+.rd-struct-arrow {
+  color: var(--terra);
+  font-weight: 700;
+  margin: 0 3px;
+}
+.rd-reasoning {
+  padding-left: 22px;
+}
+.rd-reasoning li {
+  margin: 12px 0;
+  padding: 4px 8px;
+}
+.rd-reasoning p {
+  margin: 2px 0;
+}
+.rd-segment {
+  font: 600 17px/1.55 var(--serif);
+  overflow-wrap: anywhere;
+}
+.rd-hl-trigger {
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition: background 0.15s var(--ease);
+}
+.rd-hl-trigger:hover {
+  background: var(--paper-2);
+}
+.rd-hl-trigger.is-locked {
+  background: var(--ochre-soft);
+  box-shadow: inset 3px 0 0 var(--ochre);
+}
+.rd-hl {
+  background: var(--mark);
+  border-radius: 3px;
+  box-shadow: 0 2px 0 var(--ochre);
+}
+.rd-layer,
+.rd-vform {
+  margin: 10px 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--line-strong);
+}
+.rd-layer p,
+.rd-vform p {
+  margin: 4px 0 0;
+}
+.rd-quote {
+  font: 600 17px/1.5 var(--serif);
+}
+.rd-attach {
+  color: var(--ink-3);
+  font-size: 13px;
+}
+.rd-note {
+  margin: 10px 0;
+}
+.rd-note strong {
+  display: block;
+}
+.rd-source-warning {
+  padding: 10px 14px;
+  border-left: 3px solid var(--ochre);
+  background: var(--ochre-soft);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+}
+.rd-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 4px;
+}
+.rd-tags .chip-btn {
+  height: 28px;
+  padding: 0 11px;
+  font-size: 12.5px;
+  text-decoration: none;
+}
+.rd-folds {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+.rd-fold {
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--paper-2);
+  scroll-margin-top: calc(var(--top) + 16px);
+}
+.rd-fold[open] {
+  background: var(--card);
+  border-color: var(--line-strong);
+}
+.rd-fold > summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.rd-fold[open] > summary {
+  color: var(--terra-ink);
+  margin-bottom: 8px;
+}
+.rd-word-note,
+.rd-usage-note {
+  margin: 12px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  scroll-margin-top: calc(var(--top) + 16px);
+}
+.rd-usage-note {
+  border-top: 3px solid var(--terra);
+}
+.rd-word-note h4,
+.rd-usage-note h4 {
+  margin: 0 0 10px;
+  font: 600 19px/1.5 var(--serif);
+  overflow-wrap: anywhere;
+}
+.rd-reading {
+  margin: -6px 0 8px;
+  color: var(--ink-3);
+}
+.rd-word-note dl,
+.rd-usage-core {
+  margin: 0;
+}
+.rd-word-note dt,
+.rd-usage-core dt,
+.rd-usage-note h5 {
+  margin: 12px 0 4px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.rd-word-note dd,
+.rd-usage-core dd {
+  margin: 0;
+}
+.rd-example,
+.rd-usage-line {
+  margin: 10px 0 2px;
+  padding-left: 12px;
+  border-left: 2px solid var(--line-strong);
+  font: 17px/1.65 var(--serif);
+  overflow-wrap: anywhere;
+}
+.rd-example-zh {
+  margin: 2px 0 0 14px;
+  color: var(--ink-3);
+  font-size: 13.5px;
+}
+.rd-caution {
+  margin: 14px 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--ochre);
+  background: var(--ochre-soft);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+}
+.rd-caution h5 {
+  margin-top: 0 !important;
+}
+.rd-caution p {
+  margin: 0;
+}
+.rd-compare {
+  margin: 10px 0;
+}
+.rd-compare p {
+  margin: 2px 0 2px 14px;
+}
+.rd-compare .rd-usage-line {
+  margin-left: 0;
+}
+.rd-evidence {
+  font-size: 13px;
+}
+.rd-evidence li {
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+.rd-lookup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.rd-lookup .chip-btn {
+  height: 28px;
+  font-size: 12.5px;
+  text-decoration: none;
+}
+.rd-related {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: grid;
+  gap: 8px;
+}
+.rd-related a {
+  display: block;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  color: inherit;
+  text-decoration: none;
+}
+.rd-related a:hover {
+  border-color: var(--terra);
+  background: var(--paper-2);
+}
+.rd-related-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.rd-related-meta strong {
+  color: var(--terra-ink);
+}
+.rd-related-meta span {
+  margin-left: auto;
+}
+.rd-related-text {
+  font: 15.5px/1.55 var(--serif);
+}
+
+/* ---------- 句法着色 ---------- */
+.rd-role-subj {
+  --rd-role: var(--sky);
+}
+.rd-role-pred {
+  --rd-role: var(--terra);
+}
+.rd-role-obj {
+  --rd-role: var(--sage);
+}
+.rd-role-comp {
+  --rd-role: var(--plum);
+}
+.rd-role-mod {
+  --rd-role: var(--ochre);
+}
+.rd-role-conj {
+  --rd-role: var(--ink-4);
+}
+.rd-role {
+  background: color-mix(in srgb, var(--rd-role) 16%, transparent);
+  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--rd-role) 70%, transparent);
+  border-radius: 3px;
+  transition: opacity 0.15s, background 0.15s;
+}
+.rd-role.rd-role-pred {
+  font-weight: 600;
+}
+.rd-role.is-dim {
+  background: transparent;
+  box-shadow: none;
+  opacity: 0.45;
+}
+.rd-leg-chip[class*="rd-role-"] {
+  background: color-mix(in srgb, var(--rd-role) 16%, var(--card));
+  border-color: color-mix(in srgb, var(--rd-role) 55%, transparent);
+}
+.rd-irreg {
+  color: var(--plum);
+  font-weight: 700;
+  text-decoration: underline wavy color-mix(in srgb, var(--plum) 60%, transparent);
+  text-underline-offset: 4px;
+}
+.rd-irreg-chip {
+  color: var(--plum);
+  border-color: color-mix(in srgb, var(--plum) 55%, transparent);
+  cursor: default;
+}
+
+/* ---------- 点词查义 ---------- */
+.rd-jp-word.is-core {
+  border-bottom: 2px solid color-mix(in srgb, var(--ochre) 70%, transparent);
+}
+.rd-jp-pop-reading {
+  margin: 2px 0 6px;
+  color: var(--ink-3);
+}
+.rd-jp-pop-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.rd-jp-core {
+  background: var(--terra-soft);
+  color: var(--terra-ink);
+}
+.rd-jp-pop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.rd-jp-pop-actions .chip-btn {
+  height: 30px;
+  font-size: 12.5px;
+  gap: 5px;
+  text-decoration: none;
+}
+.rd-src-sentence.is-lookup {
+  cursor: text;
+}
+
+/* ---------- 盲听 ---------- */
+.rd-blind .rd-src-sentence,
+.rd-blind .rd-card .rd-text,
+.rd-blind .rd-card .rd-meaning {
+  filter: blur(7px);
+  user-select: none;
+  cursor: pointer;
+  transition: filter 0.18s;
+}
+.rd-blind .rd-src-sentence:hover,
+.rd-blind .rd-src-sentence.is-peek,
+.rd-blind .rd-card.rd-peek .rd-text,
+.rd-blind .rd-card.rd-peek .rd-meaning {
+  filter: none;
+  user-select: text;
+}
+.rd-blind .rd-analysis {
+  display: none;
+}
+.rd-blind .rd-card.rd-peek .rd-analysis {
+  display: block;
+}
+
+@media (max-width: 680px) {
+  .rd-card {
+    padding: 18px;
+  }
+  .rd-text {
+    font-size: 20px;
+  }
+}
+
+@media print {
+  .rd-actions,
+  .rd-analysis-bar,
+  .rd-inline-bar,
+  .rd-source-hint,
+  .rd-source-tools,
+  .rd-lesson-nav,
+  .rd-legend,
+  .rd-card-tools {
+    display: none !important;
+  }
+  .rd-workspace {
+    display: block;
+  }
+  .rd-source {
+    position: static !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  .rd-card {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+}

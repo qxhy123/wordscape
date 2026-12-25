@@ -1,0 +1,254 @@
+{
+  "L13": {
+    "L13-SEC01": [
+      {"from": 1, "background": "street", "cast": ["elder", "woman"], "props": ["1-L107/brown-case"], "motion": "hold", "direction": "场外叙述交代森家父母来沪暂住两周；行李只作来访提示，转入观光归途。"},
+      {"from": 5, "background": "museum", "cast": ["elder", "man"], "props": ["3-L34/glass-case", "1-L25/plate"], "motion": "hold", "direction": "父亲赞上海博物馆，健太郎接上父亲一向喜爱瓷器和书法；这是刚参观过的展品回望。"},
+      {"from": 10, "background": "street", "cast": ["woman", "elder"], "props": [], "direction": "归途中绿担心长辈站了一整天；母亲反而说仍走得动。"},
+      {"from": 13, "background": "street", "cast": ["elder", "woman"], "props": ["2-L37/pool"], "motion": "hold", "direction": "母亲谈每天去游泳俱乐部；泳池图标是她所说的日常，不切成现场比赛。"},
+      {"from": 17, "background": "street", "cast": ["elder", "woman"], "props": ["3-L26/bowl", "1-L25/plate"], "motion": "hold", "direction": "母亲透露父亲迷上手打荞麦面；碗和餐盘先作话题道具。"},
+      {"from": 24, "background": "street", "cast": ["elder", "woman"], "props": ["1-L25/plate"], "direction": "换父亲入画笑着反驳，再向绿发出回国后的试吃邀请。"},
+      {"from": 29, "background": "street", "cast": ["man", "elder"], "props": ["map"], "motion": "hold", "direction": "健太郎询问次日计划，母亲指向地图上的外滩一带，说明两人会自行游览；不提前演成已到外滩。"}
+    ],
+    "L13-SEC02": [
+      {"from": 37, "background": "study", "cast": [], "props": ["newspaper"], "motion": "inspect", "direction": "以投稿专栏报页开篇，报头、日期、版面、篇名和署名作为版式信息而非对话。"},
+      {"from": 42, "background": "office", "cast": ["elder", "worker"], "props": ["paper"], "motion": "hold", "direction": "冈田的第一人称投稿配返聘合同与工作桌，表现从部门负责人转为指导新人的特聘员工。"},
+      {"from": 50, "background": "study", "cast": ["elder"], "props": ["book"], "motion": "hold", "direction": "由曾经加班的回顾转到从容的近景；合起工作文件，留书作明年结束返聘后的愿望。"},
+      {"from": 54, "background": "1-L43/tea-kitchen", "cast": ["elder"], "props": ["3-L26/bowl", "1-L25/plate"], "motion": "inspect", "direction": "转入加山署名的第二篇；住宅改成仅能容几人的荞麦面小店，以手作面和妻子的陶器同框。"},
+      {"from": 62, "background": "1-L43/tea-kitchen", "cast": ["elder", "woman"], "props": ["1-L25/plate"], "motion": "hold", "direction": "突出妻子烧制的餐具；客人称赞器皿与妻子的打趣都留在回忆叙述里。"},
+      {"from": 68, "background": "shop", "cast": ["elder"], "props": ["3-L26/bowl"], "motion": "hold", "direction": "旧时公务员爱跑面馆的回忆，落到安昙野学艺和至今钻研；不与森家父亲混为一人。"},
+      {"from": 72, "background": "field", "cast": ["woman"], "props": ["box"], "motion": "hold", "direction": "第三篇切至松下绫和破晓菜地，从下地照料到给自家留菜、将余菜装箱。"},
+      {"from": 83, "background": "1-L79/shopping-kitchen", "cast": ["woman", "man"], "props": ["2-L51/starches", "1-L25/plate"], "motion": "hold", "direction": "搬离东京后的感受配劳作后的夫妻早餐；土壤给她力量是个人体会，不画成医学功效。"},
+      {"from": 93, "background": "field", "cast": ["woman", "man"], "props": [], "motion": "hold", "direction": "夫妻伫立田边收束第三篇，从起初无奈跟随转为喜爱当地生活。"},
+      {"from": 96, "background": "study", "cast": [], "props": ["newspaper", "letter"], "motion": "inspect", "direction": "回到报页征稿栏，用信封提示邮寄方式，不延续任何一位投稿者的场景。"}
+    ]
+  },
+  "L14": {
+    "L14-SEC01": [
+      {"from": 1, "background": "office", "cast": ["man", "worker"], "props": ["telephone"], "motion": "hold", "direction": "上海分公司建立场景；电话只提示昨日来电，不让今井出现在办公室。"},
+      {"from": 5, "background": "office", "cast": ["man", "worker"], "props": [], "direction": "森问起原营业部同事，山田确认其离职；固定森画左、山田画右。"},
+      {"from": 11, "background": "office", "cast": ["man", "worker"], "props": ["paper"], "direction": "森透露听说今井要竞选众议员，山田吃惊；不作当选揭晓。"},
+      {"from": 16, "background": "office", "cast": ["man", "worker"], "props": [], "direction": "森说大学时参加选举志愿工作，山田从个人惊讶谈到对政治家的成见。"},
+      {"from": 23, "background": "office", "cast": ["man", "worker"], "props": ["newspaper"], "motion": "hold", "direction": "森纠正尚未当选，并援引女大学生当选町议员的旧新闻；报纸只是两例的区隔线索。"},
+      {"from": 29, "background": "office", "cast": ["man", "worker"], "props": ["telephone"], "direction": "电话近景点明是今井本人来电；收在山田学拉票措辞的玩笑，不剪进假想竞选现场。"}
+    ],
+    "L14-SEC02": [
+      {"from": 34, "background": "study", "cast": [], "props": ["book", "paper"], "motion": "compare", "direction": "作为宪法解说，用法规书页、预算文件和裁决栏分示立法、行政、司法以及相互制约。"},
+      {"from": 37, "background": "study", "cast": [], "props": ["book"], "motion": "inspect", "direction": "镜头沿宪法节录翻页；第四章国会、第五章内阁和第六章司法各有独立书签。"},
+      {"from": 55, "background": "office", "cast": [], "props": ["paper", "book"], "motion": "inspect", "direction": "进入解说正文，议员、立法、预算与首相指名以国会的职责并列呈现；不是前段竞选传闻的后续。"},
+      {"from": 60, "background": "office", "cast": [], "props": ["paper"], "motion": "compare", "direction": "两份并列的议事文件表示两院从不同角度复核；人数和年龄仅按教材历史资料呈现。"},
+      {"from": 66, "background": "study", "cast": [], "props": ["paper", "box"], "motion": "compare", "direction": "分开投票和参选权，再用教材表格对照国政与地方；不把原书门槛当现行规则。"},
+      {"from": 80, "background": "office", "cast": [], "props": ["paper", "book"], "motion": "inspect", "direction": "切至内阁掌管行政的说明，预算文件送交国会与对外条约作为两例。"},
+      {"from": 85, "background": "study", "cast": [], "props": ["book", "paper"], "motion": "hold", "direction": "法院一节以独立裁决的法典与案卷收束；裁判员制度为教材节录，不代作现行普法说明。"}
+    ]
+  },
+  "L15": {
+    "L15-SEC01": [
+      {"from": 1, "background": "home", "cast": ["boy", "boy"], "props": [], "motion": "hold", "direction": "森家下午，两兄弟私下谋划；徹平画左、瑛士画右，房间内的准备暂不揭开。"},
+      {"from": 9, "background": "home", "cast": ["woman", "boy"], "props": ["handbag"], "direction": "绿回到门口，瑛士挡在进屋动线上；男孩所说肉包子不演成确有其事。"},
+      {"from": 18, "background": "home", "cast": ["woman", "boy"], "props": [], "direction": "瑛士把话题转到中山公园的二胡，绿本想准备晚饭，最后才答应去一会儿。"},
+      {"from": 28, "background": "1-L19/park", "cast": ["woman", "boy"], "props": [], "motion": "travel", "direction": "母子到公园四下张望却没有找到演奏者；空出的路径比虚构二胡演奏更重要。"},
+      {"from": 33, "background": "home", "cast": ["woman", "boy"], "props": ["handbag"], "motion": "hold", "direction": "天黑回到公寓，瑛士喊饿，绿无奈应声；不加演原文未揭开的母亲节惊喜。"}
+    ],
+    "L15-SEC02": [
+      {"from": 36, "background": "study", "cast": [], "props": ["paper"], "motion": "hold", "direction": "以社会调查文章的引言开场；旧有分工观念与正在改变的观念用图文对举，而非森家家务现场。"},
+      {"from": 41, "background": "study", "cast": [], "props": ["paper", "clock"], "motion": "compare", "direction": "图一按调查年份和家庭类型对照丈夫分担比例；图例随正文出现，注明是教材统计。"},
+      {"from": 53, "background": "study", "cast": [], "props": ["clock", "paper"], "motion": "compare", "direction": "比较夫妻家务时长与总劳动时间，用两组时间线区分家务与职业劳动，不混用两种口径。"},
+      {"from": 57, "background": "study", "cast": [], "props": ["paper", "clock"], "motion": "compare", "direction": "图二按婚前、婚后及子女年龄划四阶段；着重婚后变化与有孩子的双职工家庭，末尾留注释和资料来源。"}
+    ]
+  },
+  "L16": {
+    "L16-SEC01": [
+      {"from": 1, "background": "study", "cast": ["man"], "props": ["computer", "telephone"], "motion": "hold", "direction": "在日留学生徐志向浏览心身堂网站后拨打电话，求职信息作屏幕焦点。"},
+      {"from": 4, "background": "office", "cast": ["woman"], "props": ["telephone"], "direction": "前田在另一端接起电话并报部门和姓名；与徐的学习桌交叉切换，而不是二人同处。"},
+      {"from": 9, "background": "study", "cast": ["man"], "props": ["telephone", "paper"], "direction": "徐边听边记人数；两三位是前田的估计，续接日语面试及商务日语要求。"},
+      {"from": 19, "background": "office", "cast": ["woman"], "props": ["telephone", "paper"], "direction": "前田说明总部面试地点及首次面试交通自理；不把交通安排画成录用结果。"},
+      {"from": 23, "background": "study", "cast": ["man"], "props": ["computer", "telephone"], "direction": "徐确认下载表格并通过邮件提交，随后问工作地点意愿；不把偏好预填为获准事项。"},
+      {"from": 30, "background": "office", "cast": ["woman"], "props": ["telephone"], "motion": "hold", "direction": "前田保留工作地点答复并请有疑问再联系；徐从电话另一端礼貌道谢。"}
+    ],
+    "L16-SEC02": [
+      {"from": 37, "background": "1-L45/adjacent-offices", "cast": ["man"], "props": ["paper"], "motion": "hold", "direction": "相同的徐来到心身堂总部，停在面试门外敲门；与电话场景分段。"},
+      {"from": 41, "background": "office", "cast": ["man", "worker"], "props": ["chair"], "direction": "徐在椅旁鞠躬自报姓名，星野示意坐下；坂本同在考官席，可从正反打表现。"},
+      {"from": 48, "background": "office", "cast": ["man", "worker"], "props": ["paper"], "direction": "在同一面试机位说学习经历和志愿动机；答到优势时卡住，停顿留在徐身上。"},
+      {"from": 57, "background": "office", "cast": ["man", "worker"], "props": ["chair"], "motion": "hold", "direction": "星野放缓语气让徐慢慢说；徐从营销实习讲到在篮球队分析对手，不虚构业绩。"},
+      {"from": 65, "background": "office", "cast": ["man", "worker"], "props": ["paper"], "direction": "尾声移到跨文化沟通及适应问题，保留徐与面试官的问答关系。"},
+      {"from": 75, "background": "office", "cast": ["man", "worker"], "props": ["chair"], "motion": "hold", "direction": "坂本点头告知周末前通知结果，徐致谢；不加录取或拒绝镜头。"}
+    ]
+  },
+  "L17": {
+    "L17-SEC01": [
+      {"from": 1, "background": "street", "cast": ["girl", "woman"], "props": ["3-L18/light-tower"], "motion": "hold", "direction": "建立佐藤家星期天游东京晴空塔的语境，高架剪影只作现代塔的轮廓参照。"},
+      {"from": 5, "background": "office", "cast": ["girl", "woman"], "props": [], "motion": "hold", "direction": "借内景收窄构图成上行电梯，塔高与武藏来历是场内广播，不让妈妈替广播开口。"},
+      {"from": 9, "background": "office", "cast": ["girl", "woman"], "props": ["camera"], "direction": "望兴奋要求合照和骑肩，妈妈提醒小声；相机只提示纪念照愿望。"},
+      {"from": 19, "background": "office", "cast": ["girl", "man"], "props": [], "motion": "hold", "direction": "望继续大声，光一制止；视线随望低下，留出不说话的片刻。"},
+      {"from": 23, "background": "office", "cast": ["man", "girl"], "props": [], "motion": "hold", "direction": "靠近虚拟观景窗取景，父亲在观景台把望架到肩上，望重新看向远方。"},
+      {"from": 28, "background": "office", "cast": ["woman", "girl"], "props": [], "direction": "妈妈轻声解释在公共场所应顾及他人，望认错；保持家人角色连贯。"},
+      {"from": 35, "background": "street", "cast": ["woman", "traveller"], "props": ["map"], "direction": "离场遇游客问浅草怎么走，秀丽也不熟悉；不画出她没有给出的路线。"}
+    ],
+    "L17-SEC02": [
+      {"from": 40, "background": "study", "cast": [], "props": ["computer"], "motion": "inspect", "direction": "先是何伟明双语博客页与作者简介，再见日期和奈良游记标题；不把作者介绍演成访谈。"},
+      {"from": 51, "background": "museum", "cast": [], "props": ["camera", "paper"], "motion": "hold", "direction": "以游记中的参观视角展示法隆寺照片版位，突出五层檐的轮廓和远眺高度，不用现代钢塔替代木塔。"},
+      {"from": 59, "background": "study", "cast": [], "props": ["3-L46/chair-kit"], "motion": "inspect", "direction": "从少有倒塌记录的观察转到结构示意，构件只代表木结构，非五重塔实物复制。"},
+      {"from": 63, "background": "study", "cast": [], "props": ["3-L26/bowl", "3-L46/chair-kit"], "motion": "compare", "direction": "用倒扣碗的叠放比喻和留缝的剖面图表达五个结构体及心柱非直接承重；不误示五层钉在心柱上。"},
+      {"from": 70, "background": "study", "cast": [], "props": ["3-L46/chair-kit"], "motion": "inspect", "direction": "看木构连接与缝隙；其后缓慢错动与心柱限位是作者引用的抗震解释，示意未解之处。"},
+      {"from": 83, "background": "study", "cast": [], "props": ["computer"], "motion": "hold", "direction": "收回博客时间戳与评论串，显示三个署名条目；回应讨论古今抗震技术，不安排评论者面对面对话。"}
+    ]
+  },
+  "L18": {
+    "L18-SEC01": [
+      {"from": 1, "background": "3-L13/kitchen-morning", "cast": ["woman", "girl"], "props": ["food"], "motion": "hold", "direction": "东京佐藤家早餐桌，秀丽赶着上班，却发现望吃得异常慢；由催促转为询问。"},
+      {"from": 9, "background": "3-L13/kitchen-morning", "cast": ["girl", "woman"], "props": ["3-L08/thermometer", "telephone"], "motion": "hold", "direction": "望说头疼，量得38.5度；温度计只提示量体温，不据片中数字辨别病种。"},
+      {"from": 15, "background": "school", "cast": ["teacher"], "props": ["telephone"], "direction": "事务员已转接给二班小川；用正反打从学校端听到秀丽请假。"},
+      {"from": 20, "background": "school", "cast": ["teacher"], "props": ["telephone", "paper"], "direction": "小川关心望，提到学校流感流行并请看诊后回电；不要把他的提醒拍成诊断。"},
+      {"from": 28, "background": "home", "cast": ["woman"], "props": ["telephone"], "motion": "hold", "direction": "午间跳时，秀丽从医院回来报告医生诊断为感冒；不重演检查或开药。"},
+      {"from": 35, "background": "school", "cast": ["teacher"], "props": ["telephone"], "direction": "老师区分文中学校对两种情况的返校安排，最后请望安心休养而非赶功课。"}
+    ],
+    "L18-SEC02": [
+      {"from": 43, "background": "study", "cast": [], "props": ["paper", "telephone"], "motion": "inspect", "direction": "切成教材保健所宣传页，机构与联络栏仅作为原文版式，不当作现时联系方式。"},
+      {"from": 46, "background": "4-L28/clinic", "cast": ["doctor", "elder"], "props": ["paper"], "motion": "hold", "direction": "以候诊空间衬托冬季常见症状重叠及对脆弱人群的关照；不是望的诊室续集。"},
+      {"from": 53, "background": "study", "cast": [], "props": ["paper", "3-L08/thermometer"], "motion": "compare", "direction": "从问答页切到两栏症状表格，强调是原文的概括性比较而非自诊工具。"},
+      {"from": 67, "background": "study", "cast": [], "props": ["paper"], "motion": "inspect", "direction": "只给问答页上的流感类型标题和分类卡，保持公共卫生语境，不作结构细节或实验演示。"},
+      {"from": 76, "background": "study", "cast": [], "props": ["paper"], "motion": "hold", "direction": "继续翻页到季节性与新型流感的区别；画面只强调资料主题和不确定性。"},
+      {"from": 82, "background": "4-L28/clinic", "cast": ["doctor"], "props": ["paper"], "motion": "hold", "direction": "疫苗段用诊所与资料单作背景，勿把教材当成现行个人医疗建议。"},
+      {"from": 89, "background": "1-L81/bathroom", "cast": [], "props": ["3-L47/water", "paper"], "motion": "hold", "direction": "日常防护用洗手环境和宣传页；不画可追踪的传播过程或推演。"},
+      {"from": 95, "background": "study", "cast": [], "props": ["telephone", "paper"], "motion": "hold", "direction": "以致电咨询和核对官方信息的图示收束，保持手册而非角色问诊的形式。"}
+    ]
+  },
+  "L19": {
+    "L19-SEC01": [
+      {"from": 1, "background": "street", "cast": ["woman"], "props": ["handbag"], "motion": "travel", "direction": "秀丽下班经过站前商店街，拎包走向常去的蔬果店；不从佐藤家厨房开聊。"},
+      {"from": 4, "background": "shop", "cast": ["grocer", "woman"], "props": ["3-L27/counter"], "direction": "店主在柜台后招呼熟客，认出她比平时来得早；秀丽在柜前看菜。"},
+      {"from": 14, "background": "shop", "cast": ["grocer", "woman"], "props": ["3-L47/counter"], "direction": "聚焦当季白菜与下单的葱、茼蒿，再转到卖完的柿子与少见的桃；不展示店里在售工厂菜。"},
+      {"from": 28, "background": "shop", "cast": ["grocer", "woman"], "props": ["3-L27/counter"], "motion": "hold", "direction": "店主提到大棚和工厂菜，但明说本店不卖；厂内调节光水只是交谈背景。"},
+      {"from": 38, "background": "shop", "cast": ["grocer", "woman"], "props": ["money", "3-L27/counter"], "direction": "购物结束在相同柜台交款和找零；金额随原文字幕，动作以接钱道别收束。"}
+    ],
+    "L19-SEC02": [
+      {"from": 46, "background": "study", "cast": [], "props": ["clock"], "motion": "inspect", "direction": "以数字显示器为例，从时钟的数字框想象七段拆分，按文中一、二、八的点亮组合切换。"},
+      {"from": 52, "background": "study", "cast": [], "props": ["light", "computer"], "motion": "compare", "direction": "用指示灯与屏幕照明实物解释 LED 特点，转到交通、家电等应用；不延续蔬果店对话。"},
+      {"from": 58, "background": "study", "cast": [], "props": ["light", "computer"], "motion": "reveal", "direction": "按红和黄绿、量产的高亮蓝、三原色合成、白光背照的顺序演示历史脉络。"},
+      {"from": 64, "background": "factory", "cast": [], "props": ["box", "light"], "motion": "inspect", "direction": "将厂房分列作种植架的视觉框架，讲人工环境与无土水耕；沙漠供菜只留为设想。"},
+      {"from": 69, "background": "factory", "cast": [], "props": ["light", "3-L47/counter"], "motion": "compare", "direction": "用红蓝分区和蔬菜轮廓说明选光，再转展柜低热照明；营养差异注明是课文所引报告。"},
+      {"from": 76, "background": "office", "cast": [], "props": ["paper", "light"], "motion": "compare", "direction": "设备初期投入与长期维护分列，对照教材成本论点；节能搭配及未来主流保留为作者展望。"}
+    ]
+  },
+  "L20": {
+    "L20-SEC01": [
+      {"from": 1, "background": "4-L10/garage-lab", "cast": ["scientist", "worker"], "props": ["bottle"], "motion": "hold", "direction": "实验室建立产学合作场景；松下教授在桌后做基础研究，福山在桌前负责商品化。"},
+      {"from": 4, "background": "4-L10/garage-lab", "cast": ["worker", "scientist"], "props": ["bottle", "paper"], "direction": "二人讨论瓶外不结水滴与瓶内保冷两项要求；保留研究卡住的表情，不提前宣告成功。"},
+      {"from": 15, "background": "4-L10/garage-lab", "cast": ["scientist", "worker"], "props": ["box"], "direction": "教授传唤助教向井取样；画面以箱子进场区分协作者，不把向井说成企业代表。"},
+      {"from": 20, "background": "4-L10/garage-lab", "cast": ["worker", "scientist"], "props": ["box"], "motion": "inspect", "direction": "福山探手摸箱内粉末般的材料；教授揭示是开发中的蔺草原料树脂。"},
+      {"from": 26, "background": "4-L10/garage-lab", "cast": ["scientist", "worker"], "props": ["box"], "direction": "教授从榻榻米所用蔺草讲到其吸湿与纤维含空气，不画成已完成的容器测试。"}
+    ],
+    "L20-SEC02": [
+      {"from": 36, "background": "office", "cast": ["worker", "man"], "props": ["box"], "motion": "hold", "direction": "另场，总部会议室首次展示完成样品；福山面向高岛，样品置于两人之间。"},
+      {"from": 39, "background": "office", "cast": ["man", "worker"], "props": ["box"], "motion": "inspect", "direction": "高岛拿样品、打开盖、伸手感到内凉；没有冰袋，福山让疑问停一拍。"},
+      {"from": 46, "background": "office", "cast": ["man", "worker"], "props": ["box", "4-L38/ice"], "motion": "compare", "direction": "同台对照外侧不凉与内侧凉，冰只作三小时前的回溯图示；不让开箱时仍见冰块或积水。"},
+      {"from": 56, "background": "office", "cast": ["worker", "man"], "props": ["box"], "motion": "inspect", "direction": "接续福山讲解，以内壁粗涩和合盖动作区分吸湿与保温两件事。"},
+      {"from": 69, "background": "office", "cast": ["man", "worker"], "props": ["box", "clock"], "motion": "compare", "direction": "高岛问保冷时长与是否必需冰；约八小时是对白中的示例，预冷方式用盖子状态区分。"},
+      {"from": 76, "background": "office", "cast": ["worker", "man"], "props": ["box", "food"], "motion": "hold", "direction": "切至章鱼烧保温与口感的设想，用食物作说明，不拍成现场已经完成试食。"}
+    ]
+  },
+  "L21": {
+    "L21-SEC01": [
+      {"from": 1, "background": "station", "cast": ["woman", "woman"], "props": ["1-L107/blue-case"], "motion": "travel", "direction": "春节假期两家在新大阪新干线检票口附近会合；秀丽挥手走向绿，保持秀丽在左、绿在右。"},
+      {"from": 8, "background": "station", "cast": ["woman", "boy"], "props": ["1-L107/blue-case"], "motion": "hold", "direction": "绿把秀丽介绍给徹平、瑛士；用兄弟交替问候及秀丽放宽礼数的反应，不另布置正式欢迎礼。"},
+      {"from": 19, "background": "3-L24/guestroom", "cast": ["woman", "woman"], "props": ["map", "paper"], "direction": "到酒店摊开次日行程，租车已办好；正仓院展只在秋天开放，此时只能谈起。"},
+      {"from": 30, "background": "3-L24/guestroom", "cast": ["woman", "woman"], "props": ["map"], "motion": "hold", "direction": "对话从秀丽十年前看展说到森家去年赴敦煌、乌鲁木齐；地图提示回忆，不让两家当前到展览或赴中国。"},
+      {"from": 38, "background": "3-L24/guestroom", "cast": ["woman", "woman"], "props": ["paper"], "motion": "hold", "direction": "秀丽为错过展览遗憾，绿说以后再来；停在宽慰后的相视，不补出下次旅行。"}
+    ],
+    "L21-SEC02": [
+      {"from": 46, "background": "museum", "cast": [], "props": ["map", "3-L34/glass-case"], "motion": "compare", "direction": "以正仓院收藏引出洛阳与奈良两种东端视角；保留作者观点而非给丝路画唯一终点。"},
+      {"from": 49, "background": "museum", "cast": [], "props": ["3-L34/glass-case"], "motion": "inspect", "direction": "由东大寺方位过渡到正仓院宝库；展柜承接圣武天皇夫妇相关藏品，数量据教材。"},
+      {"from": 52, "background": "museum", "cast": [], "props": ["3-L34/glass-case", "map"], "motion": "inspect", "direction": "一侧突出白琉璃碗由波斯经中国至日本的来路，另一侧保留五弦琵琶的器物专题；展柜不冒充实物图录。"},
+      {"from": 61, "background": "study", "cast": [], "props": ["map", "globe"], "motion": "compare", "direction": "展开古代东西交通图；分陆上绿洲线、草原线、海路及由明州向日本的延伸，避免合成一条直线。"},
+      {"from": 69, "background": "study", "cast": [], "props": ["radio", "3-L28/rug"], "motion": "inspect", "direction": "从实物路线切到日本的丝路印象；广播与织品提示一九八〇年节目及其音乐、画作等文化回响。"},
+      {"from": 73, "background": "museum", "cast": ["traveller"], "props": ["3-L34/glass-case"], "motion": "hold", "direction": "回到奈良秋季展和驻足参观者，展品引出远方诸地的联结；不是上一节中的两家人终于进展馆。"},
+      {"from": 78, "background": "mountains", "cast": ["traveller"], "props": ["map"], "motion": "hold", "direction": "沿地图看日本旅行者到西安、敦煌等地的探访，画面留在旅人的位置收束古今联系。"}
+    ]
+  },
+  "L22": {
+    "L22-SEC01": [
+      {"from": 1, "background": "street", "cast": ["woman", "man"], "props": ["map"], "motion": "travel", "direction": "关西行第三天去和歌山温泉旅馆途中，地图把动物园标成临时停留而非下榻地。"},
+      {"from": 4, "background": "zoo", "cast": ["woman", "man"], "props": ["ticket"], "direction": "保持票队一前一后，秀丽顾虑专为望绕路，健太郎说家人也喜欢熊猫。"},
+      {"from": 10, "background": "zoo", "cast": ["boy", "boy"], "props": ["ticket"], "direction": "兄弟在队里表明不同兴趣；瑛士喜欢熊猫，徹平主要是听说可喂食才愿来。"},
+      {"from": 15, "background": "zoo", "cast": ["woman", "boy"], "props": ["ticket"], "direction": "秀丽缓和家长的道歉，顺着徹平喜欢过山车提议明天去游乐园；不跳拍第二天。"},
+      {"from": 27, "background": "zoo", "cast": ["man", "woman"], "props": ["tree"], "motion": "hold", "direction": "喂食之后用围栏和父母目光表现熊猫幼崽跟随妈妈；健太郎联想到徹平小时候，落到孩子已长大。"}
+    ],
+    "L22-SEC02": [
+      {"from": 33, "background": "zoo", "cast": [], "props": ["paper", "tree"], "motion": "hold", "direction": "转成保护说明，以保护区资料和树影引出野外栖地及教材的历史统计，不作为当下种群更新。"},
+      {"from": 36, "background": "museum", "cast": [], "props": ["paper", "map"], "motion": "inspect", "direction": "白熊传入古代日本仅以史料页呈现，真伪未定；再从近代赠送切到借展与保护经费。"},
+      {"from": 42, "background": "zoo", "cast": ["boy", "woman"], "props": ["ticket"], "motion": "hold", "direction": "展窗外的大小游客是一般参观者，衬托熊猫为何吸引公众；不沿用旅行对话里的家长身份。"},
+      {"from": 45, "background": "museum", "cast": [], "props": ["fossil", "bone"], "motion": "inspect", "direction": "转至祖先分布和牙齿、头骨化石线索，用展陈式近景，不声称通用化石图就是广西标本。"},
+      {"from": 49, "background": "mountains", "cast": [], "props": ["map", "paper"], "motion": "hold", "direction": "山地分布、保护区与汶川地震后的转移用地图和记录表现；不重演灾情。"},
+      {"from": 55, "background": "zoo", "cast": ["worker"], "props": ["box", "tree"], "motion": "hold", "direction": "转至圈养照护：用食物筐、饲养员值守与交班节奏体现备食与育幼费心，不画具体干预程序。"},
+      {"from": 65, "background": "museum", "cast": [], "props": ["paper", "book"], "motion": "hold", "direction": "历史上的掠捕与标本贸易只用档案翻页，不重演伤害；过渡到亲善角色和栖地压力。"},
+      {"from": 69, "background": "mountains", "cast": ["worker"], "props": ["map", "tree"], "motion": "hold", "direction": "收在保护研究中心与山地栖息环境的关系上，留在保护的长期责任而不是展示数量上涨。"}
+    ]
+  },
+  "L23": {
+    "L23-SEC01": [
+      {"from": 1, "background": "street", "cast": ["woman", "girl"], "props": [], "motion": "travel", "direction": "旅行最后一天到神户南京町；街道近前景用朝同一处张望的人群姿态提示春节舞狮舞龙，不错置到中国实景。"},
+      {"from": 5, "background": "1-L81/dinner-room", "cast": ["woman", "woman"], "props": ["1-L25/plate"], "direction": "进餐厅后走秀丽、绿的正反打，从春节和中秋团聚说到在上海也尝试过日本岁时节庆。"},
+      {"from": 15, "background": "1-L81/dinner-room", "cast": ["man", "woman"], "props": ["cup"], "motion": "hold", "direction": "大人谈孩子今后的双文化体验，从顾虑转向如何体谅他人和学思并重；不演出想象中的冲突。"},
+      {"from": 28, "background": "1-L81/dinner-room", "cast": ["boy", "girl"], "props": [], "direction": "从大人席移到旁边孩子席，兄弟谈明年加入本地舞狮队，望急着说自己已经够大。"}
+    ],
+    "L23-SEC02": [
+      {"from": 36, "background": "study", "cast": [], "props": ["book", "paper"], "motion": "inspect", "direction": "以散文选读的引言、篇名与今道友信署名开场；不嫁接神户餐厅的现代人物或演员。"},
+      {"from": 42, "background": "museum", "cast": [], "props": ["newspaper"], "motion": "hold", "direction": "战后时代背景仅用报刊时间层次呈现，以作者自省进入旧事，不加战争场面。"},
+      {"from": 48, "background": "3-L24/guestroom", "cast": ["man"], "props": ["letter", "1-L107/brown-case"], "motion": "hold", "direction": "一九五七年巴黎：推荐信与未拆行李标示找住处受拒后另住简陋旅馆；拒绝用回忆叙述，不演伤亡。"},
+      {"from": 53, "background": "3-L41/winter-room", "cast": [], "props": ["book"], "motion": "hold", "direction": "借小室建立星期六查资料及就近吃饭的日常；餐馆内另用小桌近景表现母亲下厨、女儿招待。"},
+      {"from": 58, "background": "3-L49/dining-room", "cast": ["man"], "props": ["1-L25/plate", "4-L09/bread"], "motion": "hold", "direction": "缩为只有十来个座位的小店构图；月底只点煎蛋卷，用面包与空余碟位强调拮据而非食欲差。"},
+      {"from": 63, "background": "3-L49/dining-room", "cast": ["man", "woman"], "props": ["4-L09/bread", "money"], "motion": "hold", "direction": "女儿把两份面包放在桌上，只收一份钱，悄悄以手指贴唇；保持回忆旁白，不切成公开施舍。"},
+      {"from": 70, "background": "3-L41/winter-room", "cast": ["man"], "props": ["book"], "motion": "hold", "direction": "二月冰雹的夜里，讲师仍只点煎蛋卷，在等候中翻书；窗外冷色与室内暖色对照。"},
+      {"from": 76, "background": "3-L49/dining-room", "cast": ["elder", "man"], "props": ["3-L26/bowl"], "motion": "reveal", "direction": "换白发母亲亲手端来汤，以点错单作体贴的托词；后续汤匙与热气留给讲师不动声色的感激。"},
+      {"from": 86, "background": "study", "cast": [], "props": ["book", "3-L26/bowl"], "motion": "hold", "direction": "回到作者散文的反思，让汤碗衬托国际性来自日常设身处地；末尾保留选文出处。"}
+    ]
+  },
+  "L24": {
+    "L24-SEC01": [
+      {"from": 1, "background": "office", "cast": ["worker", "woman"], "props": ["paper"], "motion": "hold", "direction": "把心身堂公益活动放进负责人筹备会，入江主持；奖学金是最高奖，不提前剪进颁奖。"},
+      {"from": 6, "background": "office", "cast": ["woman", "worker"], "props": ["paper", "clock"], "direction": "竹内按纸上的资格、演讲主题、时长和决赛日期说明；时钟提示限时，不当作倒计时。"},
+      {"from": 11, "background": "office", "cast": ["worker", "woman"], "props": ["computer", "paper"], "direction": "转向十五人名额与稿件初筛：网站发布、按格式报名、审稿入围是三个阶段。"},
+      {"from": 19, "background": "office", "cast": ["worker", "woman"], "props": ["paper"], "motion": "compare", "direction": "用去年的并列分数引出年龄决定冠军的争议；留在今年会场中，表现不同委员接话。"},
+      {"from": 27, "background": "office", "cast": ["worker", "woman"], "props": ["paper"], "motion": "hold", "direction": "从年轻人还有机会的理由，转向同时发奖学金的提案；纸上待议，不呈现已获采纳。"}
+    ],
+    "L24-SEC02": [
+      {"from": 33, "background": "theatre", "cast": ["woman"], "props": ["2-L63/lectern"], "motion": "hold", "direction": "另场，东京白银酒店决赛。郭莲莲走到讲台，自述来自大连、刚到日本三个月，保持台上视角。"},
+      {"from": 40, "background": "theatre", "cast": ["woman"], "props": ["computer", "2-L63/lectern"], "motion": "hold", "direction": "仍是郭的演讲，以屏幕小插景从中文字幕区分到日语原声；跟读是她回忆中的动作，不切换主要说话人。"},
+      {"from": 47, "background": "theatre", "cast": ["woman"], "props": ["book", "2-L63/lectern"], "motion": "inspect", "direction": "漫画翻页突出凭图和汉字理解，以及敲门、跑步等拟声拟态词；小插景不盖过讲台。"},
+      {"from": 53, "background": "theatre", "cast": ["woman"], "props": ["book", "2-L63/lectern"], "motion": "hold", "direction": "从接触语音文字走到正式学习，再到想在社会运用语言的设想；不加演已经受聘。"},
+      {"from": 62, "background": "theatre", "cast": ["woman"], "props": ["1-L41/tea-packet", "2-L63/lectern"], "motion": "compare", "direction": "演讲用尊长称赞和送茶两则回忆对举，表现语法正确也可能不合场合；茶礼为例证。"},
+      {"from": 76, "background": "theatre", "cast": ["woman"], "props": ["globe", "2-L63/lectern"], "motion": "hold", "direction": "用小地球暗示郭和意大利朋友以日语谈各自文化。她仍在台上独讲，不把朋友写成同台嘉宾。"},
+      {"from": 88, "background": "theatre", "cast": ["woman"], "props": ["globe", "2-L63/lectern"], "motion": "hold", "direction": "从语言背后的文化回到自我变化与深化小范围交流，最后在原讲台谢幕，不补公布名次。"}
+    ]
+  },
+  "R01": {
+    "R01-SEC01": [
+      {"from": 1, "background": "forest", "cast": ["traveller"], "props": ["tree"], "motion": "travel", "direction": "第一节随独行旅人进入落叶松，不用口型独白；凝望树列，让树与旅人的寂寞互相映照。"},
+      {"from": 6, "background": "3-L48/field-path", "cast": ["traveller"], "props": ["tree"], "motion": "travel", "direction": "第二节先出林又进林，剪回细路的同一消失点，重复作为诗的节奏。"},
+      {"from": 11, "background": "forest", "cast": ["traveller"], "props": ["1-L51/chilly-rain"], "motion": "hold", "direction": "第三节的路深入林间，细雨从近处掠过，山风转动枝条；不把行路演成突发灾难。"},
+      {"from": 16, "background": "forest", "cast": ["traveller"], "props": ["tree"], "motion": "hold", "direction": "第四节在空路两端留余景，暗示还有人走过；不另造旅人相遇。"},
+      {"from": 21, "background": "forest", "cast": ["traveller"], "props": ["tree"], "motion": "hold", "direction": "第五节脚步渐轻，镜头停贴落叶松树干；低语由诵读承担，不转为会话表演。"},
+      {"from": 26, "background": "mountains", "cast": [], "props": ["3-L12/rain-cloud", "tree"], "motion": "reveal", "direction": "第六节越过树冠望向浅间山远处升起的烟雾；复唱同一句时保持远景，让烟徐徐上升。"},
+      {"from": 31, "background": "forest", "cast": ["bird"], "props": ["1-L51/chilly-rain"], "motion": "hold", "direction": "第七节用静雨与鸟的剪影暗示布谷声，不把它演成叙述者亲眼看到的事件。"},
+      {"from": 36, "background": "4-L11/headwaters", "cast": [], "props": ["tree"], "motion": "hold", "direction": "第八节从山溪流水回望落叶松受风，保留两种各自的动势和诗的平常之喜。"}
+    ]
+  },
+  "R02": {
+    "R02-SEC01": [
+      {"from": 1, "background": "3-L13/bedroom-morning", "cast": ["man"], "props": ["1-L51/chilly-rain"], "motion": "reveal", "direction": "拂晓梅洛斯惊醒，雨势略缓；惊疑与立誓是文学叙述中的内心语，不给国王安排现身。"},
+      {"from": 6, "background": "3-L48/field-path", "cast": ["man"], "props": ["1-L51/chilly-rain"], "motion": "travel", "direction": "从整理好行装切到雨中出发，强调奔跑方向和赶时间，不渲染刑具。"},
+      {"from": 9, "background": "3-L48/field-path", "cast": ["man"], "props": [], "motion": "hold", "direction": "重复的为了朋友而跑由内心旁白推进，剪影不展示人质受害或处刑；短暂停顿后仍朝约定方向。"},
+      {"from": 17, "background": "forest", "cast": ["man"], "props": [], "motion": "travel", "direction": "旅人疲惫几次几乎停下又自我激励，以穿田与入林的运动连续性串起不同景别。"},
+      {"from": 20, "background": "village", "cast": ["man"], "props": ["tree"], "motion": "hold", "direction": "抵邻村时雨停、日升渐热，落在节选边界；不提前演国王、朋友命运或赴约结果。"}
+    ]
+  },
+  "R03": {
+    "R03-SEC01": [
+      {"from": 1, "background": "1-L141/carriage", "cast": ["boy", "boy"], "props": [], "motion": "hold", "direction": "乔班尼画左、康帕内拉画右，以窗的边框划分同车座位；是小说场景，仍保留叙述中的引语，不改成独立日常对话。"},
+      {"from": 5, "background": "1-L141/carriage", "cast": ["boy", "boy"], "props": [], "motion": "hold", "direction": "乔班尼探视列车前方，康帕内拉猜测酒精或电；动力机制保持未知，不切入发动装置。"},
+      {"from": 7, "background": "3-L55/starfield", "cast": [], "props": ["train", "3-L55/star"], "motion": "travel", "direction": "切窗外，银河的青微光从小列车两侧滑过，让风吹芒草与列车前行同向衔接。"},
+      {"from": 8, "background": "1-L141/carriage", "cast": ["boy", "boy"], "props": ["flower"], "motion": "inspect", "direction": "康帕内拉指向窗边龙胆，随后低机位展示轨旁紫花如月长石雕出的清亮感；不是把宝石当实物。"},
+      {"from": 12, "background": "1-L141/carriage", "cast": ["boy", "boy"], "props": ["flower"], "motion": "hold", "direction": "乔班尼激动提议去采花，男孩仍留在车内；收在憧憬的视线，不加跳车或采到花的镜头。"}
+    ]
+  }
+}

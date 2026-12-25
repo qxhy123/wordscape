@@ -1,0 +1,296 @@
+/* 言洲 · 不规则动词与难句收藏 / 复习（由 grammar.css 引入）。 */
+
+/* ---------- irregular verbs ---------- */
+
+.ir-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+.ir-item {
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+}
+.ir-row,
+.ir-dict {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.4fr) auto minmax(120px, 1fr) auto;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 12px 18px;
+}
+.ir-dict {
+  grid-template-columns: minmax(220px, 1.4fr) auto minmax(120px, 1fr);
+  border-left: 4px solid var(--ochre);
+}
+.ir-dict .muted {
+  grid-column: 1 / -1;
+}
+.ir-row {
+  list-style: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.ir-row::-webkit-details-marker {
+  display: none;
+}
+.ir-row:hover,
+.ir-item[open] > .ir-row {
+  background: var(--card-2);
+}
+.ir-item[open] > .ir-row {
+  border-bottom: 1px solid var(--line);
+}
+.ir-forms {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--serif);
+  font-size: 17px;
+}
+.ir-mask {
+  color: var(--plum);
+  font-weight: 600;
+  transition: filter 0.16s;
+}
+.ir-arrow {
+  color: var(--ink-4);
+  font-size: 13px;
+}
+.is-quiz .ir-item:not([open]) .ir-mask {
+  filter: blur(6px);
+  user-select: none;
+}
+.is-quiz .ir-row:hover .ir-mask {
+  filter: none;
+}
+.ir-badge {
+  font: 700 11px/1 var(--mono);
+  padding: 4px 8px;
+  border-radius: 999px;
+  color: var(--tone, var(--ink-2));
+  background: color-mix(in oklab, var(--tone, var(--ink-3)) 14%, transparent);
+}
+.ir-ABC { --tone: var(--plum); }
+.ir-ABB { --tone: var(--sky); }
+.ir-ABA { --tone: var(--sage); }
+.ir-AAA { --tone: var(--ochre); }
+.ir-AAB { --tone: var(--terra); }
+.ir-zh {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.ir-count {
+  font: 500 12px/1 var(--mono);
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.ir-detail {
+  padding: 12px 18px 16px;
+}
+.ir-examples {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  display: grid;
+  gap: 8px;
+}
+.ir-examples a {
+  display: block;
+  padding: 10px 14px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--card-2);
+  transition: border-color 0.2s;
+}
+.ir-examples a:hover {
+  border-color: var(--terra);
+}
+.ir-ex-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-3);
+  margin-bottom: 3px;
+}
+.ir-ex-meta strong {
+  color: var(--terra-ink);
+}
+.ir-ex-form {
+  margin-left: auto;
+  color: var(--plum);
+  font-weight: 600;
+}
+.ir-ex-en {
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.ir-hit {
+  color: var(--plum);
+  font-weight: 600;
+  text-decoration: underline dotted color-mix(in oklab, var(--plum) 60%, transparent);
+  text-underline-offset: 3px;
+}
+.ir-ex-zh {
+  font-size: 13px;
+  color: var(--ink-3);
+  margin-top: 2px;
+}
+
+/* ---------- bookmarks & review ---------- */
+
+.gr-bm-list {
+  display: grid;
+  gap: 2px;
+}
+.gr-bm .gr-actions {
+  margin-top: 12px;
+}
+.gr-bm-remove {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.gr-due {
+  color: var(--terra-ink);
+}
+.gr-undo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--ochre-soft);
+  border-color: transparent;
+}
+.gr-review-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-bottom: 12px;
+}
+.gr-review-top .gr-back {
+  margin: 0;
+}
+.gr-review-top .segmented {
+  margin-left: auto;
+}
+.gr-review-bar {
+  margin-bottom: 18px;
+}
+.gr-review-card {
+  margin-top: 16px;
+  padding: 22px 24px;
+  display: grid;
+  gap: 12px;
+}
+.gr-review-meaning {
+  display: grid;
+  gap: 6px;
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.gr-review-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 17px;
+  resize: vertical;
+  outline: 0;
+}
+.gr-review-input:focus {
+  border-color: var(--terra);
+}
+.gr-review-card .gr-actions {
+  margin-top: 0;
+}
+.gr-review-answer {
+  display: grid;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line-strong);
+}
+.gr-review-text {
+  font-family: var(--serif);
+  font-size: 21px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.gr-rate {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.gr-rate .btn {
+  height: 42px;
+  padding: 0 10px;
+  font-size: 14px;
+}
+.gr-review-done {
+  padding: 26px;
+}
+.gr-review-done p {
+  margin-top: 10px;
+  color: var(--ink-2);
+}
+.gr-diff-score {
+  font-size: 13.5px;
+}
+.gr-diff-line {
+  margin: 4px 0;
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.gr-diff-legend {
+  font-size: 12px;
+}
+.gr-diff-ok {
+  color: var(--sage-ink);
+}
+.gr-diff-miss {
+  color: var(--terra-ink);
+  font-weight: 600;
+  text-decoration: underline wavy var(--terra);
+}
+.gr-diff-extra {
+  color: var(--ink-3);
+  text-decoration: line-through;
+}
+
+@media (max-width: 720px) {
+  .ir-row,
+  .ir-dict {
+    grid-template-columns: 1fr auto;
+    gap: 4px 10px;
+  }
+  .ir-zh {
+    grid-column: 1 / -1;
+    font-size: 13px;
+  }
+  .gr-search {
+    max-width: none;
+  }
+  .gr-rate {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gr-review-top .segmented {
+    margin-left: 0;
+  }
+}

@@ -1,0 +1,260 @@
+{
+  "L01": {
+    "L01-dialogue": [
+      {"from":1,"background":"airport","cast":["woman","man"],"props":["handbag"],"direction":"李从画面左侧叫住右侧正要离开的旅客；等他回头，再把捡到的包递过去。"},
+      {"from":7,"background":"3-L44/rail-compartment","cast":["woman","man"],"props":["handbag"],"direction":"换到车上隔座再认人；包留在男子一侧，承接前一次道谢，再进入互相问候。"},
+      {"from":16,"background":"3-L44/rail-compartment","cast":["woman","man"],"props":["3-L11/suitcase"],"direction":"让男子把手搭在行李旁说起工作调动，再由李的视线转向窗外。"},
+      {"from":24,"background":"street","cast":["woman","man"],"props":["train"],"motion":"reveal","direction":"沿李的手势把视线拉向上海新城区的高楼；纽约只作为男子的比喻，不作地点切换。"},
+      {"from":28,"background":"station","cast":["woman","man"],"props":["handbag"],"direction":"两人拉开一步，在车站告别；包仍跟随男子。"}
+    ],
+    "L01-reading": [
+      {"from":31,"background":"study","cast":[],"props":["train","map"],"motion":"compare","direction":"改成无角色的铁路示意桌，从三种经营类别落到JR的名称与沿革。"},
+      {"from":34,"background":"3-L37/rural-rail","cast":[],"props":["train","map"],"motion":"travel","direction":"列车沿城市之间的连线推进，线路扩展随叙述逐段展开。"},
+      {"from":37,"background":"station","cast":[],"props":["train","paper"],"motion":"compare","direction":"用列车和并置资料承接私铁、公营及中国铁路的经营方式对比，不沿用车内对话。"},
+      {"from":41,"background":"study","cast":[],"props":["map","train"],"motion":"compare","direction":"从同一个东京端点对照来、去两个方向，区分上行下行，不画成坡道。"},
+      {"from":44,"background":"1-L95/platform-bridge","cast":[],"props":["train","ticket"],"motion":"reveal","direction":"问谜时先留白，答案出现才把焦点落在上行终点；笑点是方向术语，不是海拔。"}
+    ]
+  },
+  "L02": {
+    "L02-dialogue": [
+      {"from":1,"background":"office","cast":["elder","man"],"props":["paper"],"direction":"大山左侧落座，佐藤右侧迎候；两人先放下公事，叙四年未见的旧谊。"},
+      {"from":10,"background":"3-L13/hall","cast":["worker","elder"],"direction":"同事停在门边通报李到访，大山转身示意请进。"},
+      {"from":15,"background":"office","cast":["woman","man"],"direction":"切李与佐藤正反打：先礼节性招呼，再双双抬眼认出昨天见过的人。"}
+    ],
+    "L02-reading": [
+      {"from":21,"background":"study","cast":["teacher","traveller"],"motion":"compare","direction":"礼仪示范并列握手和鞠躬，再聚焦从腰部前倾和不同深浅。"},
+      {"from":26,"background":"study","cast":["teacher","traveller"],"props":["paper"],"motion":"inspect","direction":"聚焦名片先递后接的顺序，分别看双手和身体姿态。"},
+      {"from":30,"background":"study","cast":[],"props":["paper","pen"],"motion":"compare","direction":"把婚姻、薪资、年龄三个私人话题从交流清单移开。"},
+      {"from":35,"background":"study","cast":["teacher","traveller"],"motion":"compare","direction":"同样的问候用冷淡和温和的神情对照，强调礼貌不只在遣词。"}
+    ]
+  },
+  "L03": {
+    "L03-dialogue": [
+      {"from":1,"background":"office","cast":["woman","man"],"props":["paper"],"direction":"李向佐藤报出项目小组人数；未到场的中井只作口头介绍。"},
+      {"from":3,"background":"office","cast":["girl","man"],"props":["paper"],"direction":"切野田接话，以业务资料提示她负责营业。"},
+      {"from":8,"background":"office","cast":["boy","man"],"props":["computer","pen"],"direction":"换王自报姓名，写字动作对应两个汉字，再把注意引向网页设计。"},
+      {"from":13,"background":"office","cast":["woman","man"],"direction":"暂回李与佐藤，李补充中井；佐藤移开视线才开始称赞王。"},
+      {"from":16,"background":"office","cast":["boy","man"],"props":["map","cup"],"direction":"王谈留学与家乡，佐藤回想绍兴之行；杯子提示记忆，不是当场饮酒。"}
+    ],
+    "L03-reading": [
+      {"from":24,"background":"study","cast":[],"props":["book","paper"],"motion":"compare","direction":"词条对照中文姓名与日语姓氏的范围，再翻到明治时期全民取姓的背景。"},
+      {"from":31,"background":"mountains","cast":[],"props":["house","tree"],"motion":"reveal","direction":"谷中房屋引出中谷，大杉树引出大杉；借地形呈现姓氏来源。"},
+      {"from":35,"background":"study","cast":[],"props":["globe","paper"],"motion":"compare","direction":"先比较各国姓氏种数，最后聚焦李姓人数，分清统计口径。"}
+    ]
+  },
+  "L04": {
+    "L04-dialogue": [
+      {"from":1,"background":"office","cast":["worker","girl"],"props":["telephone","clock"],"direction":"电话代约：焦点从职员传话移到山田斟酌后提议一点半。"},
+      {"from":11,"background":"office","cast":["elder","girl"],"props":["2-L15/manager-desk","paper"],"direction":"切到当面谈话；青木从上海项目的难度说到总部也需要负责人。"},
+      {"from":15,"background":"office","cast":["elder","girl"],"props":["2-L15/manager-desk","paper"],"direction":"青木推资料，留拍给山田的意外反应，再解释李的推荐；山田接下资料回应。"}
+    ],
+    "L04-reading": [
+      {"from":24,"background":"office","cast":["traveller"],"props":["clock","light"],"motion":"compare","direction":"以深夜和清晨剪影对照旧作息，再用日程铺开周休二日制沿革。"},
+      {"from":29,"background":"study","cast":[],"props":["clock","paper"],"motion":"inspect","direction":"同一张日程示意不同上下班时间，把弹性工时与周休制度分开。"},
+      {"from":32,"background":"home","cast":["man","girl"],"props":["book"],"motion":"compare","direction":"以家庭陪伴对应育儿假；用旁白对照男性以往的顾虑和后来出现的选择。"},
+      {"from":35,"background":"village","cast":[],"props":["house","clock"],"motion":"reveal","direction":"从城市的时钟撤到乡间，呈现文中所说的另一种生活选择。"}
+    ]
+  },
+  "L05": {
+    "L05-dialogue": [
+      {"from":1,"background":"office","cast":["man","elder"],"props":["bottle","paper"],"direction":"以酒瓶为锚，佐藤按上市、获奖、销量上扬介绍，大山补充海外订单。"},
+      {"from":4,"background":"office","cast":["man","boy"],"props":["bottle","paper"],"direction":"佐藤询问产品名在中国会不会被误解，切到王的回答。"},
+      {"from":7,"background":"office","cast":["woman","man"],"props":["paper","bottle"],"direction":"李引出另一读法，佐藤讲相扑语源；王在画外把词义回扣到商品愿望。"},
+      {"from":14,"background":"office","cast":["woman","elder"],"props":["bottle"],"motion":"inspect","direction":"李提起酒瓶，从瓶身曲线说到包装；收在大山听完评价后的放松。"}
+    ],
+    "L05-reading": [
+      {"from":20,"background":"study","cast":[],"props":["book","paper"],"motion":"compare","direction":"从四类日语词汇总览进入和语与汉语的来源和音读。"},
+      {"from":24,"background":"study","cast":[],"props":["paper","pen"],"motion":"inspect","direction":"从片假名外来语移到混种语，组合示例的边界随讲述出现。"},
+      {"from":27,"background":"study","cast":[],"props":["flower","food"],"motion":"compare","direction":"同一词形固定，按两种读音分别聚焦生物总称与未经烹煮的食物。"},
+      {"from":30,"background":"home","cast":[],"props":["bed","paper"],"motion":"compare","direction":"从词条切到住宿空间：先留出铺床的地面，再聚焦酒店床铺。"}
+    ]
+  },
+  "L06": {
+    "L06-dialogue": [
+      {"from":1,"background":"office","cast":["worker","girl"],"props":["ball"],"direction":"中井抛出校友关系，野田追问；篮球只提示队长往事。"},
+      {"from":11,"background":"office","cast":["worker","boy"],"props":["food"],"direction":"王带午饭入场，停下脚步接上佐藤是学长的话题。"},
+      {"from":18,"background":"office","cast":["worker","girl"],"props":["food"],"direction":"中井复述对李的评价，野田压低声量猜测，王画外回应；不演成已获证实。"}
+    ],
+    "L06-reading": [
+      {"from":25,"background":"1-L43/tea-kitchen","cast":[],"props":["food","cup"],"motion":"compare","direction":"餐桌俯视图分别关注餐点搭配、舀汤和捧碗，收在筷子夹配料。"},
+      {"from":29,"background":"study","cast":[],"props":["paper","1-L25/plate"],"motion":"compare","direction":"在餐盘旁依次讲解中韩日的筷子长度、截面、尖端和材料。"},
+      {"from":36,"background":"3-L07/kitchen","cast":[],"props":["food","cup"],"motion":"inspect","direction":"同桌区分个人小份餐具和大盘菜的公筷，最后回到各地筷子文化的差异。"}
+    ]
+  },
+  "L07": {
+    "L07-dialogue": [
+      {"from":1,"background":"office","cast":["woman","worker"],"props":["paper","computer"],"direction":"李把中井的广告草案移到讨论桌中央，中井解释参考案例的制作背景。"},
+      {"from":7,"background":"office","cast":["woman","girl"],"props":["paper","bottle"],"direction":"换野田的方案，先用酒和料理搭配解释征集，再说派对与评审构想。"},
+      {"from":13,"background":"office","cast":["woman","girl"],"props":["map","paper"],"direction":"地图两端比对候选酒店；明星及报道仍是提议，不剪到实际活动。"},
+      {"from":20,"background":"office","cast":["woman","boy"],"props":["clock","paper"],"direction":"李把注意收回交稿安排，王抬头确认会议日期。"}
+    ],
+    "L07-reading": [
+      {"from":23,"background":"study","cast":[],"props":["computer","letter"],"motion":"inspect","direction":"顺单封邮件先看主题与收件人，再到提案联系正文。"},
+      {"from":30,"background":"study","cast":[],"props":["letter","clock"],"motion":"inspect","direction":"顺正文定位询问日程与回复时间的段落，再落到署名。"},
+      {"from":35,"background":"study","cast":[],"props":["computer","paper"],"motion":"compare","direction":"从范例退到写作讲解，比较含糊与明确的主题，指出收件信息的位置。"},
+      {"from":42,"background":"study","cast":[],"props":["paper","pen"],"motion":"reveal","direction":"分块揭示要点、换行留白和署名，不把说明堆成长段小字。"}
+    ]
+  },
+  "L08": {
+    "L08-dialogue": [
+      {"from":1,"background":"office","cast":["boy","man"],"props":["bottle","paper"],"direction":"隔桌对坐，王由销售现状过渡到锁定都市年轻人的提案。"},
+      {"from":6,"background":"office","cast":["boy","man"],"props":["computer","paper"],"direction":"三项宣传重点从企划书展开；佐藤问活动后，王指向具体页。"},
+      {"from":12,"background":"office","cast":["boy","man"],"props":["computer","map"],"direction":"屏幕上并列产品介绍与文化栏目，王逐项说明后等待意见。"},
+      {"from":18,"background":"office","cast":["man","boy"],"props":["camera","paper"],"direction":"佐藤提出让王采访；留惊讶的停顿，王合上企划书说先向上司商量。"}
+    ],
+    "L08-reading": [
+      {"from":25,"background":"1-L43/tea-kitchen","cast":[],"props":["cup","clock"],"motion":"inspect","direction":"从现在的一杯面和等待时间切入，再介绍发明背景。"},
+      {"from":28,"background":"3-L07/kitchen","cast":["scientist","traveller"],"props":["cup","food"],"motion":"reveal","direction":"以试吃者改用纸杯揭示安藤的观察，镜头从容器移到进食方式。"},
+      {"from":32,"background":"study","cast":[],"props":["cup","paper"],"motion":"compare","direction":"材料候选与造型样品分两轮比较，以能单手拿稳作为形状试作的判断点。"},
+      {"from":37,"background":"study","cast":[],"props":["cup","globe"],"motion":"travel","direction":"以1971年上市为起点，由单杯延伸到全球；国家数量采用课文口径。"}
+    ]
+  },
+  "L09": {
+    "L09-dialogue": [
+      {"from":1,"background":"3-L11/customs-hall","cast":["boy","officer"],"props":["ticket"],"direction":"行李服务台上只有王的凭证；以空出来的位置表现黑色行李箱始终没出现。"},
+      {"from":9,"background":"airport","cast":["girl","worker"],"props":["clock","ticket"],"direction":"切另一侧到达大厅：山田问航班，工作人员核对到达时间并提议广播。"},
+      {"from":15,"background":"3-L11/customs-hall","cast":["boy","officer"],"props":["clock"],"direction":"回到原服务台，对准时间已晚造成的催促；柜台两边保持原位置。"},
+      {"from":23,"background":"3-L11/customs-hall","cast":["boy","officer"],"props":["paper","pen"],"direction":"焦点移到酒店转送安排；王不得不接受，但画面不提前显示交付。"}
+    ],
+    "L09-reading": [
+      {"from":28,"background":"airport","cast":["traveller","man"],"props":["3-L11/suitcase","book"],"motion":"reveal","direction":"按旅行日记第一页进入罗马：行李已取，悬念是接机人，最后才认出微笑的导游。"},
+      {"from":33,"background":"shop","cast":["traveller","grocer"],"props":["1-L101/postcard"],"motion":"hold","direction":"次日用同一店铺机位承接三次换语言的招呼，观察作者的疑问而不证实其猜测。"},
+      {"from":38,"background":"museum","cast":["traveller"],"props":["map","stone"],"motion":"inspect","direction":"用导览与石材作为庞贝考古遗址的视觉线索，落在作者对古城年代的惊讶。"},
+      {"from":41,"background":"1-L81/dinner-room","cast":["traveller","woman"],"props":["food"],"motion":"reveal","direction":"自由日改为餐厅视角：先感到陌生，再看见角落里的顾客，最后由一句中文问候改写两人的猜测。"}
+    ]
+  },
+  "L10": {
+    "L10-dialogue": [
+      {"from":1,"background":"office","cast":["girl","boy"],"props":["paper","camera"],"direction":"山田把一周采访表交给王，王沿表看下来，肯定这些取材项目。"},
+      {"from":9,"background":"office","cast":["girl","boy"],"props":["paper","telephone"],"direction":"指到周三空白格提出温泉，等王答应后才拿电话。"},
+      {"from":18,"background":"2-L54/hall","cast":["woman"],"props":["telephone","book"],"direction":"切旅馆接线端，女将边听边确认日期、人数和住宿晚数；山田在画外。"},
+      {"from":25,"background":"office","cast":["girl"],"props":["telephone","pen"],"direction":"回山田听筒一侧，等待空房答复后确认餐费方案与预订资料。"}
+    ],
+    "L10-reading": [
+      {"from":32,"background":"mountains","cast":[],"props":["map","2-L37/pool"],"motion":"reveal","direction":"由温泉地分布与文中统计进入定义：镜头不要只用蒸汽代表温泉，也突出水的成分。"},
+      {"from":35,"background":"2-L08/joe-garden","cast":[],"props":["cup","tree"],"motion":"compare","direction":"先留给水色差异，再从昔日疗养用途转向自然环境中的放松；不承诺疗效。"},
+      {"from":41,"background":"1-L81/dinner-room","cast":[],"props":["food","ticket"],"motion":"compare","direction":"日归方案并列浴后午饭和房间休息，票据保留当天使用而非住宿的语义。"},
+      {"from":45,"background":"1-L81/bathroom","cast":[],"props":["1-L117/bath-tub","ticket"],"motion":"compare","direction":"由供邻里使用的老式公共浴场说到多种服务的超级澡堂，不复用打电话订房的场面。"}
+    ]
+  },
+  "L11": {
+    "L11-dialogue": [
+      {"from":1,"background":"1-L85/cinema","cast":["boy","man"],"props":["2-L89/poster"],"direction":"王先认出海报，负责人顺着他的视线解释新片排名与预期，区分现状和预测。"},
+      {"from":8,"background":"2-L19/ticket-window","cast":["boy","man"],"props":["ticket","paper"],"direction":"沿售票处继续问不同国家影片的接受度，从中国片扩展到日韩美。"},
+      {"from":15,"background":"2-L01/auditorium","cast":["boy","man"],"props":["pen","paper"],"direction":"让两人转为采访机位；王记下不分来源看质量的观察，再抬头问怎么吸引年轻人。"},
+      {"from":20,"background":"2-L01/auditorium","cast":["boy","man"],"props":["paper"],"direction":"给负责人思考一拍，然后让王记下口碑传播的回答，在致谢后合上笔记。"}
+    ],
+    "L11-reading": [
+      {"from":29,"background":"3-L44/rail-compartment","cast":["worker"],"props":["book"],"motion":"inspect","direction":"开在通勤者翻漫画的一刻，用陌生观察者视角切入成人读者。"},
+      {"from":30,"background":"study","cast":[],"props":["book","globe"],"motion":"compare","direction":"并排翻看面向不同年龄的漫画，再用地球图转到在中国的跨年龄受众。"},
+      {"from":34,"background":"home","cast":[],"props":["4-L21/film-camera","computer"],"motion":"compare","direction":"从早期电视改编跳到数字画质，比较媒介和观看条件，不重画原作角色。"},
+      {"from":39,"background":"theatre","cast":[],"props":["4-L21/film-camera","ticket"],"motion":"reveal","direction":"画幅扩大为电影银幕，由电视历史转为动画电影及其国际评价。"}
+    ]
+  },
+  "L12": {
+    "L12-dialogue": [
+      {"from":1,"background":"office","cast":["girl","boy"],"props":["camera","3-L11/suitcase"],"direction":"末日整理采访器材时谈到次日返回；王停下收拾，说街头听见的方言没有预想中多。"},
+      {"from":10,"background":"office","cast":["girl","boy"],"props":["map","clock"],"direction":"山田指地图提议去繁华区，王用早班行程委婉谢绝，约到下次东京取材。"},
+      {"from":16,"background":"office","cast":["girl","boy"],"props":["paper"],"direction":"留山田坦白下月不能同行的迟疑，再让婚讯带来王的惊讶及祝贺。"},
+      {"from":24,"background":"office","cast":["girl","boy"],"props":["letter","camera"],"direction":"请柬与采访档期并置，确认五日在日本；王由受邀的意外转为期待。"}
+    ],
+    "L12-reading": [
+      {"from":33,"background":"study","cast":[],"props":["globe","map"],"motion":"compare","direction":"从中日地域地图进入发音、语法、词汇之别；不续演大阪邀约。"},
+      {"from":37,"background":"1-L33/river-bridge","cast":[],"props":["food","paper"],"motion":"compare","direction":"以餐桌指称与桥面作两端，逐项对照东京与京都等地的高低重音，不把音调当字义。"},
+      {"from":45,"background":"home","cast":[],"props":["3-L04/bin","box"],"motion":"compare","direction":"把丢弃、投掷和误存的结果按两个小故事分开放置，突出同一句命令的误听。"},
+      {"from":50,"background":"study","cast":[],"props":["radio","map"],"motion":"travel","direction":"用广播覆盖范围把视角拉远，收在共通语向日常扩散，不暗示方言消失。"}
+    ]
+  },
+  "L13": {
+    "L13-dialogue": [
+      {"from":1,"background":"office","cast":["girl","elder"],"props":["2-L15/manager-desk","paper"],"direction":"山田站在桌边先征询，吉田放下文件后才听见正式请求。"},
+      {"from":7,"background":"office","cast":["girl","elder"],"props":["2-L15/manager-desk","letter"],"direction":"请柬夹在二人之间；由吉田指向自己、迟疑，再到点头接受致辞。"},
+      {"from":16,"background":"office","cast":["girl","elder"],"props":["map","letter"],"direction":"按李无法离开、王恰好在日、上海是新人相识地的顺序推进，李和王都不入场。"}
+    ],
+    "L13-reading": [
+      {"from":25,"background":"study","cast":[],"props":["globe","paper"],"motion":"compare","direction":"并列世界和日本的2005年人口变化，突出一增一减，再由总人口切入少子化。"},
+      {"from":30,"background":"study","cast":[],"props":["paper","clock"],"motion":"travel","direction":"以年份为轴呈现课文给出的婚龄变化，把晚婚和少子化间的关系留给解说。"},
+      {"from":35,"background":"home","cast":[],"props":["money","house"],"motion":"compare","direction":"将住房、日常开支与选择不婚等因素分项，不把某一种生活选择解释为唯一原因。"},
+      {"from":37,"background":"study","cast":[],"props":["paper","clock"],"motion":"hold","direction":"回到两个年份的出生人数与政策回应，用时间跨度收束，不显示政策已经奏效。"}
+    ]
+  },
+  "L14": {
+    "L14-dialogue": [
+      {"from":1,"background":"2-L06/bridge-street-door","cast":["boy","teacher"],"props":["1-L41/tea-packet"],"direction":"门槛作边界；王在门外致歉，后藤让开身位请他入内，茶暂不递。"},
+      {"from":7,"background":"home","cast":["boy","teacher"],"props":["1-L41/tea-packet","cup"],"motion":"inspect","direction":"进入室内才双手递福建乌龙茶；后藤认出喜欢的茶再收下。"},
+      {"from":13,"background":"home","cast":["boy","teacher"],"props":["cup","camera"],"direction":"茶放在后藤一侧；从王谈广告工作，过渡到次日去见老同学。"},
+      {"from":22,"background":"3-L13/hall","cast":["boy","teacher"],"props":["clock"],"direction":"镜头随王起身回门厅，后藤不再挽留，请王转达问候，王离开时再致谢。"}
+    ],
+    "L14-reading": [
+      {"from":32,"background":"study","cast":[],"props":["book","paper"],"motion":"inspect","direction":"以求职指南摊页分三点：不照读履历、进出公司全程受观察、第一印象。"},
+      {"from":39,"background":"street","cast":["traveller","worker"],"props":["handbag"],"motion":"compare","direction":"以街头求职队列呈现低调套装，再把注意转向受欢迎行业和竞争。"},
+      {"from":43,"background":"study","cast":[],"props":["computer","paper"],"motion":"travel","direction":"从浏览公司到申请、筛选、反复面试，依步骤聚焦，不跳到已经入职。"},
+      {"from":48,"background":"office","cast":["traveller"],"props":["letter"],"motion":"reveal","direction":"信件作为获得内定的终点；回扣准备越早越能从容应对这一过程。"}
+    ]
+  },
+  "L15": {
+    "L15-dialogue": [
+      {"from":1,"background":"3-L49/dining-room","cast":["man","boy"],"props":["cup"],"direction":"金子先从桌边招手，王入画才认人；让高桥画外接话，交代三人久别重聚。"},
+      {"from":11,"background":"3-L49/dining-room","cast":["woman","worker"],"props":["paper"],"direction":"高桥展开菜单截住工作话题，转身问店员；店员先推荐，别让菜提前上桌。"},
+      {"from":16,"background":"3-L49/dining-room","cast":["boy","worker"],"props":["paper","1-L31/cooking-pan"],"direction":"由王复述菜名触发锅物示意，店员说明后，点单声继续而锅物仍是插图。"},
+      {"from":23,"background":"3-L49/dining-room","cast":["boy","man"],"props":["bottle","cup"],"direction":"将注意从菜单下半部移到酒杯；金子解释日本酒鸡尾酒的搭配，再让高桥画外附议。"}
+    ],
+    "L15-reading": [
+      {"from":31,"background":"street","cast":[],"props":["food","1-L25/plate"],"motion":"travel","direction":"横向浏览不同菜系，再收窄到专门店，不沿用三位同学的餐桌对话。"},
+      {"from":36,"background":"1-L81/dinner-room","cast":[],"props":["cup","paper"],"motion":"inspect","direction":"空桌上按入座、湿巾和免费饮品、看菜单的顺序提示就餐流程。"},
+      {"from":39,"background":"3-L07/kitchen","cast":[],"props":["3-L47/eggs-dairy","2-L51/starches"],"motion":"compare","direction":"以米饭和蛋作共同底板；亲子丼用鸡肉，他人丼换猪肉或牛肉，说明名字的比喻。"},
+      {"from":45,"background":"3-L07/kitchen","cast":[],"props":["food","1-L25/plate"],"motion":"reveal","direction":"先以狐乌冬名称设问，再揭示是油豆腐配乌冬，不画成狐狸肉。"}
+    ]
+  },
+  "L16": {
+    "L16-dialogue": [
+      {"from":1,"background":"2-L63/reception","cast":["boy"],"props":["2-L63/lectern","paper"],"direction":"王在讲台前向新人致意，结束自我介绍后才谈金星项目和上海往事。"},
+      {"from":6,"background":"2-L63/reception","cast":["boy"],"props":["2-L63/lectern"],"direction":"保持王在原讲台，以短暂停顿突出白头偕老的解释，再把目光交向新人祝福。"},
+      {"from":10,"background":"2-L63/reception","cast":["girl","boy"],"props":["flower"],"direction":"换到宴会结束后的平视交谈；山田致谢，王承认紧张，町子可在画外接话。"},
+      {"from":13,"background":"2-L63/reception","cast":["woman","boy"],"props":["flower"],"direction":"切町子，顺上海回忆问起未到场的李，王答应回去转达。"},
+      {"from":18,"background":"2-L63/reception","cast":["boy","girl"],"props":["flower"],"direction":"回王和山田；从婚礼祝愿接回采访与项目，互道珍重后放开场面。"}
+    ],
+    "L16-reading": [
+      {"from":25,"background":"church","cast":[],"props":["flower","paper"],"motion":"compare","direction":"切为婚礼形式图解，区分神前、教会、人前仪式与个人偏好，不把选择视作信仰自白。"},
+      {"from":29,"background":"study","cast":[],"props":["2-L37/hotel","globe"],"motion":"compare","direction":"由婚礼样式改看场地选择，分开本地酒店及婚礼会馆和出国仪式。"},
+      {"from":31,"background":"study","cast":[],"props":["paper","pen"],"motion":"inspect","direction":"按1994与2005两个截点比较三种仪式所占分量，限定为首都圈抽样，不说成当下比例。"},
+      {"from":36,"background":"3-L49/dining-room","cast":[],"props":["flower","1-L25/plate"],"motion":"compare","direction":"用席位与餐桌区分仪式后的宴请，再讲酒店、专用会馆与餐厅的场地变化。"}
+    ]
+  },
+  "R01": {
+    "R01-reading": [
+      {"from":1,"background":"study","cast":[],"props":["1-L25/desk","paper"],"motion":"inspect","direction":"把一张姓名档案分成继承的姓与选择的名，再聚焦汉字、平假名和片假名的书写可能。"},
+      {"from":4,"background":"study","cast":[],"props":["book","clock"],"motion":"travel","direction":"翻阅男孩名字的时代档案，由排行数字和单字到健康、自然、生肖联想。"},
+      {"from":9,"background":"study","cast":[],"props":["book","flower"],"motion":"compare","direction":"另开女孩名字一栏，从带子的名字到多样写法；花只是其中一类联想。"},
+      {"from":12,"background":"study","cast":[],"props":["1-L25/desk","letter"],"motion":"reveal","direction":"先只见通信署名，保留由名字推断性别的不确定性，再点出读音也未必一眼能知。"},
+      {"from":17,"background":"study","cast":[],"props":["1-L25/desk","paper"],"motion":"inspect","direction":"回到档案上的注音位置，收在家人寄托的愿望变得多样，不把推测画成单一原因。"}
+    ]
+  },
+  "R02": {
+    "R02-reading": [
+      {"from":1,"background":"school","cast":["teacher","boy"],"props":["paper"],"motion":"reveal","direction":"直接到保健室的问候纸条，不重演玻璃破碎及受伤；先等孩子读纸条再摇头。"},
+      {"from":4,"background":"study","cast":[],"props":["paper","pen"],"motion":"compare","direction":"冻结那张纸条，用不同解释路径并列老师的关切和学生对父亲的联想。"},
+      {"from":9,"background":"study","cast":[],"props":["1-L101/postcard","cup"],"motion":"compare","direction":"邮票和热水故事以桌面轶闻并置，保留真假不明；随后移到确有其例的结账误写。"},
+      {"from":12,"background":"street","cast":["bird"],"props":["book"],"motion":"reveal","direction":"从词条错义的清单移到街头误认鸟料理；鸟只作联想，最后揭示是麻将店。"},
+      {"from":20,"background":"study","cast":[],"props":["paper","lens"],"motion":"inspect","direction":"在同一纸面放大安全标语的不同断读，由单词扩大到整句，收在按语境查证。"}
+    ]
+  },
+  "R03": {
+    "R03-reading": [
+      {"from":1,"background":"2-L06/bridge-street-door","cast":["traveller"],"props":["3-L11/suitcase","key"],"motion":"travel","direction":"用行李越过门槛表现离开父母家住下，旁白区分求学就业、宿舍与租房。"},
+      {"from":4,"background":"home","cast":[],"props":["book","box"],"motion":"compare","direction":"从课业和打工转入小户型：以隔不隔开厨房为比较点，再聚焦垂直收纳。"},
+      {"from":8,"background":"study","cast":[],"props":["money","paper"],"motion":"inspect","direction":"账本先分押金礼金与家具等初始支出，再比较每月房租饮食和收入。"},
+      {"from":11,"background":"1-L79/shopping-kitchen","cast":[],"props":["food","box"],"motion":"compare","direction":"在一人份的尺度上比较熟食便当与超市小包装，凸显方便、价格与消耗量。"},
+      {"from":14,"background":"home","cast":["elder"],"props":["key","telephone"],"motion":"reveal","direction":"视线从门锁和邻里距离转向电话与老人，分别呈现居家安全和家庭、公共服务支持。"}
+    ]
+  },
+  "R04": {
+    "R04-reading": [
+      {"from":1,"background":"1-L81/dinner-room","cast":["man","traveller"],"props":["3-L47/salad"],"motion":"inspect","direction":"从餐桌观察对蔬菜成熟度、调味及地方口味的讲究，保留作者的个人观察口吻。"},
+      {"from":4,"background":"3-L07/kitchen","cast":[],"props":["1-L31/cooking-pan","1-L25/plate"],"motion":"compare","direction":"把‘男子不进厨房’作为旧观念，与实际餐食分工对照，不画成所有人的固定角色。"},
+      {"from":8,"background":"school","cast":[],"props":["book","1-L31/cooking-pan"],"motion":"compare","direction":"同一报名资料分出独居、兴趣、退休动机，再对照专业学校和面向爱好者的课程。"},
+      {"from":14,"background":"3-L07/kitchen","cast":["elder","teacher"],"props":["1-L31/cooking-pan","cup"],"motion":"reveal","direction":"以六十岁学员从家庭菜入门为中心，从课堂成品的碗接到后来与家人朋友分享。"},
+      {"from":18,"background":"1-L81/dinner-room","cast":[],"props":["2-L51/starches","paper"],"motion":"inspect","direction":"焦点缩到白米饭和产地品种标签，从便当与饭团回扣口味多样化后仍偏爱白饭。"}
+    ]
+  }
+}

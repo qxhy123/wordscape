@@ -1,0 +1,66 @@
+/* 词条页 · 学习状态 */
+.ws {
+  margin-top: 16px;
+}
+.ws h2 {
+  margin: 0 0 8px;
+  font: 500 22px/1.25 var(--serif);
+}
+.ws > .muted {
+  margin: 8px 0 0;
+}
+.ws-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 6px;
+}
+.ws-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: var(--r);
+  background: var(--card-2);
+  border: 1px solid var(--line);
+}
+.ws-stats b {
+  font: 600 18px/1.2 var(--serif);
+  color: var(--ink);
+}
+.ws-stats span {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.ws-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.ws-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.ws-pill b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.ws-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+@media (max-width: 640px) {
+  .ws-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

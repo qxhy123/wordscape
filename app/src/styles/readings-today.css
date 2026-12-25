@@ -1,0 +1,96 @@
+/* 今日 · 今日阅读卡 */
+.today-grid > .rd-today {
+  grid-column: 1 / -1;
+}
+.rd-today {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 20px 28px;
+  align-items: stretch;
+}
+.rd-today-main {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+@media (max-width: 760px) {
+  .rd-today {
+    grid-template-columns: 1fr;
+  }
+}
+.rd-today .panel-head {
+  margin-bottom: 6px;
+}
+.rd-today-state {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sage-ink);
+}
+.rd-today-title {
+  font: 500 24px/1.2 var(--serif);
+  color: var(--ink);
+  transition: color 0.2s;
+}
+.rd-today-title:hover {
+  color: var(--terra-ink);
+}
+.rd-today-zh {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 14.5px;
+}
+.rd-today-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 0;
+}
+.rd-today-meta span {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 99px;
+  background: var(--paper-2);
+  color: var(--ink-2);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.rd-today-excerpt {
+  align-self: center;
+  padding: 14px 16px;
+  border-left: 3px solid var(--ochre);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  background: var(--card-2);
+}
+.rd-today-excerpt p {
+  margin: 0;
+  color: var(--ink);
+  font: 400 15px/1.7 var(--serif);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.rd-today-excerpt .rd-today-excerpt-zh {
+  margin-top: 6px;
+  color: var(--ink-2);
+  font: 400 13px/1.65 var(--sans);
+  -webkit-line-clamp: 3;
+}
+.rd-today-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 12px;
+  color: var(--ink-3);
+  font: 600 11px/1 var(--mono);
+  letter-spacing: 0.08em;
+}
+.rd-today-foot .btn {
+  height: 38px;
+  font-size: 14px;
+}

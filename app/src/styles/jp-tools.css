@@ -1,0 +1,1088 @@
+/* 言洲 · 日语工具（五十音 / 课文汉字 / 常用表达）——仅使用设计令牌，浅色深色通用。 */
+
+/* ---------- 公共骨架 ---------- */
+.jpt-page {
+  display: grid;
+  gap: 28px;
+}
+.jpt-page .btn-sm {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+.jpt-page a.chip-btn {
+  display: inline-flex;
+  align-items: center;
+}
+.jpt-muted {
+  color: var(--ink-3);
+  font-size: 13.5px;
+}
+.jpt-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+.jpt-nav-sections,
+.jpt-nav-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.jpt-nav-tools .chip-btn {
+  background: transparent;
+}
+
+.jpt-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+.jpt-hero-copy h1 {
+  font-family: var(--serif);
+  font-size: clamp(30px, 4.2vw, 46px);
+  line-height: 1.15;
+  margin-top: 12px;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+.jpt-hero-copy .chips {
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+.jpt-hero-plan {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding: 22px;
+  border-radius: var(--r-lg);
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-sm);
+}
+.jpt-hero-plan h2 {
+  font-family: var(--serif);
+  font-size: 22px;
+  color: var(--ink);
+}
+.jpt-hero-plan ol {
+  padding-left: 20px;
+  color: var(--ink-2);
+  display: grid;
+  gap: 4px;
+  list-style: decimal;
+}
+.jpt-hero-plan .btn {
+  justify-self: start;
+}
+
+.jpt-section {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  border-radius: var(--r-lg);
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  scroll-margin-top: calc(var(--top) + 12px);
+}
+.jpt-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 24px;
+}
+.jpt-section-head h2 {
+  font-family: var(--serif);
+  font-size: 26px;
+  color: var(--ink);
+  margin-top: 6px;
+  outline: none;
+}
+.jpt-section-head > p {
+  max-width: 52ch;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.jpt-card {
+  padding: 18px;
+  border-radius: var(--r);
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  color: var(--ink-2);
+}
+.jpt-card h3 {
+  font-family: var(--serif);
+  font-size: 18px;
+  color: var(--ink);
+}
+.jpt-source {
+  font-size: 12.5px;
+  color: var(--ink-3);
+  line-height: 1.7;
+}
+.jpt-source a,
+.jpt-footer a,
+.jpt-link {
+  color: var(--terra-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.jpt-footer {
+  display: grid;
+  gap: 6px;
+  text-align: center;
+  color: var(--ink-2);
+}
+.jpt-footer a {
+  margin-left: 8px;
+}
+
+/* 表单控件 */
+.jpt-tools,
+.jpt-audio-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+.jpt-audio-bar {
+  padding: 12px 14px;
+  border-radius: var(--r);
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+}
+.jpt-field {
+  display: grid;
+  gap: 4px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+  min-width: 0;
+}
+.jpt-field-label {
+  font-size: 12.5px;
+}
+.jpt-select,
+.jpt-input,
+.jpt-textarea {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 14px;
+  min-width: 0;
+}
+.jpt-input {
+  min-width: 200px;
+}
+.jpt-textarea {
+  height: auto;
+  min-height: 72px;
+  padding: 10px 12px;
+  width: 100%;
+  resize: vertical;
+  line-height: 1.6;
+}
+.jpt-select:focus,
+.jpt-input:focus,
+.jpt-textarea:focus {
+  outline: 2px solid var(--terra-soft);
+  border-color: var(--terra);
+}
+.jpt-select:disabled {
+  opacity: 0.55;
+}
+.jpt-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.jpt-check input {
+  accent-color: var(--terra);
+}
+
+.jpt-status {
+  font-size: 13.5px;
+  color: var(--ink-2);
+  padding-left: 12px;
+  border-left: 3px solid var(--line-strong);
+  min-height: 1.4em;
+}
+.jpt-status.is-playing {
+  border-left-color: var(--sky);
+}
+.jpt-status.is-ended {
+  border-left-color: var(--sage);
+}
+.jpt-status.is-error {
+  border-left-color: var(--terra);
+  color: var(--terra-ink);
+}
+.jpt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.jpt-credit {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.jpt-pager {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.jpt-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.jpt-empty {
+  padding: 28px;
+  text-align: center;
+  color: var(--ink-3);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r);
+  grid-column: 1 / -1;
+}
+
+/* ---------- 五十音图 ---------- */
+.jpt-kana-grid {
+  display: grid;
+  gap: 6px;
+  overflow-x: auto;
+}
+.jpt-kana-row {
+  display: grid;
+  gap: 6px;
+  min-width: 420px;
+}
+.jpt-kana-head span {
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.jpt-row-label {
+  display: grid;
+  place-items: center start;
+  font-size: 13px;
+  color: var(--ink-3);
+  padding-left: 4px;
+}
+.jpt-kana-cell {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 10px 4px 8px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  transition: all 0.2s var(--ease);
+}
+.jpt-kana-cell:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-1px);
+}
+.jpt-kana-cell.is-selected {
+  border-color: var(--terra);
+  background: var(--terra-soft);
+}
+.jpt-kana-cell.is-playing {
+  box-shadow: 0 0 0 3px var(--sky-soft);
+  border-color: var(--sky);
+}
+.jpt-kana-hira,
+.jpt-kana-kata {
+  font-family: var(--serif);
+  font-size: 24px;
+  line-height: 1.1;
+}
+.jpt-kana-kata {
+  color: var(--ink-2);
+}
+[data-script="both"] .jpt-kana-kata {
+  font-size: 17px;
+}
+.jpt-kana-romaji {
+  font: 500 12px/1 var(--mono);
+  color: var(--ink-3);
+}
+.is-romaji-hidden .jpt-kana-romaji {
+  visibility: hidden;
+}
+.jpt-mastery-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+}
+.jpt-kana-cell.is-known .jpt-mastery-dot {
+  background: var(--sage);
+  border-color: var(--sage);
+}
+.jpt-kana-empty {
+  display: grid;
+  place-items: center;
+  color: var(--ink-4);
+}
+.jpt-kana-detail {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 22px;
+  padding: 18px 20px;
+  border-radius: var(--r);
+  background: var(--card-2);
+  border: 1px solid var(--line-strong);
+}
+.jpt-detail-glyphs {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: baseline;
+  gap: 4px 12px;
+  font-family: var(--serif);
+  color: var(--ink);
+}
+.jpt-detail-glyphs span {
+  font-size: 52px;
+  line-height: 1;
+}
+.jpt-detail-glyphs small {
+  grid-column: 1 / -1;
+  font: 500 14px var(--mono);
+  color: var(--ink-3);
+}
+.jpt-detail-copy {
+  display: grid;
+  gap: 8px;
+  color: var(--ink-2);
+}
+.jpt-detail-copy h3 {
+  font-family: var(--serif);
+  font-size: 18px;
+  color: var(--ink);
+}
+.jpt-detail-word strong {
+  font-family: var(--serif);
+  font-size: 18px;
+  color: var(--ink);
+}
+
+.jpt-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+.jpt-contrast-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+.jpt-contrast-pair h4 {
+  font-weight: 600;
+  color: var(--ink);
+}
+.jpt-contrast-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.jpt-contrast-btn {
+  display: grid;
+  gap: 2px;
+  text-align: left;
+  padding: 10px 14px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.jpt-contrast-btn strong {
+  font-family: var(--serif);
+  font-size: 18px;
+  color: var(--ink);
+}
+.jpt-contrast-btn small {
+  color: var(--ink-3);
+  font-size: 11.5px;
+}
+.jpt-contrast-btn.is-playing {
+  border-color: var(--sky);
+  box-shadow: 0 0 0 3px var(--sky-soft);
+}
+
+/* ---------- 练习（五十音 / 汉字共用） ---------- */
+.jpt-practice-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.jpt-practice-side {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--r);
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+}
+.jpt-practice-side h3 {
+  font-family: var(--serif);
+  font-size: 17px;
+  color: var(--ink);
+}
+.jpt-practice-side .jpt-select {
+  width: 100%;
+}
+.jpt-mode-list {
+  display: grid;
+  gap: 6px;
+}
+.jpt-mode-list button {
+  text-align: left;
+  padding: 9px 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink-2);
+  font-size: 14px;
+  transition: all 0.2s var(--ease);
+}
+.jpt-mode-list button:hover {
+  border-color: var(--line-strong);
+}
+.jpt-mode-list button.is-on {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.jpt-practice-stage {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.jpt-practice-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.jpt-practice-head h3 {
+  font-family: var(--serif);
+  font-size: 20px;
+  color: var(--ink);
+}
+.jpt-practice-card {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  text-align: center;
+  padding: 24px 20px;
+  min-height: 260px;
+  align-content: center;
+  border-radius: var(--r-lg);
+  background: var(--card-2);
+  border: 1px solid var(--line-strong);
+  color: var(--ink-2);
+}
+.jpt-prompt {
+  color: var(--ink-2);
+  font-size: 15px;
+}
+.jpt-glyph {
+  font-family: var(--serif);
+  font-size: clamp(56px, 9vw, 88px);
+  line-height: 1.1;
+  color: var(--ink);
+}
+.jpt-word {
+  font-family: var(--serif);
+  font-size: clamp(36px, 6vw, 52px);
+  line-height: 1.2;
+  color: var(--ink);
+}
+.jpt-reading {
+  font-size: 20px;
+  color: var(--ink);
+}
+.jpt-meaning {
+  color: var(--ink-2);
+  font-size: 15px;
+}
+.jpt-flash-back {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+}
+.jpt-flash-reading {
+  font: 600 20px var(--mono);
+  color: var(--ink);
+}
+.jpt-word-question strong {
+  font-family: var(--serif);
+  font-size: 20px;
+  color: var(--ink);
+}
+.jpt-recall {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  align-items: flex-end;
+}
+.jpt-recall .jpt-field {
+  text-align: left;
+}
+.jpt-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+  width: 100%;
+  max-width: 560px;
+}
+.jpt-options button,
+.jpt-pair-col button {
+  min-height: 56px;
+  padding: 8px 12px;
+  border-radius: var(--r);
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 24px;
+  transition: all 0.2s var(--ease);
+}
+.jpt-options.is-text button {
+  font-family: var(--sans);
+  font-size: 15px;
+}
+.jpt-options button:hover:not(:disabled),
+.jpt-pair-col button:hover:not(:disabled) {
+  border-color: var(--ink-3);
+  transform: translateY(-1px);
+}
+.jpt-options button:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+.jpt-options button.is-correct,
+.jpt-pair-col button.is-matched {
+  opacity: 1;
+  background: var(--sage-soft);
+  border-color: var(--sage);
+  color: var(--sage-ink);
+}
+.jpt-options button.is-wrong,
+.jpt-pair-col button.is-wrong {
+  opacity: 1;
+  background: var(--terra-soft);
+  border-color: var(--terra);
+  color: var(--terra-ink);
+}
+.jpt-pair-col button.is-selected {
+  border-color: var(--sky);
+  box-shadow: 0 0 0 3px var(--sky-soft);
+}
+.jpt-pair-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  width: 100%;
+  max-width: 420px;
+}
+.jpt-pair-col {
+  display: grid;
+  gap: 8px;
+}
+.jpt-result {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+}
+.jpt-result h4 {
+  font-family: var(--serif);
+  font-size: 24px;
+  color: var(--ink);
+}
+.jpt-feedback {
+  min-height: 1.5em;
+  font-size: 14px;
+  color: var(--ink-2);
+  padding: 0 4px;
+}
+.jpt-feedback.is-success {
+  color: var(--sage-ink);
+}
+.jpt-feedback.is-error {
+  color: var(--terra-ink);
+}
+.jpt-hint {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.jpt-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: var(--sage-soft);
+  color: var(--sage-ink);
+  justify-self: start;
+}
+.jpt-badge.is-dictionary {
+  background: var(--sky-soft);
+  color: var(--sky);
+}
+.jpt-badge.is-special {
+  background: var(--ochre-soft);
+  color: var(--ochre);
+}
+
+/* 复习记录 */
+.jpt-progress {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+  border-radius: var(--r);
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+}
+.jpt-progress-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.jpt-progress-head h3 {
+  font-family: var(--serif);
+  font-size: 18px;
+  color: var(--ink);
+}
+.jpt-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+}
+.jpt-stats > div {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: var(--r-sm);
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.jpt-stats strong {
+  font-family: var(--serif);
+  font-size: 24px;
+  color: var(--ink);
+}
+.jpt-stats small {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.jpt-stats span {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.jpt-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--paper-3);
+  overflow: hidden;
+}
+.jpt-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--sage);
+  transition: width 0.5s var(--ease);
+}
+.jpt-review-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.jpt-review-list > p {
+  width: 100%;
+}
+
+@media (max-width: 860px) {
+  .jpt-hero,
+  .jpt-practice-layout {
+    grid-template-columns: 1fr;
+  }
+  .jpt-section {
+    padding: 18px 14px;
+  }
+  .jpt-kana-detail {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 课文汉字 ---------- */
+.jpt-grow {
+  flex: 1 1 240px;
+}
+.jpt-grow .jpt-input {
+  width: 100%;
+}
+.jpt-kanji-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 8px;
+}
+.jpt-kanji-cell {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 3px;
+  padding: 12px 6px 10px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  transition: all 0.2s var(--ease);
+}
+.jpt-kanji-cell:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-1px);
+}
+.jpt-kanji-cell.is-selected {
+  border-color: var(--terra);
+  background: var(--terra-soft);
+}
+.jpt-kanji-cell.is-known::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sage);
+}
+.jpt-kanji-char {
+  font-family: var(--serif);
+  font-size: 34px;
+  line-height: 1.15;
+}
+.jpt-kanji-read {
+  font-size: 11.5px;
+  color: var(--ink-2);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.jpt-kanji-freq {
+  font-size: 11px;
+  color: var(--ink-3);
+}
+.jpt-kanji-detail {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  border-radius: var(--r-lg);
+  background: var(--card-2);
+  border: 1px solid var(--line-strong);
+  scroll-margin-top: calc(var(--top) + 12px);
+  outline: none;
+}
+.jpt-kanji-detail-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+}
+.jpt-kanji-big {
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  border-radius: var(--r);
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  font-family: var(--serif);
+  font-size: 72px;
+  color: var(--ink);
+}
+.jpt-kanji-detail-copy {
+  display: grid;
+  gap: 6px;
+  color: var(--ink-2);
+}
+.jpt-kanji-detail-copy h3,
+.jpt-subhead {
+  font-family: var(--serif);
+  font-size: 19px;
+  color: var(--ink);
+}
+.jpt-reading-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+.jpt-reading-group {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 12px 14px;
+  border-radius: var(--r);
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.jpt-reading-group h4 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.jpt-reading-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.jpt-reading-option {
+  display: inline-grid;
+  gap: 2px;
+}
+.jpt-reading-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+}
+.jpt-reading-btn span:first-child {
+  font-size: 12px;
+}
+.jpt-reading-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.jpt-reading-btn.is-playing,
+.btn.is-playing {
+  border-color: var(--sky);
+  box-shadow: 0 0 0 3px var(--sky-soft);
+}
+.jpt-kanji-words {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+.jpt-kanji-word {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 14px;
+  border-radius: var(--r);
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.jpt-kanji-word h4 {
+  font-family: var(--serif);
+  font-size: 22px;
+  color: var(--ink);
+}
+.jpt-kanji-word .btn {
+  justify-self: start;
+}
+.jpt-kanji-word-reading {
+  color: var(--ink);
+}
+.jpt-kanji-contexts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 13px;
+}
+.jpt-kanji-examples {
+  display: grid;
+  gap: 8px;
+}
+.jpt-kanji-example {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: var(--r-sm);
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.jpt-kanji-example-ja {
+  font-family: var(--serif);
+  font-size: 17px;
+  color: var(--ink);
+}
+.jpt-kanji-example mark {
+  background: var(--mark);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 1px;
+}
+@media (max-width: 560px) {
+  .jpt-kanji-detail-head {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 常用表达分类 ---------- */
+.jpt-expr-nav {
+  flex-wrap: wrap;
+}
+.jpt-expr-nav small {
+  margin-left: 4px;
+  opacity: 0.6;
+  font-size: 11.5px;
+}
+.jpt-expr-guide {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.jpt-expr-guide h4 {
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.jpt-expr-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+.jpt-expr-card {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border-radius: var(--r);
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: 14px;
+  scroll-margin-top: calc(var(--top) + 12px);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.jpt-expr-card h3 {
+  font-family: var(--serif);
+  font-size: 24px;
+  color: var(--ink);
+}
+.jpt-expr-card.is-target {
+  border-color: var(--terra);
+  box-shadow: 0 0 0 3px var(--terra-soft);
+}
+.jpt-expr-card.is-playing {
+  border-color: var(--sky);
+  box-shadow: 0 0 0 3px var(--sky-soft);
+}
+.jpt-expr-reading {
+  color: var(--ink-2);
+}
+.jpt-expr-meaning {
+  color: var(--ink);
+}
+.jpt-expr-analysis summary,
+.jpt-expr-sources summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 13.5px;
+}
+.jpt-expr-analysis[open] {
+  display: grid;
+  gap: 10px;
+}
+.jpt-expr-analysis dl {
+  display: grid;
+  gap: 4px;
+  margin-top: 8px;
+}
+.jpt-expr-analysis dt {
+  font-weight: 600;
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+.jpt-expr-analysis dd {
+  margin: 0 0 6px;
+}
+.jpt-expr-example {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border-radius: var(--r-sm);
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.jpt-expr-example .btn {
+  justify-self: start;
+}
+.jpt-expr-example-ja {
+  font-family: var(--serif);
+  font-size: 17px;
+  color: var(--ink);
+}
+.jpt-expr-sources ul {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+.jpt-expr-sources blockquote {
+  margin: 2px 0 0;
+  padding-left: 10px;
+  border-left: 2px solid var(--line-strong);
+  color: var(--ink-2);
+}
+.jpt-expr-fields {
+  display: grid;
+  gap: 10px;
+}
+.jpt-expr-checks {
+  display: grid;
+  gap: 6px;
+}
+.jpt-hide-reading .jpt-expr-reading {
+  visibility: hidden;
+}
+.jpt-hide-zh .jpt-zh {
+  display: none;
+}

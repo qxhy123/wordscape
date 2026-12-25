@@ -1,0 +1,55 @@
+/* 功能导览 */
+.tour {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 24px 16px calc(24px + var(--tab, 0px));
+  background: rgba(13, 17, 32, 0.32);
+  animation: tour-in 0.25s var(--ease) both;
+}
+@keyframes tour-in {
+  from {
+    opacity: 0;
+  }
+}
+.tour-panel {
+  width: min(460px, 100%);
+  padding: 22px 24px;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line);
+  background: var(--card);
+  box-shadow: var(--shadow-lg);
+}
+.tour-panel h2 {
+  margin: 8px 0 6px;
+  font: 500 26px/1.2 var(--serif);
+  color: var(--ink);
+}
+.tour-panel p:not(.eyebrow) {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+.tour-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+/* Lift the bar holding the highlighted link above the dimmed backdrop. */
+.topbar:has(.is-tour-target),
+.tabbar:has(.is-tour-target) {
+  z-index: 81;
+}
+.is-tour-target {
+  position: relative;
+  z-index: 81;
+  border-radius: 999px;
+  outline: 2px solid var(--terra);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 8px var(--terra-soft);
+}

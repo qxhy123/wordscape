@@ -1,0 +1,68 @@
+/* 词条页 · 出现在新概念英语 */
+.rd-links {
+  margin-top: 16px;
+}
+.rd-links h2 {
+  margin: 0;
+  font: 500 22px/1.25 var(--serif);
+}
+.rd-links > .muted {
+  margin: 6px 0 4px;
+}
+.rd-links-group {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line-strong);
+}
+.rd-links-group h3 {
+  margin: 0 0 10px;
+  color: var(--ink-2);
+  font: 600 13px/1.4 var(--sans);
+}
+.rd-links-group ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rd-links-item {
+  padding: 12px 14px;
+  border-radius: var(--r);
+  background: var(--card-2);
+  border: 1px solid var(--line);
+}
+.rd-links-en {
+  margin: 0;
+  color: var(--ink);
+  font: 400 16.5px/1.65 var(--serif);
+}
+.rd-links-en mark {
+  background: var(--mark);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 2px;
+}
+.rd-links-play {
+  display: inline-flex;
+  vertical-align: middle;
+  width: 28px;
+  height: 28px;
+  margin-left: 4px;
+}
+.rd-links-zh {
+  margin: 4px 0 0;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.rd-links-go {
+  margin-top: 6px;
+  font-size: 12.5px;
+}
+.rd-links-toggle {
+  margin-top: 16px;
+  height: 38px;
+  font-size: 13.5px;
+}

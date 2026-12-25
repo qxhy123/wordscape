@@ -1,0 +1,383 @@
+/* 精读页扩展（续）：跟读提示 / 跟读录音与听写 / 课文视频 / 本课词汇 / 盲听 / AI 批改 */
+
+/* ---------- 跟读提示 ---------- */
+.rd-tip {
+  margin: 10px 0 16px;
+  padding: 12px 15px;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  font-size: 14px;
+  line-height: 1.8;
+}
+.rd-tip summary {
+  color: var(--terra-ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+.rd-tip-caption {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+.rd-tip-groups {
+  padding: 12px 14px;
+  background: var(--card);
+  border-left: 3px solid var(--sky);
+  border-radius: var(--r-sm);
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+.rd-tip-groups strong {
+  text-decoration: underline;
+  text-decoration-color: var(--terra);
+  text-underline-offset: 4px;
+}
+.rd-tip-boundary {
+  color: var(--ink-3);
+}
+.rd-tip h4 {
+  margin: 14px 0 4px;
+  font-size: 14px;
+}
+.rd-tip ul {
+  margin: 4px 0 10px;
+  padding-left: 22px;
+}
+.rd-tip dt {
+  margin-top: 8px;
+  font-weight: 600;
+}
+.rd-tip dd {
+  margin: 0;
+}
+.rd-tip-task {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- 跟读录音与听写 ---------- */
+.rd-lab {
+  margin: 10px 0;
+  padding: 10px 14px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r);
+}
+.rd-lab > summary {
+  color: var(--ink-2);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.rd-lab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+}
+.rd-lab .rd-rec {
+  background: var(--terra);
+  border-color: var(--terra);
+  color: #fff;
+}
+.rd-lab-status {
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+.rd-lab-dict,
+.rd-video-dict {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: var(--paper-2);
+  border-radius: var(--r);
+}
+.rd-video-dict label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--ink-3);
+  font-size: 13px;
+}
+.rd-lab-dict-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.rd-lab-dict-row input {
+  flex: 1 1 240px;
+  min-width: 0;
+  font-size: 16px;
+}
+.rd-lab-check {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 13.5px;
+}
+.rd-diff {
+  margin-top: 10px;
+}
+.rd-diff-score {
+  margin: 0 0 6px;
+}
+.rd-diff-line {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.9;
+}
+.rd-diff-ok {
+  color: var(--sage);
+}
+.rd-diff-miss {
+  color: var(--terra);
+  text-decoration: underline wavy;
+  text-underline-offset: 4px;
+}
+.rd-diff-extra {
+  color: var(--ink-3);
+  text-decoration: line-through;
+}
+.rd-diff-legend {
+  margin: 6px 0 0;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+/* ---------- 课文视频 ---------- */
+.rd-video-title {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-size: 20px;
+}
+.rd-video video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: clamp(180px, 100dvh - 280px, 540px);
+  background: #000;
+  border-radius: var(--r);
+}
+.rd-video video::cue {
+  color: #fff5de;
+  background: rgba(8, 20, 28, 0.82);
+  font-family: var(--sans);
+  font-weight: 600;
+}
+.rd-video-alert {
+  margin: 8px 0 0;
+  color: var(--terra-ink);
+  font-size: 13px;
+}
+.rd-video-study {
+  display: grid;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.rd-video-row {
+  align-items: center;
+}
+.rd-push {
+  margin-left: auto;
+}
+.rd-video-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  color: var(--ink-3);
+  font-size: 13px;
+}
+.rd-video-foot a {
+  color: var(--terra-ink);
+}
+
+/* ---------- 本课词汇 ---------- */
+.rd-vocab {
+  margin: 14px 0;
+  padding: 12px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+}
+.rd-vocab > summary {
+  cursor: pointer;
+  font-size: 14.5px;
+}
+.rd-vocab-empty p {
+  margin: 6px 0 10px;
+}
+.rd-vocab-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 10px;
+}
+.rd-vocab-head p {
+  margin: 0;
+}
+.rd-vocab-tabs {
+  margin: 12px 0 4px;
+}
+.rd-vocab-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin: 12px 0 6px;
+}
+.rd-vchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 4px 3px 11px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 13px;
+}
+.rd-vchip.is-core {
+  background: var(--terra-soft);
+  border-color: var(--terra);
+}
+.rd-vchip.is-mastered {
+  opacity: 0.72;
+}
+.rd-vchip a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  color: inherit;
+  text-decoration: none;
+}
+.rd-vchip b {
+  font-family: var(--serif);
+  font-size: 15px;
+}
+.rd-vchip a span {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+.rd-vlevel {
+  padding: 1px 4px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--ink-3);
+  font: 600 10px/1 var(--sans);
+  font-style: normal;
+}
+.rd-vlevel.lv-B2,
+.rd-vlevel.lv-C1,
+.rd-vlevel.lv-C2 {
+  color: var(--terra-ink);
+  border-color: var(--terra);
+}
+.rd-vmark {
+  font-style: normal;
+  font-size: 11px;
+}
+.rd-vmark.is-mastered {
+  color: var(--sage);
+}
+.rd-vmark.is-learning {
+  color: var(--ochre);
+}
+.rd-vmark.is-star {
+  color: var(--ochre);
+}
+.rd-vplay {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  color: var(--terra-ink);
+}
+.rd-vplay:hover {
+  background: var(--terra-soft);
+}
+.rd-vplay.is-playing {
+  background: var(--terra);
+  color: #fff;
+}
+.rd-vocab-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 2px;
+}
+.rd-vocab-cta {
+  height: 34px;
+  padding: 0 14px;
+  font-size: 13.5px;
+}
+
+/* ---------- 盲听 ---------- */
+.rd-blind-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 10px 0;
+  padding: 10px 14px;
+  background: var(--paper-2);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r);
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.rd-blind [data-sentence-id]:not(.rd-peek) :is(.english, .japanese, .meaning, .rd-blindable) {
+  filter: blur(6px);
+  user-select: none;
+  transition: filter 0.25s var(--ease);
+}
+
+/* ---------- AI 批改 ---------- */
+.rd-ai {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+.rd-ai-error {
+  margin: 0;
+  color: var(--terra);
+  font-size: 13px;
+}
+.rd-ai-reply {
+  padding: 10px 12px;
+  background: var(--paper-2);
+  border-radius: var(--r);
+}
+.rd-ai-reply-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.rd-ai-reply pre {
+  margin: 8px 0 0;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+}
+.rd-ai-title {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+}
+.rd-ai-label {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.rd-ai-actions {
+  margin-top: 14px;
+}

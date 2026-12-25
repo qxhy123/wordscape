@@ -1,0 +1,45 @@
+/* 整课工坊：引擎样式来自站点 assets/workshop.css（只用 6 个调色变量），这里映射到言洲的纸墨配色与字体。 */
+.workshop-page { width: 100%; }
+.workshop-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; max-width: 1120px; margin: 0 auto; padding: 18px clamp(14px, 4vw, 38px) 0; }
+.workshop-crumb { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--card); color: var(--ink-2); font-size: 13px; text-decoration: none; box-shadow: var(--shadow-sm); transition: border-color 0.2s var(--ease), color 0.2s var(--ease); }
+.workshop-crumb:hover { border-color: var(--terra); color: var(--terra-ink); }
+.workshop-title { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-3); font-size: 12px; letter-spacing: 0.04em; }
+.workshop-page.is-battle .workshop-bar { max-width: none; padding: 10px 16px; }
+.workshop-error { max-width: 720px; margin: 24px auto; padding: 22px 26px; }
+.workshop-error h2 { margin: 0 0 6px; font-family: var(--serif); }
+
+.yz-workshop {
+  --paper: var(--card);
+  --pale: var(--card-2);
+  --accent: var(--terra);
+  --soft: var(--ink-3);
+  font-family: var(--sans);
+  color: var(--ink);
+}
+.yz-workshop h1, .yz-workshop h2, .yz-workshop h3,
+.yz-workshop .ws-rank-title, .yz-workshop .ws-quest-title { font-family: var(--serif); letter-spacing: -0.01em; }
+.yz-workshop .ws-hero-hud { padding: 22px 26px; border-radius: var(--r-lg); background: linear-gradient(135deg, var(--card) 0%, var(--card-2) 100%); box-shadow: var(--shadow); }
+.yz-workshop .ws-hero-hud h1 { font-size: clamp(26px, 3.4vw, 34px); font-weight: 600; }
+.yz-workshop .ws-quest-card, .yz-workshop .ws-bestiary-card { border-radius: var(--r); box-shadow: var(--shadow-sm); border-bottom-width: 1px; }
+.yz-workshop .ws-quest-card:hover, .yz-workshop .ws-bestiary-card:hover { box-shadow: var(--shadow); }
+.yz-workshop .ws-kpi { border-radius: var(--r-sm); }
+.yz-workshop .ws-kpi strong { font-family: var(--serif); font-weight: 600; }
+.yz-workshop .ws-button { border-radius: 999px; border-bottom-width: 1px; font-weight: 600; box-shadow: var(--shadow-sm); }
+.yz-workshop .ws-button.secondary { color: var(--ink-2); }
+.yz-workshop .ws-button.secondary:hover:not(:disabled) { color: var(--terra-ink); }
+.yz-workshop .ws-hub-tab { border-radius: 999px; }
+.yz-workshop .ws-hub-tab.active { background: var(--ink); border-color: var(--ink); color: var(--paper-2, #fff); }
+.yz-workshop .ws-hud-bar > span { background: linear-gradient(90deg, var(--terra), var(--ochre)); }
+.yz-workshop .ws-star.lit { color: var(--ochre); }
+
+/* 原精读器 style.css 里的通用类，工坊模板会用到。 */
+.yz-workshop .card { padding: 18px 22px; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); box-shadow: var(--shadow-sm); }
+.yz-workshop .muted { color: var(--ink-3); }
+.yz-workshop .error { color: var(--terra-ink); }
+
+/* 牌桌高度：引擎按原站 86px 页头计算，这里按言洲顶栏与工坊条重算。 */
+.yz-workshop .ws-3d-table-shell { height: calc(100dvh - var(--top) - 50px - var(--tab)); min-height: 560px; }
+.ws-focus-mode .yz-workshop .ws-3d-table-shell { height: 100dvh; }
+
+/* 牌桌全屏专注：收起言洲顶栏与底部标签栏。 */
+.ws-focus-mode .topbar, .ws-focus-mode .tabbar, .ws-focus-mode .workshop-bar { display: none !important; }

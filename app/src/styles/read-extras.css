@@ -1,0 +1,266 @@
+@import "./read-extras-panels.css";
+
+/* 精读页扩展：课文听读 / 迷你播放器 / 跟读提示 / 跟读录音与听写 / 课文视频 / 本课词汇 / 盲听 / AI 批改 */
+
+.rd-muted {
+  color: var(--ink-3);
+  font-size: 13px;
+}
+
+/* ---------- 课文听读工具栏 ---------- */
+.rd-audio {
+  margin: 14px 0 18px;
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+}
+.rd-audio-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.rd-audio-btn {
+  height: 38px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+.rd-audio-badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.rd-audio-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--terra-soft);
+  color: var(--terra-ink);
+  font-size: 11.5px;
+}
+.rd-audio-settings {
+  margin-left: auto;
+}
+.rd-audio-settings[open] {
+  flex: 1 1 100%;
+  margin: 4px 0 0;
+}
+.rd-audio-settings > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-size: 13px;
+  cursor: pointer;
+  list-style: none;
+}
+.rd-audio-settings > summary::-webkit-details-marker {
+  display: none;
+}
+.rd-audio-settings[open] > summary {
+  color: var(--terra-ink);
+  border-color: var(--terra);
+}
+.rd-audio-settings-body {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+}
+.rd-audio-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+.rd-audio-controls,
+.rd-video-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+.rd-audio-controls label,
+.rd-video-row label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: var(--ink-3);
+  font-size: 11.5px;
+}
+.rd-audio select,
+.rd-video select,
+.rd-lab-dict input,
+.rd-video-dict input,
+.rd-ai-label input {
+  min-height: 36px;
+  padding: 6px 10px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  font: inherit;
+  font-size: 14px;
+}
+.rd-audio-hint {
+  margin: 10px 0 0;
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 1.65;
+}
+.rd-audio-status {
+  margin: 10px 0 0;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.rd-audio-status[data-state="gap"] {
+  color: var(--terra-ink);
+  font-weight: 600;
+}
+.rd-audio-status[data-state="error"],
+.rd-audio-status[data-state="unavailable"] {
+  color: var(--terra);
+}
+.rd-audio-note {
+  max-height: 130px;
+  margin: 8px 0 0;
+  padding: 8px 11px;
+  overflow: auto;
+  background: var(--paper-2);
+  border-radius: var(--r-sm);
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+}
+
+/* ---------- 句卡按钮 ---------- */
+.rd-say {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.rd-say:hover:not(:disabled) {
+  border-color: var(--terra);
+  color: var(--terra-ink);
+}
+.rd-say.is-playing {
+  background: var(--terra);
+  border-color: var(--terra);
+  color: #fff;
+}
+.rd-say:disabled {
+  opacity: 0.45;
+}
+.rd-say.is-unspoken {
+  border-style: dashed;
+}
+
+/* ---------- 迷你播放器 ---------- */
+.rd-mini {
+  position: fixed;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  max-width: calc(100vw - 24px);
+  padding: 6px 8px 6px 16px;
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+}
+body.rd-has-mini {
+  scroll-padding-bottom: 96px;
+}
+body.rd-has-mini .page {
+  padding-bottom: 96px;
+}
+.rd-mini-info {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  max-width: 260px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+.rd-mini-info strong {
+  color: var(--terra-ink);
+  font-size: 13px;
+}
+.rd-mini-info:hover strong {
+  text-decoration: underline;
+}
+.rd-mini-btns {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.rd-mini-btns .icon-btn {
+  width: 34px;
+  height: 34px;
+}
+.rd-mini-btns .rd-mini-primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+.rd-mini-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-size: 12px;
+}
+.rd-mini-radio.is-on {
+  background: var(--terra-soft);
+  border-color: var(--terra);
+  color: var(--terra-ink);
+}
+@media (max-width: 680px) {
+  .rd-mini {
+    left: 10px;
+    right: 10px;
+    transform: none;
+    justify-content: space-between;
+    border-radius: var(--r-lg);
+  }
+  .rd-mini-info {
+    max-width: 100%;
+  }
+}
+@media print {
+  .rd-audio,
+  .rd-mini,
+  .rd-say,
+  .rd-lab,
+  .rd-vocab {
+    display: none !important;
+  }
+}
+

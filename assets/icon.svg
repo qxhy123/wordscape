@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="28" fill="#145b72"/>
+  <rect x="18" y="22" width="92" height="84" rx="12" fill="#edf5f7"/>
+  <path d="M64 22v84" stroke="#145b72" stroke-width="4"/>
+  <text x="41" y="72" text-anchor="middle" font-family="Georgia, serif" font-size="30" font-weight="700" fill="#145b72">En</text>
+  <text x="87" y="72" text-anchor="middle" font-family="Hiragino Kaku Gothic ProN, sans-serif" font-size="26" font-weight="700" fill="#694b3a">日</text>
+</svg>
