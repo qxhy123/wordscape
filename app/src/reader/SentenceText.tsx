@@ -30,7 +30,7 @@ interface Props {
   lang: "en" | "ja";
   syntaxOn: boolean;
   irregOn: boolean;
-  focus: RoleId | null;
+  focus: readonly RoleId[];
   hlPhrase: string | null;
   lookup: IrregLookup | null;
   /** 日语本课词表（点词查义）；英语走词光查词。 */
@@ -121,7 +121,7 @@ export function SentenceText({ text, sentence, lang, syntaxOn, irregOn, focus, h
         if (!run.role && !run.irreg && !run.hl) return <span key={idx}>{inner(run, runBase)}</span>;
         const cls = [
           run.role && `rd-role rd-role-${run.role}`,
-          run.role && focus && focus !== run.role && "is-dim",
+          run.role && focus.length > 0 && !focus.includes(run.role) && "is-dim",
           run.irreg && "rd-irreg",
           run.hl && "rd-hl",
         ]

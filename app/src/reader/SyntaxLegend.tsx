@@ -1,28 +1,38 @@
-// 句法着色图例：点击色块单独聚焦某一成分；英语附不规则动词图例与三态汇总入口。
+// 句法着色图例：点击色块可同时聚焦多个成分；英语附不规则动词图例与三态汇总入口。
 import { href } from "../lib/router";
+import { ALL_ROLES, toggleRole } from "../lib/syntaxFocus";
 import { useReader } from "./context";
 import { JP_ROLE_LABELS, ROLE_LABELS, type RoleId } from "./types";
 
 const EN_ROLES: RoleId[] = ["subj", "pred", "obj", "comp", "mod", "conj"];
 const JP_ROLES: RoleId[] = ["subj", "pred", "obj", "comp", "mod"];
 
-export function SyntaxLegend({ onFocus }: { onFocus: (role: RoleId | null) => void }) {
+export function SyntaxLegend({ onFocus }: { onFocus: (roles: readonly RoleId[]) => void }) {
   const { lang, syntaxOn, irregOn, focus } = useReader();
   const showIrreg = lang === "en" && irregOn;
   if (!syntaxOn && !showIrreg) return null;
   const labels = lang === "ja" ? JP_ROLE_LABELS : ROLE_LABELS;
+  const roles = lang === "ja" ? JP_ROLES : EN_ROLES;
   return (
-    <div className="rd-legend" role="group" aria-label="句法着色图例与单成分聚焦">
+    <div className="rd-legend" role="group" aria-label="句法着色图例（可多选聚焦）">
       {syntaxOn && (
         <>
           <span className="rd-legend-label">句法着色</span>
-          {(lang === "ja" ? JP_ROLES : EN_ROLES).map((r) => (
+          <button
+            type="button"
+            className={`rd-leg-chip${focus.length ? "" : " is-focus"}`}
+            aria-pressed={!focus.length}
+            onClick={() => onFocus(ALL_ROLES)}
+          >
+            全部
+          </button>
+          {roles.map((r) => (
             <button
               key={r}
               type="button"
-              className={`rd-leg-chip rd-role-${r}${focus === r ? " is-focus" : ""}`}
-              aria-pressed={focus === r}
-              onClick={() => onFocus(focus === r ? null : r)}
+              className={`rd-leg-chip rd-role-${r}${focus.includes(r) ? " is-focus" : ""}`}
+              aria-pressed={focus.includes(r)}
+              onClick={() => onFocus(toggleRole(focus, r, roles.length))}
             >
               {labels[r]}
             </button>
@@ -37,7 +47,7 @@ export function SyntaxLegend({ onFocus }: { onFocus: (role: RoleId | null) => vo
           </a>
         </>
       )}
-      {syntaxOn && <small className="rd-muted">（点色块可单独聚焦该成分）</small>}
+      {syntaxOn && <small className="rd-muted">（点色块只看该成分，可多选）</small>}
     </div>
   );
 }

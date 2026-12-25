@@ -43,6 +43,7 @@ import {
   type SyntaxRole,
   type SyntaxRoleMeta,
 } from "../lib/syntax";
+import { ALL_ROLES, toggleRole } from "../lib/syntaxFocus";
 import { go, href, openWord, type Route } from "../lib/router";
 import { cue } from "../lib/sound";
 import { accepts } from "../lib/spelling";
@@ -183,13 +184,13 @@ function LessonSentenceText({
   vocabIds,
   highlightVocab,
   syntaxColor = false,
-  syntaxFocus = null,
+  syntaxFocus = ALL_ROLES,
 }: {
   text: string;
   vocabIds: Set<string>;
   highlightVocab: boolean;
   syntaxColor?: boolean;
-  syntaxFocus?: SyntaxRole | null;
+  syntaxFocus?: readonly SyntaxRole[];
 }) {
   const atlas = useAtlas();
   const spans = useMemo(
@@ -215,7 +216,7 @@ function LessonSentenceText({
           );
         }
         const meta = SYNTAX_ROLE_BY_ID[span.role];
-        const dimmed = syntaxFocus !== null && syntaxFocus !== span.role;
+        const dimmed = syntaxFocus.length > 0 && !syntaxFocus.includes(span.role);
         return (
           <span
             key={idx}
@@ -463,7 +464,7 @@ export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }
   const [showQuestionZh, setShowQuestionZh] = useState(false);
   const [revealedLines, setRevealedLines] = useState<Record<number, boolean>>({});
   const [rateMenuOpen, setRateMenuOpen] = useState(false);
-  const [syntaxFocus, setSyntaxFocus] = useState<SyntaxRole | null>(null);
+  const [syntaxFocus, setSyntaxFocus] = useState<readonly SyntaxRole[]>(ALL_ROLES);
   const syntaxColor = settings.syntaxColor;
 
   // Full entries cache for fallback grammar notes
@@ -1026,7 +1027,7 @@ export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }
                 onClick={() => {
                   const next = !syntaxColor;
                   store.settings({ syntaxColor: next });
-                  if (!next) setSyntaxFocus(null);
+                  if (!next) setSyntaxFocus(ALL_ROLES);
                   if (settings.sfx) void cue("tap");
                 }}
                 aria-pressed={syntaxColor}
@@ -1077,32 +1078,32 @@ export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }
           </div>
 
           {syntaxColor && (
-            <div className="nce-syntax-legend" role="group" aria-label="句法成分图例（点击筛选）">
+            <div className="nce-syntax-legend" role="group" aria-label="句法成分图例（可多选筛选）">
               <button
                 type="button"
-                className={`nce-syn-chip nce-syn-chip-all ${syntaxFocus === null ? "is-active" : ""}`}
-                onClick={() => setSyntaxFocus(null)}
-                aria-pressed={syntaxFocus === null}
+                className={`nce-syn-chip nce-syn-chip-all ${syntaxFocus.length ? "" : "is-active"}`}
+                onClick={() => setSyntaxFocus(ALL_ROLES)}
+                aria-pressed={!syntaxFocus.length}
               >
                 全部
               </button>
               {SYNTAX_ROLES.map((item) => {
-                const active = syntaxFocus === item.role;
+                const active = syntaxFocus.includes(item.role);
                 return (
                   <button
                     key={item.role}
                     type="button"
                     className={`nce-syn-chip nce-syn-chip-${item.role} ${active ? "is-active" : ""}`}
-                    onClick={() => setSyntaxFocus(active ? null : item.role)}
+                    onClick={() => setSyntaxFocus(toggleRole(syntaxFocus, item.role, SYNTAX_ROLES.length))}
                     aria-pressed={active}
-                    title={`${item.en} — ${item.hint}（点击单独聚焦）`}
+                    title={`${item.en} — ${item.hint}（点击聚焦，可多选）`}
                   >
                     <span className="nce-syn-dot" aria-hidden="true" />
                     <span>{item.label}</span>
                   </button>
                 );
               })}
-              <span className="nce-syn-legend-tip">点击标签可聚焦单一成分</span>
+              <span className="nce-syn-legend-tip">点击标签只看该成分，可多选</span>
             </div>
           )}
 
@@ -1110,7 +1111,7 @@ export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }
             点击句子播放该句（播完即停，不串句）；点 <Repeat1 size={13} className="nce-inline-ico" aria-hidden="true" /> 开启单句无限复读；底栏播放键可连播全课；点击英文单词弹出图文速查。
           </p>
 
-          <div className={`nce-lines${syntaxColor ? " is-syntax-on" : ""}${syntaxFocus ? " is-syntax-focus" : ""}`}>
+          <div className={`nce-lines${syntaxColor ? " is-syntax-on" : ""}`}>
             {lesson.lines.map((line, i) => {
               const isActive = audio.activeLineIdx === i;
               const isPlayingLine = isActive && audio.playing;

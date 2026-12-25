@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { lessonLabel, loadCourseIndex, loadCourseLesson, loadPublic, type CourseIndex, type CourseLesson } from "../course/data";
 import { readerState, updateReaderState, useReaderState } from "../course/readerState";
 import { href, type Route } from "../lib/router";
+import { ALL_ROLES } from "../lib/syntaxFocus";
 import { ReaderContext, type ReaderCtx } from "../reader/context";
 import { BlindBanner, LessonVocab, ReadExtrasProvider, SentenceAudioBar, useBlindListening } from "../reader/extras";
 import { ReadBrief } from "../reader/ReadBrief";
@@ -65,7 +66,7 @@ function ReadLesson({ route, index, course }: { route: ReadRoute; index: CourseI
   const rs = useReaderState();
   const syntaxOn = rs.syntaxColor !== false;
   const irregOn = lang === "en" && rs.irregularColor !== false;
-  const [focus, setFocus] = useState<RoleId | null>(null);
+  const [focus, setFocus] = useState<readonly RoleId[]>(ALL_ROLES);
   const [lookup, setLookup] = useState<IrregLookup | null>(null);
   const [hideAnalysis, setHideAnalysis] = useState(false);
   const [jpVocab, setJpVocab] = useState<JpVocab | null>(null);
@@ -89,7 +90,7 @@ function ReadLesson({ route, index, course }: { route: ReadRoute; index: CourseI
     };
   }, [irregOn, lookup]);
   useEffect(() => {
-    if (!syntaxOn) setFocus(null);
+    if (!syntaxOn) setFocus(ALL_ROLES);
   }, [syntaxOn]);
 
   const sentences = useMemo(() => lesson.paragraphs.flatMap((p) => p.sentences), [lesson]);

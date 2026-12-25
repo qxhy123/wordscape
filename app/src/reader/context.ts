@@ -13,7 +13,8 @@ export interface ReaderCtx {
   lang: "en" | "ja";
   syntaxOn: boolean;
   irregOn: boolean;
-  focus: RoleId | null;
+  /** 句法图例选中的成分；空表示全部着色。 */
+  focus: readonly RoleId[];
   lookup: IrregLookup | null;
   jpVocab: JpVocab | null;
 }
