@@ -24,7 +24,7 @@ const PREP_OBJECT_VERBS: Record<string, RegExp> = {
   about: /\b(?:(?:talk|think|know)(?:s|ed|ing)?|thought|knew|forg[eo]t(?:s|ten|ting)?)$/i,
   after: /\b(?:look(?:s|ed|ing)?|r[au]n)$/i,
   at: /\b(?:(?:look|laugh|peer|scream)(?:s|ed|ing)?|(?:gaz|star|glar)(?:es?|ed|ing))$/i,
-  for: /\b(?:(?:look|ask|wait|search|account|cater|pay)(?:s|ed|ing)?|paid|(?:car|telephon)(?:es?|ed|ing)|fe(?:el|lt))$/i,
+  for: /\b(?:(?:look|ask|wait|search|account|cater|pay|enter)(?:s|ed|ing)?|paid|(?:car|telephon)(?:es?|ed|ing)|fe(?:el|lt))$/i,
   from: /\b(?:suffer|benefit|recover)(?:s|ed|ing)?$/i,
   in: /\b(?:(?:persist|result)(?:s|ed|ing)?|(?:speciali[sz]|believ)(?:es?|ed|ing))$/i,
   into: /\blook(?:s|ed|ing)?$/i,
@@ -35,12 +35,23 @@ const PREP_OBJECT_VERBS: Record<string, RegExp> = {
   upon: /\bdepend(?:s|ed|ing)?$/i,
   with: /\b(?:(?:meet|deal)(?:s|ing)?|met|dealt|vies?|(?:argu|compet)(?:es?|ed|ing)|remonstrated)$/i,
 };
+/** 接不定式或动名词作宾语的动词（want to do / keep doing）；seem、tend、prove 等不在此列。 */
+const VERBAL_OBJECT_VERB_RE =
+  /\b(?:(?:want|need|start|attempt|threaten|offer|fail|intend|hope|claim|request|volunteer|endeavour|pretend|love|like|prefer|expect|learn|ask|wish|refus|decid|continu|manag|propos|promis|resolv|determin|hat|agre)(?:e?s|e?d|ing|e)?|learnt|begin(?:s|ning)?|began|begun|beg(?:s|ged|ging)?|tr(?:y|ies|ied|ying)|choose|chose|chosen|seek|sought|meant?|keep|kept(?: on)?|care)$/i;
 const PASSIVE_RE = /\b(?:am|is|are|was|were|be|been|being)\s+(?:\w+ly\s+)?\w+(?:ed|en|t|own|eard)$/i;
-export function isPrepObject(predicate: string, complement: string): boolean {
+/** 分析数据记作“补语”、但实为动作对象的成分，按宾语着色和标注。 */
+export function isObjectComplement(predicate: string, complement: string): boolean {
   const pred = stripNestedChineseParens(predicate).trim();
-  const prep = /^[a-z]+/i.exec(stripNestedChineseParens(complement).trim())?.[0].toLowerCase() ?? "";
-  return Boolean(PREP_OBJECT_VERBS[prep]?.test(pred)) && !PASSIVE_RE.test(pred);
+  if (PASSIVE_RE.test(pred)) return false;
+  const comp = stripNestedChineseParens(complement).trim();
+  if (/^(?:not )?to [a-z]|^[a-z]+ing\b/.test(comp) && VERBAL_OBJECT_VERB_RE.test(pred)) return true;
+  const prep = /^[a-z]+/i.exec(comp)?.[0].toLowerCase() ?? "";
+  return Boolean(PREP_OBJECT_VERBS[prep]?.test(pred));
 }
+
+/** 连词单独成段时归入“连接”；后一组只在紧接主语、确为引导词时归入。 */
+const COORDINATOR_RE = /^(?:and|but|or|nor)$/i;
+const CLAUSE_OPENER_RE = /^(?:that|for|because|if|when|while|as|though|although|since|so|until|unless|whether)$/i;
 
 export function buildSentenceRoleMap(fullText: string, sentence: RawSentence): (RoleId | "")[] {
   const roleAt: (RoleId | "")[] = new Array(fullText.length).fill("");
@@ -69,7 +80,7 @@ export function buildSentenceRoleMap(fullText: string, sentence: RawSentence): (
     const startCursor = isQuotedClause ? 0 : clauseCur;
     let predOpts: MatchOpts = { minCursor: startCursor };
     const cleanPred = stripNestedChineseParens(part.predicate || "").replace(/\[[^\]]*\]/g, "").trim().toLowerCase();
-    if (/^[a-z']{1,6}$/.test(cleanPred)) {
+    if (/^[a-z']{1,12}$/.test(cleanPred)) {
       let predTotalHits = findAllWordMatches(hayLower, cleanPred).length;
       if (CLITIC_MAP[cleanPred]) {
         for (const cl of CLITIC_MAP[cleanPred]) predTotalHits += findAllWordMatches(hayLower, cl, true).length;
@@ -84,21 +95,40 @@ export function buildSentenceRoleMap(fullText: string, sentence: RawSentence): (
         const rightAnchor = probeComp[0]?.start ?? probeObj[0]?.start ?? -1;
         if (rightAnchor >= 0) predOpts = { minCursor: startCursor, preferNear: rightAnchor, preferSide: "left" };
         else if (probeSubj.length) predOpts = { minCursor: startCursor, preferNearSpan: probeSubj[0] };
+        else {
+          // under control … we control it：跳过作名词的同形词
+          const verbAt = findAllWordMatches(hayLower, cleanPred).find(
+            (i) => i >= startCursor && !/\b(?:the|an?|my|your|his|her|its|our|their|under|of|in|on|at|with|without|by)\s+$/.test(hayLower.slice(0, i)),
+          );
+          if (verbAt !== undefined) predOpts = { minCursor: verbAt };
+        }
       }
     }
     const predRanges = part.predicate ? findPhraseRanges(fullText, part.predicate, predOpts, "predicate") : [];
     const predStart = predRanges.length ? predRanges[0].start : -1;
     const predEnd = predRanges.length ? predRanges[predRanges.length - 1].end : -1;
+    // 谓语被拆开时（did … find / woke … up），优先取夹在中间的主语或宾语
+    const insidePred = (phrase: string, role: string) => {
+      if (predRanges.length < 2 || /[;；/／]|\band\b/.test(part.predicate || "")) return [];
+      const minCursor = predRanges[0].end;
+      const found = findPhraseRanges(fullText, phrase, { minCursor, maxEnd: predRanges[predRanges.length - 1].start, strictBounded: true }, role);
+      return found.every((r) => r.start >= minCursor) ? found : [];
+    };
+    const locate = (phrase: string | null | undefined, opts: MatchOpts, role: string) => {
+      if (!phrase) return [];
+      const inside = insidePred(phrase, role);
+      return inside.length ? inside : findPhraseRanges(fullText, phrase, opts, role);
+    };
     const subjOpts: MatchOpts = predStart >= 0
       ? { minCursor: startCursor, preferNear: predStart, preferSide: "left", forbidFarAfter: predEnd + 16 }
       : { minCursor: startCursor };
-    const subjRanges = part.subject ? findPhraseRanges(fullText, part.subject, subjOpts, "subject") : [];
+    const subjRanges = locate(part.subject, subjOpts, "subject");
     const postPredOpts: MatchOpts = predEnd >= 0
       ? { minCursor: startCursor, preferNear: predEnd, preferSide: "right" }
       : { minCursor: startCursor };
-    const objRanges = part.object ? findPhraseRanges(fullText, part.object, postPredOpts, "object") : [];
+    const objRanges = locate(part.object, postPredOpts, "object");
     const compRanges = part.complement ? findPhraseRanges(fullText, part.complement, postPredOpts, "complement") : [];
-    if (part.complement && !part.object && isPrepObject(part.predicate || "", part.complement)) objRanges.push(...compRanges.splice(0));
+    if (part.complement && !part.object && isObjectComplement(part.predicate || "", part.complement)) objRanges.push(...compRanges.splice(0));
     const advOpts: MatchOpts = predStart >= 0
       ? { minCursor: startCursor, preferNear: predStart, preferSide: "any" }
       : { minCursor: startCursor };
@@ -110,15 +140,24 @@ export function buildSentenceRoleMap(fullText: string, sentence: RawSentence): (
     if (!isQuotedClause && predEnd > clauseCur) clauseCur = predEnd;
   }
   // 真正主语整段着色，不被其内部的修饰层切碎；主干已另行拆解其内部时保留逐项着色
+  const realSubjects: Range[] = [];
   for (const ly of sortedLayers) {
     if (!isRealSubject(ly)) continue;
     const ranges = findPhraseRanges(fullText, ly.text, { minCursor: 0 }, "layer");
     const splitByMain = clauses.some((c) => c.predRanges.some((p) => ranges.some((r) => p.start >= r.start && p.end <= r.end)));
-    if (!splitByMain) paint(ranges, "subj");
+    if (!splitByMain) realSubjects.push(...ranges);
+    else if (ranges.length && /^that\b/i.test(fullText.slice(ranges[0].start))) paint([{ start: ranges[0].start, end: ranges[0].start + 4 }], "conj");
   }
+  paint(realSubjects, "subj");
+  type Clause = (typeof clauses)[number];
+  /** a 的宾语/表语把 b 的谓语包在里面：a 是外层，先画。 */
+  const wraps = (a: Clause, b: Clause) =>
+    b.predRanges.length > 0 && [...a.objRanges, ...a.compRanges].some((r) => r.start <= b.predRanges[0].start && r.end >= b.predRanges[0].end);
   const paintOrder = clauses
     .map((c, idx) => ({ c, idx }))
     .sort((a, b) => {
+      const aWrapsB = wraps(a.c, b.c);
+      if (aWrapsB !== wraps(b.c, a.c)) return aWrapsB ? -1 : 1;
       const aContainsB = a.c.spanLen > 0 && b.c.spanLen > 0 && a.c.spanStart <= b.c.spanStart && a.c.spanEnd >= b.c.spanEnd && a.c.spanLen > b.c.spanLen;
       const bContainsA = a.c.spanLen > 0 && b.c.spanLen > 0 && b.c.spanStart <= a.c.spanStart && b.c.spanEnd >= a.c.spanEnd && b.c.spanLen > a.c.spanLen;
       if (aContainsB) return -1;
@@ -129,9 +168,12 @@ export function buildSentenceRoleMap(fullText: string, sentence: RawSentence): (
     paint(c.advRanges, "mod");
     paint(c.compRanges, "comp");
     paint(c.objRanges, "obj");
+    if (wraps(c, c)) paint(c.advRanges, "mod"); // 引语被 said … later 隔断时，插入部分不算宾语
     paint(c.subjRanges, "subj");
     paint(c.predRanges, "pred");
   }
+  // It was no use doing … / It took me an hour to …：分析把真正主语并进了表语时改回主语
+  for (const r of realSubjects) for (let i = r.start; i < r.end; i++) if (roleAt[i] === "comp") roleAt[i] = "subj";
   const isRangeSingleRole = (start: number, end: number, targetRole: RoleId) => {
     let seen = false;
     for (let i = start; i < end; i++) {
@@ -190,13 +232,19 @@ export function buildSentenceRoleMap(fullText: string, sentence: RawSentence): (
     for (let i = ds; i < de; i++) if (roleAt[i]) { allFree = false; break; }
     if (allFree) paint([{ start: ds, end: de }], "conj");
   }
-  for (const w of words) {
+  const correlative = /\beither\b.*\bor\b|\bneither\b.*\bnor\b|\bnot only\b.*\bbut\b/i.test(fullText);
+  for (const [wi, w] of words.entries()) {
     if (!isWordUncolored(w)) continue;
     const lower = w.text.toLowerCase();
+    if (correlative && (/^(?:either|neither)$/.test(lower) || (lower === "not" && /^only$/i.test(words[wi + 1]?.text ?? "")) || (lower === "only" && /^not$/i.test(words[wi - 1]?.text ?? "")))) {
+      paint([{ start: w.start, end: w.end }], "conj");
+      continue;
+    }
     if (LINKER_WORD_RE.test(lower)) {
       if (lower === "for") {
         const before = fullText.slice(0, w.start).trimEnd();
-        if (!before || /[,;:\u2014\-'"‘’“”]$/.test(before)) paint([{ start: w.start, end: w.end }], "conj");
+        const nextWord = words[wi + 1];
+        if (!before || /[,;:\u2014\-'"‘’“”]$/.test(before) || (nextWord && roleAt[nextWord.start] === "subj")) paint([{ start: w.start, end: w.end }], "conj");
       } else paint([{ start: w.start, end: w.end }], "conj");
       continue;
     }
@@ -223,6 +271,20 @@ export function buildSentenceRoleMap(fullText: string, sentence: RawSentence): (
       const rr = r < fullText.length ? roleAt[r] : "";
       if (!(lr && lr === rr && lr === roleAt[i])) roleAt[i] = "";
     }
+  }
+  const runs = toRoleRuns(fullText, roleAt);
+  let at = 0;
+  for (const [ri, run] of runs.entries()) {
+    const start = at;
+    at += run.text.length;
+    if (!run.role) continue;
+    const word = run.text.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g, "");
+    if (!word) {
+      roleAt.fill("", start, at); // 单独的引号、叹号不着色
+      continue;
+    }
+    const next = runs.slice(ri + 1).find((r) => r.role);
+    if (COORDINATOR_RE.test(word) || (CLAUSE_OPENER_RE.test(word) && (run.role === "mod" || run.role === "comp") && next?.role === "subj")) roleAt.fill("conj", start, at);
   }
   return roleAt;
 }

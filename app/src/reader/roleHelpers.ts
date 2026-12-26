@@ -319,6 +319,8 @@ function matchSinglePart(hay: string, rawPart: string, opts: MatchOpts, role = "
     const rWh = matchSinglePart(hay, wh, { ...opts, minCursor: 0 }, role);
     if (rRest.length || rWh.length) return [...rWh, ...rRest];
   }
+  // busy … in killing insects：表语中间插入了较长的状语
+  if (role === "complement") return matchTokenSequence(hay, baseTokens, opts, 42) ?? [];
   return [];
 }
 
@@ -422,7 +424,9 @@ export function findPhraseRanges(fullText: string, phrase: unknown, rawOpts: Mat
       }
       return res;
     }
-    return [];
+    // “(can) play”：括号里是恢复出来的共享成分，原文没有
+    const written = item.replace(/\([^)]*\)/g, " ").replace(/\s{2,}/g, " ").trim();
+    return written && written !== item ? matchSinglePart(hay, written, itemOpts, role) : [];
   };
   const runItems = (items: string[]): Range[] => {
     const ranges: Range[] = [];
@@ -440,6 +444,11 @@ export function findPhraseRanges(fullText: string, phrase: unknown, rawOpts: Mat
   if (!ranges.length && /\([^)]*\)/.test(clean)) {
     const noAsciiParen = clean.replace(/\([^)]*\)/g, "").replace(/\s{2,}/g, " ").trim();
     if (noAsciiParen) ranges = runItems(splitItems(noAsciiParen));
+  }
+  // 并列项之间夹有括号说明时，整串找不到，逐项定位
+  if (!ranges.length && role === "object") {
+    const items = clean.split(/,\s*(?:and\s+)?/).filter(Boolean);
+    if (items.length >= 3) ranges = runItems(items);
   }
   return ranges;
 }

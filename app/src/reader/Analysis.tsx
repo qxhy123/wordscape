@@ -2,7 +2,7 @@
 import { Fragment, type ReactNode } from "react";
 import { href } from "../lib/router";
 import { useReader } from "./context";
-import { isPrepObject } from "./roleMap";
+import { isObjectComplement } from "./roleMap";
 import type { GrammarPoint, JpForm, Layer, MainPart, Note, ReaderSentence, VerbForm } from "./types";
 
 /** 交互触发：悬停预览、点击锁定原句高亮。 */
@@ -42,7 +42,7 @@ export function Roles({ main }: { main: MainPart[] }) {
           <dl className="rd-roles">
             {ROLE_FIELDS.filter(([k]) => part[k] !== null && part[k] !== undefined && part[k] !== "").map(([k, label]) => (
               <Fragment key={k}>
-                <dt>{k === "complement" && !part.object && isPrepObject(part.predicate ?? "", String(part[k])) ? "宾语" : label}</dt>
+                <dt>{k === "complement" && !part.object && isObjectComplement(part.predicate ?? "", String(part[k])) ? "宾语" : label}</dt>
                 <dd>{String(part[k])}</dd>
               </Fragment>
             ))}
