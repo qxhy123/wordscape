@@ -410,6 +410,9 @@
 .rd-role.rd-role-pred {
   font-weight: 600;
 }
+.rd-role-start {
+  margin-left: 2px;
+}
 .rd-role.is-dim {
   background: transparent;
   box-shadow: none;

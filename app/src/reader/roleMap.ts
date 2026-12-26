@@ -1,6 +1,7 @@
 // 句法着色引擎：由句子主干/层次/动词形式推导每个字符的角色；不规则动词命中。
 import type { RawSentence } from "../course/data";
-import { CLITIC_MAP, findAllWordMatches, findPhraseRanges, normMatchStr, stripNestedChineseParens, type MatchOpts, type Range } from "./roleHelpers";
+import { CLITIC_MAP, findAllWordMatches, findPhraseRanges, isSharedOrCarryoverHint, normMatchStr, stripNestedChineseParens, type MatchOpts, type Range } from "./roleHelpers";
+import { adverbialRole, complementItemRoles, complementRole } from "./slotRole";
 import type { ReaderSentence, RoleId } from "./types";
 
 const LINKER_WORD_RE =
@@ -19,39 +20,25 @@ const NOT_REAL_SUBJECT_KIND_RE = /逻辑主语|补足|共用|省略|目的|there
 const isRealSubject = (ly: { kind?: string; depth?: number }) =>
   (ly.depth || 1) === 1 && REAL_SUBJECT_KIND_RE.test(ly.kind || "") && !NOT_REAL_SUBJECT_KIND_RE.test(ly.kind || "");
 
-/** 固定“动词＋介词”搭配：介词引出的是动作对象，按宾语着色（look for / depend on）。键为介词，值匹配谓语末尾。 */
-const PREP_OBJECT_VERBS: Record<string, RegExp> = {
-  about: /\b(?:(?:talk|think|know)(?:s|ed|ing)?|thought|knew|forg[eo]t(?:s|ten|ting)?)$/i,
-  after: /\b(?:look(?:s|ed|ing)?|r[au]n)$/i,
-  at: /\b(?:(?:look|laugh|peer|scream)(?:s|ed|ing)?|(?:gaz|star|glar)(?:es?|ed|ing))$/i,
-  for: /\b(?:(?:look|ask|wait|search|account|cater|pay|enter)(?:s|ed|ing)?|paid|(?:car|telephon)(?:es?|ed|ing)|fe(?:el|lt))$/i,
-  from: /\b(?:suffer|benefit|recover)(?:s|ed|ing)?$/i,
-  in: /\b(?:(?:persist|result)(?:s|ed|ing)?|(?:speciali[sz]|believ)(?:es?|ed|ing))$/i,
-  into: /\blook(?:s|ed|ing)?$/i,
-  of: /\b(?:(?:think|hear|dream|complain|consist|boast|speak|know)(?:s|ed|ing)?|thought|heard|spoke|beware|run out)$/i,
-  on: /\b(?:(?:depend|insist|comment|embark|draw)(?:s|ed|ing)?|rel(?:y|ies|ied|ying))$/i,
-  over: /\b(?:g[eo]t|presid(?:es?|ed|ing))$/i,
-  to: /\b(?:(?:listen|belong|talk|speak|object|appeal)(?:s|ed|ing)?|spoke|refer(?:s|red|ring)?|look(?:s|ed|ing)? forward|got round)$/i,
-  upon: /\bdepend(?:s|ed|ing)?$/i,
-  with: /\b(?:(?:meet|deal)(?:s|ing)?|met|dealt|vies?|(?:argu|compet)(?:es?|ed|ing)|remonstrated)$/i,
-};
-/** 接不定式或动名词作宾语的动词（want to do / keep doing）；seem、tend、prove 等不在此列。 */
-const VERBAL_OBJECT_VERB_RE =
-  /\b(?:(?:want|need|start|attempt|threaten|offer|fail|intend|hope|claim|request|volunteer|endeavour|pretend|love|like|prefer|expect|learn|ask|wish|refus|decid|continu|manag|propos|promis|resolv|determin|hat|agre)(?:e?s|e?d|ing|e)?|learnt|begin(?:s|ning)?|began|begun|beg(?:s|ged|ging)?|tr(?:y|ies|ied|ying)|choose|chose|chosen|seek|sought|meant?|keep|kept(?: on)?|care)$/i;
-const PASSIVE_RE = /\b(?:am|is|are|was|were|be|been|being)\s+(?:\w+ly\s+)?\w+(?:ed|en|t|own|eard)$/i;
-/** 分析数据记作“补语”、但实为动作对象的成分，按宾语着色和标注。 */
-export function isObjectComplement(predicate: string, complement: string): boolean {
-  const pred = stripNestedChineseParens(predicate).trim();
-  if (PASSIVE_RE.test(pred)) return false;
-  const comp = stripNestedChineseParens(complement).trim();
-  if (/^(?:not )?to [a-z]|^[a-z]+ing\b/.test(comp) && VERBAL_OBJECT_VERB_RE.test(pred)) return true;
-  const prep = /^[a-z]+/i.exec(comp)?.[0].toLowerCase() ?? "";
-  return Boolean(PREP_OBJECT_VERBS[prep]?.test(pred));
-}
+/** 种类名没写明“主语”的后置从句：attachesTo 指向 It is … / It has been … 本身，且不是强调句或修饰语。 */
+const CLAUSE_START_RE = /^(?:that|to|for\b.*\bto|how|why|whether)\b/i;
+const OTHER_CLAUSE_KIND_RE = /强调|并列|结果|原因|目的|补足|修饰|定语|关系|状语|介词/;
+const isPostponed = (ly: { text: string; kind?: string; depth?: number; attachesTo?: string }) =>
+  (ly.depth || 1) === 1 && CLAUSE_START_RE.test(ly.text) && /^it\b|形式主语/i.test(ly.attachesTo || "") && !OTHER_CLAUSE_KIND_RE.test(ly.kind || "");
+const THERE_BE_KIND_RE = /^there (?:be|came)后/;
+
+/** find it hard to …：it 是形式宾语，后面的不定式或从句才是真正宾语。 */
+const REAL_OBJECT_KIND_RE = /(?:真正|实际|真)宾语|外置宾语/;
+/** never pays / nearly fell：谓语栏带上的副词单独归状语。 */
+const LEADING_ADVERB_RE = /^(?:never|nearly|still|always|often|also|hardly|scarcely|just|even|ever|almost)(?=\s)/i;
+/** 分析记作状语、但独立成段的应答语和称呼。 */
+const RESPONSE_RE = /^(?:yes|yeah|no|oh|ah|well|hello|please|thanks|thank you|sorry|pardon|eh|sir|sire|madam|nurse|doctor|mum|dad)$/i;
+const NAME_RE = /^(?:(?:Mr|Mrs|Miss|Ms|Dr)\.? )?[A-Z][a-z]+$/;
+const NOT_NAME_RE = /^(?:When|Why|How|Where|What|Who|Here|There|[A-Z][a-z]+day|January|February|March|April|May|June|July|August|September|October|November|December)$/;
 
 /** 连词单独成段时归入“连接”；后一组只在紧接主语、确为引导词时归入。 */
 const COORDINATOR_RE = /^(?:and|but|or|nor)$/i;
-const CLAUSE_OPENER_RE = /^(?:that|for|because|if|when|while|as|though|although|since|so|until|unless|whether)$/i;
+const CLAUSE_OPENER_RE = /^(?:that|for|because|if|when|while|as|though|although|since|so|until|unless|whether|how|why|than)$/i;
 
 export function buildSentenceRoleMap(fullText: string, sentence: RawSentence): (RoleId | "")[] {
   const roleAt: (RoleId | "")[] = new Array(fullText.length).fill("");
@@ -122,17 +109,34 @@ export function buildSentenceRoleMap(fullText: string, sentence: RawSentence): (
     const subjOpts: MatchOpts = predStart >= 0
       ? { minCursor: startCursor, preferNear: predStart, preferSide: "left", forbidFarAfter: predEnd + 16 }
       : { minCursor: startCursor };
-    const subjRanges = locate(part.subject, subjOpts, "subject");
+    // 承前省略的主语在原文里没有对应的词，别标到后面从句的同一个代词上
+    const subjRanges = clauses.length && isSharedOrCarryoverHint(part.subject || "") ? [] : locate(part.subject, subjOpts, "subject");
     const postPredOpts: MatchOpts = predEnd >= 0
       ? { minCursor: startCursor, preferNear: predEnd, preferSide: "right" }
       : { minCursor: startCursor };
     const objRanges = locate(part.object, postPredOpts, "object");
     const compRanges = part.complement ? findPhraseRanges(fullText, part.complement, postPredOpts, "complement") : [];
-    if (part.complement && !part.object && isObjectComplement(part.predicate || "", part.complement)) objRanges.push(...compRanges.splice(0));
+    // “to us all；as Dickie”“dreamed；planned”：分号隔开的几段各自判断
+    const itemRoles = complementItemRoles(part);
+    const compRoles = compRanges.map((_, i) => (itemRoles.length === compRanges.length ? itemRoles[i] : complementRole(part)));
+    const compPieces = compRanges.splice(0);
+    compRanges.push(...compPieces.filter((_, i) => compRoles[i] === "comp"));
+    objRanges.push(...compPieces.filter((_, i) => compRoles[i] === "obj"));
     const advOpts: MatchOpts = predStart >= 0
       ? { minCursor: startCursor, preferNear: predStart, preferSide: "any" }
       : { minCursor: startCursor };
     const advRanges = part.adverbial ? findPhraseRanges(fullText, part.adverbial, advOpts, "adverbial") : [];
+    if (compPieces.length) advRanges.push(...compPieces.filter((_, i) => compRoles[i] === "mod"));
+    else if (!objRanges.length) {
+      const text = (r: Range) => fullText.slice(r.start, r.end);
+      const roleOf = (r: Range) => {
+        const verb = predRanges.find((p) => r.start - p.end >= 0 && r.start - p.end <= 1); // looked at … and smiled：看紧挨着的动词
+        const role = adverbialRole(verb ? { ...part, predicate: text(verb) } : part, text(r), fullText);
+        return role === "obj" && !verb ? "mod" : role;
+      };
+      const advPieces = advRanges.splice(0).map((r) => ({ r, role: roleOf(r) }));
+      for (const { r, role } of advPieces) (role === "obj" ? objRanges : role === "comp" ? compRanges : advRanges).push(r);
+    }
     const allR = [...subjRanges, ...predRanges, ...objRanges, ...compRanges, ...advRanges];
     const spanStart = allR.length ? Math.min(...allR.map((r) => r.start)) : 0;
     const spanEnd = allR.length ? Math.max(...allR.map((r) => r.end)) : 0;
@@ -141,14 +145,36 @@ export function buildSentenceRoleMap(fullText: string, sentence: RawSentence): (
   }
   // 真正主语整段着色，不被其内部的修饰层切碎；主干已另行拆解其内部时保留逐项着色
   const realSubjects: Range[] = [];
+  const itIsObject = main.some((m) => /形式宾语/.test(m.object || "")); // think it a miracle that …
+  /** …, for it is impossible to …：并列分句里的真正主语层级较深，但紧跟在 it 分句的表语或谓语后面。 */
+  const followsItClause = (r: Range | undefined) =>
+    r !== undefined &&
+    clauses.some((c, i) => {
+      const last = c.compRanges[c.compRanges.length - 1] ?? c.predRanges[c.predRanges.length - 1];
+      return /^it\b/i.test(main[i].subject || "") && last !== undefined && r.start - last.end >= 0 && r.start - last.end <= 2;
+    });
   for (const ly of sortedLayers) {
-    if (!isRealSubject(ly)) continue;
     const ranges = findPhraseRanges(fullText, ly.text, { minCursor: 0 }, "layer");
+    const kind = ly.kind || "";
+    const named = REAL_SUBJECT_KIND_RE.test(kind) && !NOT_REAL_SUBJECT_KIND_RE.test(kind);
+    const thatClause = /^that\b/i.test(ly.text) && !OTHER_CLAUSE_KIND_RE.test(kind) && !/宾语/.test(kind);
+    const deeper = (named || thatClause) && followsItClause(ranges[0]);
+    if (!isRealSubject(ly) && !deeper && !THERE_BE_KIND_RE.test(ly.kind || "") && !(isPostponed(ly) && !itIsObject)) continue;
     const splitByMain = clauses.some((c) => c.predRanges.some((p) => ranges.some((r) => p.start >= r.start && p.end <= r.end)));
     if (!splitByMain) realSubjects.push(...ranges);
     else if (ranges.length && /^that\b/i.test(fullText.slice(ranges[0].start))) paint([{ start: ranges[0].start, end: ranges[0].start + 4 }], "conj");
   }
   paint(realSubjects, "subj");
+  const realObjects = sortedLayers
+    .filter((ly) => (ly.depth || 1) === 1 && (REAL_OBJECT_KIND_RE.test(ly.kind || "") || (itIsObject && isPostponed(ly))))
+    .flatMap((ly) => findPhraseRanges(fullText, ly.text, { minCursor: 0 }, "layer"));
+  paint(realObjects, "obj");
+  // 'What a day!' I thought：引语里没有另行拆解的谓语时，整段是宾语
+  const quotes = sortedLayers
+    .filter((ly) => (ly.depth || 1) === 1 && /^直接引语/.test(ly.kind || "") && !/表语|呼语|称呼/.test(ly.kind || ""))
+    .flatMap((ly) => findPhraseRanges(fullText, ly.text, { minCursor: 0 }, "layer"))
+    .filter((r) => !clauses.some((c) => c.predRanges.some((p) => p.start >= r.start && p.end <= r.end)));
+  paint(quotes, "obj");
   type Clause = (typeof clauses)[number];
   /** a 的宾语/表语把 b 的谓语包在里面：a 是外层，先画。 */
   const wraps = (a: Clause, b: Clause) =>
@@ -171,9 +197,14 @@ export function buildSentenceRoleMap(fullText: string, sentence: RawSentence): (
     if (wraps(c, c)) paint(c.advRanges, "mod"); // 引语被 said … later 隔断时，插入部分不算宾语
     paint(c.subjRanges, "subj");
     paint(c.predRanges, "pred");
+    for (const r of c.predRanges) {
+      const adverb = LEADING_ADVERB_RE.exec(fullText.slice(r.start, r.end));
+      if (adverb) paint([{ start: r.start, end: r.start + adverb[0].length }], "mod");
+    }
   }
   // It was no use doing … / It took me an hour to …：分析把真正主语并进了表语时改回主语
-  for (const r of realSubjects) for (let i = r.start; i < r.end; i++) if (roleAt[i] === "comp") roleAt[i] = "subj";
+  for (const r of realSubjects) for (let i = r.start; i < r.end; i++) if (roleAt[i] === "comp" || roleAt[i] === "mod") roleAt[i] = "subj";
+  for (const r of realObjects) for (let i = r.start; i < r.end; i++) if (roleAt[i] === "comp") roleAt[i] = "obj";
   const isRangeSingleRole = (start: number, end: number, targetRole: RoleId) => {
     let seen = false;
     for (let i = start; i < end; i++) {
@@ -193,7 +224,7 @@ export function buildSentenceRoleMap(fullText: string, sentence: RawSentence): (
     if ((ly.depth || 1) !== 1) continue;
     if (!POST_MOD_LAYER_KIND_RE.test(ly.kind || "") || CLAUSE_CORE_KIND_RE.test(ly.kind || "")) continue;
     for (const r of findPhraseRanges(fullText, ly.text, { minCursor: 0 }, "layer")) {
-      if (r.end - r.start < 8) continue;
+      if (r.end - r.start < 8 || !/\s/.test(fullText.slice(r.start, r.end))) continue; // the steepening angle：前置的单个分词不切开
       const container = coreSlotSpans.find((sp) => r.start > sp.start + 2 && r.end <= sp.end && isRangeSingleRole(r.start, r.end, sp.role));
       if (container) paint([r], "mod");
     }
@@ -209,16 +240,28 @@ export function buildSentenceRoleMap(fullText: string, sentence: RawSentence): (
   for (let wi = 0; wi < words.length; wi++) {
     const w = words[wi];
     const lowerNorm = w.text.toLowerCase().replace(/’/g, "'");
-    if (lowerNorm === "there's" && !roleAt[w.start] && roleAt[w.start + 5] === "pred") {
+    if (lowerNorm === "there's" && (!roleAt[w.start] || roleAt[w.start] === "mod") && roleAt[w.start + 5] === "pred") {
       paint([{ start: w.start, end: w.start + 5 }], "subj");
+      continue;
+    }
+    if (lowerNorm === "there" && wi === 0 && roleAt[w.start] === "mod" && roleAt[words[1]?.start] === "pred" && roleAt[words[2]?.start] === "subj") {
+      paint([{ start: w.start, end: w.end }], "subj"); // There were hundreds of people there：句末的 there 才是地点
+      const last = words[words.length - 1];
+      if (/^there$/i.test(last.text)) paint([{ start: last.start, end: last.end }], "mod");
+      continue;
+    }
+    if (/^what(?:'s)?$/.test(lowerNorm) && wi === 0 && !roleAt[w.start] && words.some((x) => x.text === "like" && roleAt[x.start] === "comp")) {
+      paint([{ start: w.start, end: w.start + 4 }], "comp"); // What’s it like
       continue;
     }
     if (!isWordUncolored(w)) continue;
     if (lowerNorm === "there" && wi + 1 < words.length) {
       const nextW = words[wi + 1];
       const gapText = fullText.slice(w.end, nextW.start);
-      const nextIsPred = roleAt[nextW.start] === "pred";
-      if (/^\s*$/.test(gapText) && nextIsPred && EXISTENTIAL_BE_RE.test(nextW.text.replace(/’/g, "'"))) {
+      const isBe = (word?: { text: string; start: number }) =>
+        word !== undefined && roleAt[word.start] === "pred" && EXISTENTIAL_BE_RE.test(word.text.replace(/’/g, "'"));
+      const inverted = roleAt[nextW.start] === "subj" && isBe(words[wi - 1]); // Is there any …?
+      if (/^\s*$/.test(gapText) && (isBe(nextW) || inverted)) {
         paint([{ start: w.start, end: w.end }], "subj");
       }
     }
@@ -240,6 +283,15 @@ export function buildSentenceRoleMap(fullText: string, sentence: RawSentence): (
       paint([{ start: w.start, end: w.end }], "conj");
       continue;
     }
+    if (wi === 0 && CLAUSE_OPENER_RE.test(lower) && roleAt[words[1]?.start] === "subj") {
+      paint([{ start: w.start, end: w.end }], "conj"); // Because he doesn’t like school!
+      continue;
+    }
+    if (lower === "too") {
+      paint([{ start: w.start, end: w.end }], "mod");
+      continue;
+    }
+    if (lower === "no" && /^\s+[A-Za-z]/.test(fullText.slice(w.end))) continue; // No newspaper men：限定词，不是应答
     if (LINKER_WORD_RE.test(lower)) {
       if (lower === "for") {
         const before = fullText.slice(0, w.start).trimEnd();
@@ -256,7 +308,7 @@ export function buildSentenceRoleMap(fullText: string, sentence: RawSentence): (
     const phrase = vm[1];
     const ps = vm.index + vm[0].lastIndexOf(phrase);
     const pe = ps + phrase.length;
-    let allFree = true;
+    let allFree = !NOT_NAME_RE.test(phrase);
     for (let i = ps; i < pe; i++) if (roleAt[i]) { allFree = false; break; }
     if (allFree && roleAt.some((r) => r && r !== "conj")) paint([{ start: ps, end: pe }], "conj");
   }
@@ -283,111 +335,37 @@ export function buildSentenceRoleMap(fullText: string, sentence: RawSentence): (
       roleAt.fill("", start, at); // 单独的引号、叹号不着色
       continue;
     }
+    if (run.role === "mod") {
+      if (/^let['’]s$/i.test(word)) {
+        roleAt.fill("pred", start, at);
+        continue;
+      }
+      if (/^not only$/i.test(word) || (/^(?:so|yet)$/i.test(word) && /[,;]\s*$/.test(fullText.slice(0, start)))) {
+        roleAt.fill("conj", start, at);
+        continue;
+      }
+      const before = fullText.slice(0, start).trimEnd();
+      const alone = (!before || /[,.!?;:'"‘’“”—-]$/.test(before)) && /^[^A-Za-z0-9]*(?:[,.!?;:'"’”—-]|$)/.test(fullText.slice(start + run.text.trimEnd().length));
+      const isAddress = layers.some((ly) => /呼语|称呼/.test(ly.kind || "") && ly.text.includes(word));
+      const isName = isAddress || (Boolean(before) || word === fullText.replace(/[^A-Za-z0-9]+$/, "")) && NAME_RE.test(word) && !NOT_NAME_RE.test(word) && !layers.some((ly) => /同位/.test(ly.kind || "") && ly.text.includes(word));
+      if (alone && (RESPONSE_RE.test(word) || isName)) {
+        roleAt.fill("conj", start, at);
+        continue;
+      }
+    }
     const next = runs.slice(ri + 1).find((r) => r.role);
-    if (COORDINATOR_RE.test(word) || (CLAUSE_OPENER_RE.test(word) && (run.role === "mod" || run.role === "comp") && next?.role === "subj")) roleAt.fill("conj", start, at);
-  }
-  return roleAt;
-}
-
-// ---- 简化版日语句法着色（助词/句尾启发式） ----
-const JP_STOP_HIRA = new Set([
-  "はい", "いいえ", "ええ", "うん", "あのう", "あの", "えっと", "ええと", "すみません", "ありがとう", "ありがとうございます",
-  "ありがとうございました", "おはよう", "おはようございます", "こんにちは", "こんばんは", "さようなら", "はじめまして",
-  "よろしく", "お願いします", "よろしくお願いします", "どうぞ", "どうも", "こちらこそ", "いただきます", "ごちそうさま",
-  "ただいま", "おかえり", "いってきます", "いってらっしゃい", "おやすみなさい", "失礼します", "失礼しました",
-  "お邪魔します", "ごめんなさい", "申し訳ありません", "えっ", "あっ", "ああ", "おっ", "ええっ",
-]);
-const JP_POLITE_RE = /(?:ていませんでした|ていました|ていません|ています|ませんでした|でしょうか|ましょうか|ましょう|ました|ません|ます)(?:[かねよわさぞな]+)?$/;
-const JP_COPULA_RE = /(?:ではありませんでした|じゃありませんでした|ではありません|じゃありません|ではなかった|じゃなかった|ではない|じゃない|でしたら|でしょう|だろう|でした|だった|ですか|ですね|ですよ|ですが|です|だよ|だね|だか|だ|なんです|なんだ|のです|のだ|んです|んだ)(?:[かねよわさぞな]+)?$/;
-const JP_CONJ_END_RE = /(?:けれども|けれど|だけど|ですが|ますが|のに|ので|から|ながら|たり|たら|なら|れば|えば|けば|げば|せば|てば|ねば|べば|めば|くれば|すれば|て|で)$/;
-
-export function buildJpRoleMap(sentence: RawSentence): (RoleId | "")[] {
-  const text = String(sentence.japanese || "");
-  const roleAt: (RoleId | "")[] = new Array(text.length).fill("");
-  if (!text) return roleAt;
-  const paint = (start: number, end: number, role: RoleId) => {
-    for (let i = Math.max(0, start); i < Math.min(text.length, end); i++) {
-      if (!/[「」『』（）()、。！？…・\s　]/.test(text[i])) roleAt[i] = role;
-    }
-  };
-  const clauses: Range[] = [];
-  const puncRe = /[、。！？…]+/g;
-  let last = 0;
-  let m: RegExpExecArray | null;
-  while ((m = puncRe.exec(text))) {
-    if (m.index > last) clauses.push({ start: last, end: m.index });
-    last = m.index + m[0].length;
-  }
-  if (last < text.length) clauses.push({ start: last, end: text.length });
-  for (let ci = 0; ci < clauses.length; ci++) {
-    const cl = clauses[ci];
-    while (cl.start < cl.end && /[「『（(\s　]/.test(text[cl.start])) cl.start++;
-    while (cl.end > cl.start && /[」』）)\s　]/.test(text[cl.end - 1])) cl.end--;
-    if (cl.start >= cl.end) continue;
-    const raw = text.slice(cl.start, cl.end);
-    if (JP_STOP_HIRA.has(raw)) {
-      paint(cl.start, cl.end, /^(?:すみません|ありがとう|おはよう|失礼|よろしく|お願い|ごめん|申し訳|ただいま|おかえり|いって|いただき|ごちそう|おやすみ)/.test(raw) ? "pred" : "mod");
-      continue;
-    }
-    const isFinal = ci === clauses.length - 1;
-    // 从分句起点向后扫描助词；已画过的短语 + 助词整体着色
-    let segStart = cl.start;
-    for (let i = cl.start; i < cl.end; i++) {
-      const ch = text[i];
-      const pre = text.slice(segStart, i);
-      if (!pre.trim()) continue;
-      if (ch === "を") {
-        paint(segStart, i + 1, "obj");
-        segStart = i + 1;
-      } else if (ch === "は" || ch === "が" || ch === "も" || ch === "こそ") {
-        if (i + 1 < cl.end && /[\u4e00-\u9fff\u30a0-\u30ff\u3040-\u309f0-9」』）)]$/.test(pre[pre.length - 1])) {
-          paint(segStart, i + 1, "subj");
-          segStart = i + 1;
-        }
-      } else if (ch === "に" || ch === "で" || ch === "へ") {
-        const rest = text.slice(i + 1, cl.end);
-        if (i + 1 < cl.end && !/^(?:す|した|しょう|はありません|はない)/.test(rest) && !(pre.endsWith("ん") && /^(?:い|いる|いた|ください|しま)/.test(rest))) {
-          paint(segStart, i + 1, "mod");
-          segStart = i + 1;
-        }
-      } else if (ch === "か" && text.slice(i, i + 2) === "から" && i + 2 < cl.end) {
-        paint(segStart, i + 2, "mod");
-        segStart = i + 2;
-        i++;
-      } else if (ch === "ま" && /^(?:まで|までは|までに)/.test(text.slice(i, cl.end)) && i + 2 < cl.end) {
-        const len = text.slice(i, cl.end).startsWith("までに") || text.slice(i, cl.end).startsWith("までは") ? 3 : 2;
-        paint(segStart, i + len, "mod");
-        segStart = i + len;
-        i += len - 1;
+    const adjoins = /[A-Za-z]\s*$/.test(run.text) && /^\s*[A-Za-z]/.test(fullText.slice(at)); // needn't have said that,' my wife …：中间有标点的是代词
+    const opensClause = CLAUSE_OPENER_RE.test(word) && run.role !== "pred" && next?.role === "subj" && adjoins;
+    if (COORDINATOR_RE.test(word) || opensClause) roleAt.fill("conj", start, at);
+    else {
+      const head = /^(?:(?:and|but|or)(?=\s)|for(?=,|\s+(?:if|on|during|unlike|in|when|even|by|after|before|though|as|while)\b))/i.exec(run.text); // 片段首尾带上了连接前后部分的连词
+      if (head) {
+        const end = start + head[0].length;
+        roleAt.fill("conj", start, end);
+        roleAt.fill("", end, end + (/^[\s,]*/.exec(fullText.slice(end))?.[0].length ?? 0));
       }
-    }
-    const tail = text.slice(segStart, cl.end);
-    if (tail.trim()) {
-      if (!isFinal) {
-        if (JP_CONJ_END_RE.test(tail) || /(?:って|ほど|くらい|ぐらい|だけ|ばかり|と)$/.test(tail)) paint(segStart, cl.end, "mod");
-        else if (JP_POLITE_RE.test(tail)) paint(segStart, cl.end, "pred");
-        else paint(segStart, cl.end, "mod");
-      } else if (JP_POLITE_RE.test(tail)) {
-        paint(segStart, cl.end, "pred");
-      } else {
-        const mCop = tail.match(JP_COPULA_RE);
-        if (mCop) {
-          const sp = tail.length - mCop[0].length;
-          const head = tail.slice(0, sp);
-          const isVerbBeforeCop =
-            sp > 0 &&
-            /(?:[るうくぐすつぬぶむたないいん]|くらい|ぐらい|はず|わけ|つもり|よう|そう|みたい|の)$/.test(head) &&
-            !/(?:きれい|きらい|ゆうめい|たいへん|しずか|にぎやか|げんき|べんり|しんせつ|じょうぶ|すき|ひと|もの|こと|かた|ほう|さん|ちゃん|くん|じん|ご|しゃいん|がくせい|せんせい|ほん|かいしゃいん)$/.test(head) &&
-            !/[\u4e00-\u9fff\u30a0-\u30ff]$/.test(head);
-          if (sp > 0 && !isVerbBeforeCop) {
-            paint(segStart, segStart + sp, "comp");
-            paint(segStart + sp, cl.end, "pred");
-          } else paint(segStart, cl.end, "pred");
-        } else {
-          const looksPureNominal = /^[\u4e00-\u9fff\u30a0-\u30ff0-9A-Za-z._@\-]+(?:の[\u4e00-\u9fff\u30a0-\u30ff]+|と[\u4e00-\u9fff\u30a0-\u30ff]+)*$/.test(tail);
-          paint(segStart, cl.end, looksPureNominal ? "comp" : "pred");
-        }
-      }
+      const tail = next && /[\s,](?:and|but|or)\s*$/i.exec(run.text);
+      if (tail) roleAt.fill("conj", start + tail.index + 1, at);
     }
   }
   return roleAt;

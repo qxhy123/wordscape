@@ -7,13 +7,17 @@ import "./styles/me-extras.css";
 import "./styles/nce.css";
 import App from "./App";
 import { flush } from "./store/store";
+import { PageBoundary, reloadWhenOutdated } from "./ui/PageBoundary";
 
 if (typeof window !== "undefined") {
   window.addEventListener("pagehide", flush);
+  reloadWhenOutdated();
 }
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <App />
+    <PageBoundary>
+      <App />
+    </PageBoundary>
   </StrictMode>,
 );

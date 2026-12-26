@@ -165,15 +165,16 @@ export const ROLE_LABELS: Record<RoleId, string> = {
   conj: "连接/话语",
 };
 
-/** 英语图例的显示顺序。 */
-export const EN_ROLES: readonly RoleId[] = ["subj", "pred", "obj", "comp", "mod", "conj"];
+/** 图例的显示顺序。 */
+export const ROLE_ORDER: readonly RoleId[] = ["subj", "pred", "obj", "comp", "mod", "conj"];
 
-export const JP_ROLE_LABELS: Partial<Record<RoleId, string>> = {
+export const JP_ROLE_LABELS: Record<RoleId, string> = {
   subj: "话题/主语",
   pred: "谓语/结句",
   obj: "对象/宾语",
   comp: "名述/表语",
-  mod: "状语/修饰/接续",
+  mod: "状语/补语/修饰",
+  conj: "接续/应答",
 };
 
 export const roleFromClass = (cls: string): RoleId | "" => {

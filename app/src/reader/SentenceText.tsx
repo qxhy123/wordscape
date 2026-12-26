@@ -2,9 +2,10 @@
 import { useMemo, type ReactNode } from "react";
 import { href } from "../lib/router";
 import { InteractiveSentence } from "../ui/WordLookup";
+import { decodeJpRoles } from "./jpRoles";
 import { findJpWordHits, openJpWord, type JpVocab, type JpWordHit } from "./jpWords";
 import { findPhraseRanges, type Range } from "./roleHelpers";
-import { buildJpRoleMap, buildSentenceRoleMap, findIrregularHits, type IrregHit, type IrregLookup } from "./roleMap";
+import { buildSentenceRoleMap, findIrregularHits, type IrregHit, type IrregLookup } from "./roleMap";
 import { JP_ROLE_LABELS, ROLE_LABELS, type ReaderSentence, type RoleId } from "./types";
 
 export function findJpPhraseRanges(fullText: string, phrase: string): Range[] {
@@ -35,11 +36,15 @@ interface Props {
   lookup: IrregLookup | null;
   /** 日语本课词表（点词查义）；英语走词光查词。 */
   jpVocab: JpVocab | null;
+  /** 日语本句的成分编码；英语由句子分析推导。 */
+  jpRole: string | undefined;
 }
 
 interface Run {
   text: string;
   role: RoleId | "";
+  /** 日语片段的开头：与前一片段留出间隔。 */
+  opens: boolean;
   irreg: IrregHit | null;
   hl: boolean;
   jpWord: JpWordHit | null;
@@ -48,11 +53,14 @@ interface Run {
 /** 与 Lesson.tsx 相同：不在句中标记任何词头，只提供点词查义。 */
 const NO_HIGHLIGHT = "\u0000";
 
-export function SentenceText({ text, sentence, lang, syntaxOn, irregOn, focus, hlPhrase, lookup, jpVocab }: Props) {
-  const roleAt = useMemo(
-    () => (syntaxOn ? (lang === "ja" ? buildJpRoleMap(sentence) : buildSentenceRoleMap(text, sentence)) : null),
+export function SentenceText({ text, sentence, lang, syntaxOn, irregOn, focus, hlPhrase, lookup, jpVocab, jpRole }: Props) {
+  const jpRoles = useMemo(() => (syntaxOn && jpRole ? decodeJpRoles(text, jpRole) : null), [syntaxOn, text, jpRole]);
+  const enRoles = useMemo(
+    () => (syntaxOn && lang === "en" ? buildSentenceRoleMap(text, sentence) : null),
     [syntaxOn, lang, sentence, text],
   );
+  const roleAt = jpRoles?.roleAt ?? enRoles;
+  const starts = jpRoles?.starts;
   const irregHits = useMemo(
     () => (irregOn && lang === "en" && lookup ? findIrregularHits(text, sentence, lookup) : []),
     [irregOn, lang, lookup, sentence, text],
@@ -80,12 +88,12 @@ export function SentenceText({ text, sentence, lang, syntaxOn, irregOn, focus, h
       const hl = hlAt[i];
       const jpWord = jpAt[i];
       let j = i + 1;
-      while (j < text.length && (roleAt?.[j] || "") === role && irregAt[j] === irreg && hlAt[j] === hl && jpAt[j] === jpWord) j++;
-      out.push({ text: text.slice(i, j), role, irreg, hl, jpWord });
+      while (j < text.length && !starts?.has(j) && (roleAt?.[j] || "") === role && irregAt[j] === irreg && hlAt[j] === hl && jpAt[j] === jpWord) j++;
+      out.push({ text: text.slice(i, j), role, opens: Boolean(starts?.has(i)), irreg, hl, jpWord });
       i = j;
     }
     return out;
-  }, [roleAt, irregHits, hlRanges, jpHits, text]);
+  }, [roleAt, starts, irregHits, hlRanges, jpHits, text]);
 
   // 句中文字：英语交给词光查词按钮，日语命中本课词表的词形渲染为查词按钮
   const inner = (run: Pick<Run, "text" | "jpWord">, base: number): ReactNode => {
@@ -121,6 +129,7 @@ export function SentenceText({ text, sentence, lang, syntaxOn, irregOn, focus, h
         if (!run.role && !run.irreg && !run.hl) return <span key={idx}>{inner(run, runBase)}</span>;
         const cls = [
           run.role && `rd-role rd-role-${run.role}`,
+          run.opens && "rd-role-start",
           run.role && focus.length > 0 && !focus.includes(run.role) && "is-dim",
           run.irreg && "rd-irreg",
           run.hl && "rd-hl",

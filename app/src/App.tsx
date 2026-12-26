@@ -9,6 +9,7 @@ import { Today } from "./pages/Today";
 import { store, useStore } from "./store/store";
 import { AmbienceController, AmbiencePicker } from "./ui/Ambience";
 import { Logo } from "./ui/Logo";
+import { PageBoundary } from "./ui/PageBoundary";
 import { Palette } from "./ui/Palette";
 import { shouldShowSplash } from "./ui/splashState";
 import { Toasts } from "./ui/Toast";
@@ -175,36 +176,38 @@ function Shell() {
       )}
 
       <main className="main" id="main">
-        <Suspense
-          fallback={
-            <div className="boot" aria-busy="true">
-              <span className="spinner" />
-            </div>
-          }
-        >
-          {route.page === "today" && <Today paused={splash} />}
-          {route.page === "books" && <BooksPage route={route} />}
-          {route.page === "lesson" && <LessonPage route={route} />}
-          {route.page === "spoken" && <SpokenPage route={route} />}
-          {route.page === "workshop" && <WorkshopPage route={route} />}
-          {route.page === "read" && <ReadPage route={route} />}
-          {route.page === "compose" && <ComposePage route={route} />}
-          {route.page === "grammar" && <GrammarPage route={route} />}
-          {route.page === "grammar-map" && <GrammarMapPage route={route} />}
-          {route.page === "bookmarks" && <BookmarksPage route={route} />}
-          {route.page === "irregular" && <IrregularPage route={route} />}
-          {route.page === "tool" && route.tool === "kana" && <KanaPage route={route} />}
-          {route.page === "tool" && route.tool === "kanji" && <KanjiPage route={route} />}
-          {route.page === "tool" && route.tool === "expressions" && <ExpressionsPage route={route} />}
-          {route.page === "tool" && route.tool === "jvocab" && <JVocabPage route={route} />}
-          {route.page === "tool" && route.tool === "readings" && <ReadingsPage route={route} />}
-          {route.page === "atlas" && <AtlasPage route={route} />}
-          {route.page === "word" && <WordPage id={route.id} sense={route.sense} />}
-          {route.page === "learn" && <Learn />}
-          {route.page === "practice" && <Practice />}
-          {route.page === "me" && <Me />}
-          {route.page === "about" && <About />}
-        </Suspense>
+        <PageBoundary key={route.page}>
+          <Suspense
+            fallback={
+              <div className="boot" aria-busy="true">
+                <span className="spinner" />
+              </div>
+            }
+          >
+            {route.page === "today" && <Today paused={splash} />}
+            {route.page === "books" && <BooksPage route={route} />}
+            {route.page === "lesson" && <LessonPage route={route} />}
+            {route.page === "spoken" && <SpokenPage route={route} />}
+            {route.page === "workshop" && <WorkshopPage route={route} />}
+            {route.page === "read" && <ReadPage route={route} />}
+            {route.page === "compose" && <ComposePage route={route} />}
+            {route.page === "grammar" && <GrammarPage route={route} />}
+            {route.page === "grammar-map" && <GrammarMapPage route={route} />}
+            {route.page === "bookmarks" && <BookmarksPage route={route} />}
+            {route.page === "irregular" && <IrregularPage route={route} />}
+            {route.page === "tool" && route.tool === "kana" && <KanaPage route={route} />}
+            {route.page === "tool" && route.tool === "kanji" && <KanjiPage route={route} />}
+            {route.page === "tool" && route.tool === "expressions" && <ExpressionsPage route={route} />}
+            {route.page === "tool" && route.tool === "jvocab" && <JVocabPage route={route} />}
+            {route.page === "tool" && route.tool === "readings" && <ReadingsPage route={route} />}
+            {route.page === "atlas" && <AtlasPage route={route} />}
+            {route.page === "word" && <WordPage id={route.id} sense={route.sense} />}
+            {route.page === "learn" && <Learn />}
+            {route.page === "practice" && <Practice />}
+            {route.page === "me" && <Me />}
+            {route.page === "about" && <About />}
+          </Suspense>
+        </PageBoundary>
       </main>
 
       {!focus && route.page !== "lesson" && route.page !== "workshop" && route.page !== "read" && !(route.page === "spoken" && route.ep) && (

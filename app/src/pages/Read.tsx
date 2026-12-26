@@ -9,6 +9,7 @@ import { ReaderContext, type ReaderCtx } from "../reader/context";
 import { BlindBanner, LessonVocab, ReadExtrasProvider, SentenceAudioBar, useBlindListening } from "../reader/extras";
 import { ReadBrief } from "../reader/ReadBrief";
 import { ReadHeader } from "../reader/ReadHeader";
+import { loadJpRoles, type JpRoles } from "../reader/jpRoles";
 import { JpWordPopover, loadJpVocab, type JpVocab } from "../reader/jpWords";
 import { buildIrregularLookup, type IrregLookup } from "../reader/roleMap";
 import { SyntaxLegend } from "../reader/SyntaxLegend";
@@ -70,16 +71,19 @@ function ReadLesson({ route, index, course }: { route: ReadRoute; index: CourseI
   const [lookup, setLookup] = useState<IrregLookup | null>(null);
   const [hideAnalysis, setHideAnalysis] = useState(false);
   const [jpVocab, setJpVocab] = useState<JpVocab | null>(null);
+  const [jpRoles, setJpRoles] = useState<JpRoles | null>(null);
 
   useEffect(() => {
     if (lang !== "ja") return;
     let alive = true;
     // 词表缺失时句卡照常显示，只是没有点词查义
     loadJpVocab(book.key, lesson.id).then((v) => alive && setJpVocab(v)).catch(() => undefined);
+    // 成分数据缺失时只是不着色
+    loadJpRoles(route.book).then((r) => alive && setJpRoles(r)).catch(() => undefined);
     return () => {
       alive = false;
     };
-  }, [lang, book.key, lesson.id]);
+  }, [lang, book.key, lesson.id, route.book]);
 
   useEffect(() => {
     if (!irregOn || lookup) return;
@@ -175,8 +179,8 @@ function ReadLesson({ route, index, course }: { route: ReadRoute; index: CourseI
   }, [lesson, book, lang]);
 
   const ctx: ReaderCtx = useMemo(
-    () => ({ bookId: route.book, book, index, lesson, lang, syntaxOn, irregOn, focus, lookup, jpVocab }),
-    [route.book, book, index, lesson, lang, syntaxOn, irregOn, focus, lookup, jpVocab],
+    () => ({ bookId: route.book, book, index, lesson, lang, syntaxOn, irregOn, focus, lookup, jpVocab, jpRoles }),
+    [route.book, book, index, lesson, lang, syntaxOn, irregOn, focus, lookup, jpVocab, jpRoles],
   );
   const deep = useMemo(
     () => (route.s && (route.view || route.note) ? { sid: route.s, link: { view: route.view, note: route.note } } : null),

@@ -324,7 +324,7 @@ function matchSinglePart(hay: string, rawPart: string, opts: MatchOpts, role = "
   return [];
 }
 
-function isSharedOrCarryoverHint(raw: string): boolean {
+export function isSharedOrCarryoverHint(raw: string): boolean {
   const s = String(raw || "").trim();
   const parens = s.match(/（[^）]*）/g) || [];
   return parens.some((p) => {

@@ -39,7 +39,7 @@ import { useLessonAudio, type LoopMode } from "../lib/lessonAudio";
 import { VolumeControl } from "../ui/VolumeControl";
 import { ALL_ROLES, toggleRole } from "../lib/syntaxFocus";
 import { roleSpans, useLessonRoles, type SentenceRoles } from "../reader/lessonRoles";
-import { EN_ROLES, ROLE_LABELS, type RoleId } from "../reader/types";
+import { ROLE_ORDER, ROLE_LABELS, type RoleId } from "../reader/types";
 import { go, href, openWord, type Route } from "../lib/router";
 import { cue } from "../lib/sound";
 import { accepts } from "../lib/spelling";
@@ -1068,14 +1068,14 @@ export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }
               >
                 全部
               </button>
-              {EN_ROLES.map((role) => {
+              {ROLE_ORDER.map((role) => {
                 const active = syntaxFocus.includes(role);
                 return (
                   <button
                     key={role}
                     type="button"
                     className={`nce-syn-chip nce-syn-chip-${role} ${active ? "is-active" : ""}`}
-                    onClick={() => setSyntaxFocus(toggleRole(syntaxFocus, role, EN_ROLES.length))}
+                    onClick={() => setSyntaxFocus(toggleRole(syntaxFocus, role, ROLE_ORDER.length))}
                     aria-pressed={active}
                   >
                     <span className="nce-syn-dot" aria-hidden="true" />

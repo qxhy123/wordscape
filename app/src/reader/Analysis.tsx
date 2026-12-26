@@ -2,7 +2,7 @@
 import { Fragment, type ReactNode } from "react";
 import { href } from "../lib/router";
 import { useReader } from "./context";
-import { isObjectComplement } from "./roleMap";
+import { slotRows } from "./slotRole";
 import type { GrammarPoint, JpForm, Layer, MainPart, Note, ReaderSentence, VerbForm } from "./types";
 
 /** 交互触发：悬停预览、点击锁定原句高亮。 */
@@ -25,25 +25,29 @@ export function hlProps(bind: HlBind, phrase: string) {
   };
 }
 
-const ROLE_FIELDS: [keyof MainPart, string][] = [
-  ["subject", "主语"],
-  ["predicate", "谓语"],
-  ["object", "宾语"],
-  ["complement", "补语"],
-  ["adverbial", "状语"],
-];
+function roleRows(part: MainPart, sentence: string): [string, string][] {
+  const slots = slotRows(part, sentence);
+  const rows: [string, string][] = [
+    ["主语", part.subject || ""],
+    ["谓语", part.predicate || ""],
+    ["宾语", [part.object, ...slots.obj].filter(Boolean).join("；")],
+    ["表语/补语", slots.comp.join("；")],
+    ["状语", slots.mod.join("；")],
+  ];
+  return rows.filter(([, value]) => value);
+}
 
-export function Roles({ main }: { main: MainPart[] }) {
+export function Roles({ main, sentence }: { main: MainPart[]; sentence: string }) {
   return (
     <div className="rd-roles-wrap">
       {main.map((part, i) => (
         <div key={i} className="rd-roles-part">
           {part.label && <strong>{part.label}</strong>}
           <dl className="rd-roles">
-            {ROLE_FIELDS.filter(([k]) => part[k] !== null && part[k] !== undefined && part[k] !== "").map(([k, label]) => (
-              <Fragment key={k}>
-                <dt>{k === "complement" && !part.object && isObjectComplement(part.predicate ?? "", String(part[k])) ? "宾语" : label}</dt>
-                <dd>{String(part[k])}</dd>
+            {roleRows(part, sentence).map(([label, value]) => (
+              <Fragment key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
               </Fragment>
             ))}
           </dl>

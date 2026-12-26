@@ -1,6 +1,7 @@
 import { createContext, useContext } from "react";
 import type { BookId } from "../atlas/types";
 import type { CourseBook, CourseIndex } from "../course/data";
+import type { JpRoles } from "./jpRoles";
 import type { JpVocab } from "./jpWords";
 import type { IrregLookup } from "./roleMap";
 import type { ReaderLesson, RoleId } from "./types";
@@ -17,6 +18,8 @@ export interface ReaderCtx {
   focus: readonly RoleId[];
   lookup: IrregLookup | null;
   jpVocab: JpVocab | null;
+  /** 日语全册的逐句成分；英语为空。 */
+  jpRoles: JpRoles | null;
 }
 
 export const ReaderContext = createContext<ReaderCtx | null>(null);

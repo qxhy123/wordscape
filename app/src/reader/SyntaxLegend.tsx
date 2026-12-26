@@ -2,16 +2,13 @@
 import { href } from "../lib/router";
 import { ALL_ROLES, toggleRole } from "../lib/syntaxFocus";
 import { useReader } from "./context";
-import { EN_ROLES, JP_ROLE_LABELS, ROLE_LABELS, type RoleId } from "./types";
-
-const JP_ROLES: RoleId[] = ["subj", "pred", "obj", "comp", "mod"];
+import { JP_ROLE_LABELS, ROLE_LABELS, ROLE_ORDER, type RoleId } from "./types";
 
 export function SyntaxLegend({ onFocus }: { onFocus: (roles: readonly RoleId[]) => void }) {
   const { lang, syntaxOn, irregOn, focus } = useReader();
   const showIrreg = lang === "en" && irregOn;
   if (!syntaxOn && !showIrreg) return null;
   const labels = lang === "ja" ? JP_ROLE_LABELS : ROLE_LABELS;
-  const roles = lang === "ja" ? JP_ROLES : EN_ROLES;
   return (
     <div className="rd-legend" role="group" aria-label="句法着色图例（可多选聚焦）">
       {syntaxOn && (
@@ -25,13 +22,13 @@ export function SyntaxLegend({ onFocus }: { onFocus: (roles: readonly RoleId[]) 
           >
             全部
           </button>
-          {roles.map((r) => (
+          {ROLE_ORDER.map((r) => (
             <button
               key={r}
               type="button"
               className={`rd-leg-chip rd-role-${r}${focus.includes(r) ? " is-focus" : ""}`}
               aria-pressed={focus.includes(r)}
-              onClick={() => onFocus(toggleRole(focus, r, roles.length))}
+              onClick={() => onFocus(toggleRole(focus, r, ROLE_ORDER.length))}
             >
               {labels[r]}
             </button>

@@ -118,6 +118,7 @@ function SentenceCardImpl({ sentence, active, deep }: Props) {
               hlPhrase={hover ?? locked}
               lookup={ctx.lookup}
               jpVocab={ctx.jpVocab}
+              jpRole={ctx.jpRoles?.[sentence.id]}
             />
           </LineSensesContext.Provider>
         </p>
@@ -140,7 +141,7 @@ function SentenceCardImpl({ sentence, active, deep }: Props) {
           </aside>
         )}
         <h3 className="rd-atitle">{lang === "ja" ? "① 句子怎样组成" : "① 主干与句法推导"}</h3>
-        {lang === "en" && sentence.main?.length ? <Roles main={sentence.main} /> : null}
+        {lang === "en" && sentence.main?.length ? <Roles main={sentence.main} sentence={text} /> : null}
         <GrammarReasoning sentence={sentence} bind={bind} />
         {lang === "ja" && <JpForms forms={sentence.forms || []} bind={bind} />}
         <Notes notes={notes} heading={lang === "ja" ? "③ 本句关键点" : "④ 本句关键点"} />
