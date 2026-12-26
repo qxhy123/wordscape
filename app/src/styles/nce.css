@@ -2205,20 +2205,20 @@
     gap: 16px;
   }
   .nce-line-en {
-    font-size: 23px;
+    font-size: 26px;
   }
   .nce-line-zh {
-    font-size: 16px;
-  }
-  .nce-line-zh.is-primary {
     font-size: 18px;
   }
+  .nce-line-zh.is-primary {
+    font-size: 20px;
+  }
   .nce-md {
-    font-size: 16.5px;
+    font-size: 17px;
     line-height: 1.8;
   }
   .nce-md-h3 {
-    font-size: 19.5px;
+    font-size: 20.5px;
   }
   .nce-md-h4 {
     font-size: 17px;
@@ -2314,19 +2314,19 @@
     max-width: 1440px;
   }
   .nce-line-en {
-    font-size: 25px;
+    font-size: 28px;
   }
   .nce-line-zh {
-    font-size: 17px;
-  }
-  .nce-line-zh.is-primary {
     font-size: 19px;
   }
+  .nce-line-zh.is-primary {
+    font-size: 21px;
+  }
   .nce-md {
-    font-size: 17.5px;
+    font-size: 18px;
   }
   .nce-md-h3 {
-    font-size: 21px;
+    font-size: 22px;
   }
   .nce-md-h4 {
     font-size: 18px;

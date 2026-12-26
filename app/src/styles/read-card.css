@@ -3,6 +3,7 @@
 .rd-card {
   position: relative;
   padding: 22px 24px;
+  font-size: 16px;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
@@ -59,12 +60,12 @@
 .rd-text {
   flex: 1 1 320px;
   margin: 0;
-  font: 400 22px/1.65 var(--serif);
+  font: 400 25px/1.65 var(--serif);
   color: var(--ink);
   text-wrap: pretty;
 }
 .rd-text[lang="ja"] {
-  font-size: 21px;
+  font-size: 23px;
   line-height: 1.8;
 }
 .rd-line-actions {
@@ -75,6 +76,8 @@
 .rd-meaning {
   margin: 12px 0;
   padding: 10px 14px;
+  font-size: 17px;
+  line-height: 1.7;
   border-radius: var(--r-sm);
   background: var(--paper-2);
   color: var(--ink);
@@ -90,7 +93,7 @@
 }
 .rd-context h3 {
   margin: 0 0 6px;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--ink-2);
 }
 .rd-context p {
@@ -98,7 +101,7 @@
 }
 .rd-atitle {
   margin: 22px 0 10px;
-  font: 600 16px/1.35 var(--serif);
+  font: 600 18px/1.35 var(--serif);
   color: var(--terra-ink);
 }
 .rd-roles-part {
@@ -106,18 +109,18 @@
 }
 .rd-roles-part > strong {
   display: block;
-  font-size: 13px;
+  font-size: 14.5px;
   color: var(--ink-2);
 }
 .rd-roles {
   display: grid;
-  grid-template-columns: 72px minmax(0, 1fr);
+  grid-template-columns: 84px minmax(0, 1fr);
   gap: 2px 0;
   margin: 6px 0;
 }
 .rd-roles dt {
   color: var(--ink-3);
-  font-size: 13.5px;
+  font-size: 15px;
 }
 .rd-roles dd {
   margin: 0;
@@ -129,7 +132,7 @@
 }
 .rd-grammar-deep h4 {
   margin: 14px 0 10px;
-  font-size: 14px;
+  font-size: 15.5px;
   color: var(--ink-2);
 }
 .rd-structure {
@@ -170,7 +173,7 @@
   margin: 2px 0;
 }
 .rd-segment {
-  font: 600 17px/1.55 var(--serif);
+  font: 600 19px/1.55 var(--serif);
   overflow-wrap: anywhere;
 }
 .rd-hl-trigger {
@@ -201,11 +204,11 @@
   margin: 4px 0 0;
 }
 .rd-quote {
-  font: 600 17px/1.5 var(--serif);
+  font: 600 19px/1.5 var(--serif);
 }
 .rd-attach {
   color: var(--ink-3);
-  font-size: 13px;
+  font-size: 14.5px;
 }
 .rd-note {
   margin: 10px 0;
@@ -249,7 +252,7 @@
 }
 .rd-fold > summary {
   cursor: pointer;
-  font-size: 14px;
+  font-size: 15.5px;
   font-weight: 600;
   color: var(--ink-2);
 }
@@ -271,7 +274,7 @@
 .rd-word-note h4,
 .rd-usage-note h4 {
   margin: 0 0 10px;
-  font: 600 19px/1.5 var(--serif);
+  font: 600 21px/1.5 var(--serif);
   overflow-wrap: anywhere;
 }
 .rd-reading {
@@ -286,7 +289,7 @@
 .rd-usage-core dt,
 .rd-usage-note h5 {
   margin: 12px 0 4px;
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--ink-2);
 }
@@ -299,13 +302,13 @@
   margin: 10px 0 2px;
   padding-left: 12px;
   border-left: 2px solid var(--line-strong);
-  font: 17px/1.65 var(--serif);
+  font: 19px/1.65 var(--serif);
   overflow-wrap: anywhere;
 }
 .rd-example-zh {
   margin: 2px 0 0 14px;
   color: var(--ink-3);
-  font-size: 13.5px;
+  font-size: 15.5px;
 }
 .rd-caution {
   margin: 14px 0;
@@ -330,7 +333,7 @@
   margin-left: 0;
 }
 .rd-evidence {
-  font-size: 13px;
+  font-size: 14.5px;
 }
 .rd-evidence li {
   margin: 8px 0;
@@ -379,7 +382,7 @@
   margin-left: auto;
 }
 .rd-related-text {
-  font: 15.5px/1.55 var(--serif);
+  font: 17px/1.55 var(--serif);
 }
 
 /* ---------- 句法着色 ---------- */
@@ -497,16 +500,22 @@
     padding: 18px;
   }
   .rd-text {
-    font-size: 20px;
+    font-size: 22px;
   }
 }
 
 @media (min-width: 1280px) {
+  .rd-card {
+    font-size: 17px;
+  }
   .rd-text {
-    font-size: 24px;
+    font-size: 28px;
   }
   .rd-text[lang="ja"] {
-    font-size: 22px;
+    font-size: 26px;
+  }
+  .rd-meaning {
+    font-size: 18px;
   }
 }
 
