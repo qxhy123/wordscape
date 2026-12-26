@@ -2,9 +2,8 @@
 import { href } from "../lib/router";
 import { ALL_ROLES, toggleRole } from "../lib/syntaxFocus";
 import { useReader } from "./context";
-import { JP_ROLE_LABELS, ROLE_LABELS, type RoleId } from "./types";
+import { EN_ROLES, JP_ROLE_LABELS, ROLE_LABELS, type RoleId } from "./types";
 
-const EN_ROLES: RoleId[] = ["subj", "pred", "obj", "comp", "mod", "conj"];
 const JP_ROLES: RoleId[] = ["subj", "pred", "obj", "comp", "mod"];
 
 export function SyntaxLegend({ onFocus }: { onFocus: (roles: readonly RoleId[]) => void }) {

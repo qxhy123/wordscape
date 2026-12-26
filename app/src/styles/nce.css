@@ -1041,7 +1041,7 @@
   flex-shrink: 0;
 }
 
-.nce-syn-chip-sub {
+.nce-syn-chip-subj {
   --syn-fg: var(--sky);
   --syn-bg: var(--sky-soft);
   --syn-line: color-mix(in oklab, var(--sky) 36%, transparent);
@@ -1056,17 +1056,17 @@
   --syn-bg: var(--sage-soft);
   --syn-line: color-mix(in oklab, var(--sage) 36%, transparent);
 }
-.nce-syn-chip-prep {
+.nce-syn-chip-mod {
   --syn-fg: var(--ochre);
   --syn-bg: var(--ochre-soft);
   --syn-line: color-mix(in oklab, var(--ochre) 38%, transparent);
 }
-.nce-syn-chip-conn {
+.nce-syn-chip-comp {
   --syn-fg: var(--plum);
   --syn-bg: color-mix(in oklab, var(--plum) 14%, transparent);
   --syn-line: color-mix(in oklab, var(--plum) 36%, transparent);
 }
-.nce-syn-chip-mod {
+.nce-syn-chip-conj {
   --syn-fg: var(--ink-3);
   --syn-bg: color-mix(in oklab, var(--ink-3) 12%, transparent);
   --syn-line: color-mix(in oklab, var(--ink-3) 34%, transparent);
@@ -1091,7 +1091,7 @@
   transition: opacity 0.16s var(--ease), background-color 0.16s var(--ease);
 }
 
-.nce-syn-sub {
+.nce-syn-subj {
   --syn-fg: var(--sky);
   --syn-bg: color-mix(in oklab, var(--sky-soft) 70%, transparent);
   --syn-border: color-mix(in oklab, var(--sky) 65%, transparent);
@@ -1109,19 +1109,19 @@
   --syn-border: color-mix(in oklab, var(--sage) 68%, transparent);
 }
 
-.nce-syn-prep {
+.nce-syn-mod {
   --syn-fg: var(--ochre);
   --syn-bg: color-mix(in oklab, var(--ochre-soft) 68%, transparent);
   --syn-border: color-mix(in oklab, var(--ochre) 66%, transparent);
 }
 
-.nce-syn-conn {
+.nce-syn-comp {
   --syn-fg: var(--plum);
   --syn-bg: color-mix(in oklab, var(--plum) 12%, transparent);
   --syn-border: color-mix(in oklab, var(--plum) 58%, transparent);
 }
 
-.nce-syn-mod {
+.nce-syn-conj {
   --syn-fg: var(--ink-3);
   --syn-bg: color-mix(in oklab, var(--ink-3) 8%, transparent);
   --syn-border: color-mix(in oklab, var(--ink-3) 44%, transparent);

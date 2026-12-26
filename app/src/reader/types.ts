@@ -165,6 +165,9 @@ export const ROLE_LABELS: Record<RoleId, string> = {
   conj: "连接/话语",
 };
 
+/** 英语图例的显示顺序。 */
+export const EN_ROLES: readonly RoleId[] = ["subj", "pred", "obj", "comp", "mod", "conj"];
+
 export const JP_ROLE_LABELS: Partial<Record<RoleId, string>> = {
   subj: "话题/主语",
   pred: "谓语/结句",

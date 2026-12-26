@@ -37,13 +37,9 @@ import type { Atlas, Entry, LessonLine, LessonUnit, WordRef } from "../atlas/typ
 import { diffSpelling, type ExpectedToken, type TypedToken } from "../lib/diff";
 import { useLessonAudio, type LoopMode } from "../lib/lessonAudio";
 import { VolumeControl } from "../ui/VolumeControl";
-import {
-  analyzeSyntax,
-  SYNTAX_ROLES,
-  type SyntaxRole,
-  type SyntaxRoleMeta,
-} from "../lib/syntax";
 import { ALL_ROLES, toggleRole } from "../lib/syntaxFocus";
+import { roleSpans, useLessonRoles, type SentenceRoles } from "../reader/lessonRoles";
+import { EN_ROLES, ROLE_LABELS, type RoleId } from "../reader/types";
 import { go, href, openWord, type Route } from "../lib/router";
 import { cue } from "../lib/sound";
 import { accepts } from "../lib/spelling";
@@ -138,14 +134,6 @@ function splitVocabHighlight(
   return parts;
 }
 
-const SYNTAX_ROLE_BY_ID: Record<SyntaxRole, SyntaxRoleMeta> = SYNTAX_ROLES.reduce(
-  (acc, item) => {
-    acc[item.role] = item;
-    return acc;
-  },
-  {} as Record<SyntaxRole, SyntaxRoleMeta>,
-);
-
 /** `offset`: where `text` starts inside the lesson sentence (for its sense tags). */
 function renderVocabText(
   text: string,
@@ -183,20 +171,18 @@ function LessonSentenceText({
   text,
   vocabIds,
   highlightVocab,
-  syntaxColor = false,
-  syntaxFocus = ALL_ROLES,
+  roles,
+  syntaxFocus,
 }: {
   text: string;
   vocabIds: Set<string>;
   highlightVocab: boolean;
-  syntaxColor?: boolean;
-  syntaxFocus?: readonly SyntaxRole[];
+  /** 每个字符的成分；未开启着色或分析未就绪时为空。 */
+  roles: SentenceRoles | undefined;
+  syntaxFocus: readonly RoleId[];
 }) {
   const atlas = useAtlas();
-  const spans = useMemo(
-    () => (syntaxColor ? analyzeSyntax(text, atlas) : null),
-    [text, atlas, syntaxColor],
-  );
+  const spans = useMemo(() => (roles ? roleSpans(text, roles) : null), [text, roles]);
 
   if (!spans) {
     return <>{renderVocabText(text, atlas, vocabIds, highlightVocab, 0)}</>;
@@ -215,14 +201,13 @@ function LessonSentenceText({
             </Fragment>
           );
         }
-        const meta = SYNTAX_ROLE_BY_ID[span.role];
         const dimmed = syntaxFocus.length > 0 && !syntaxFocus.includes(span.role);
         return (
           <span
             key={idx}
             className={`nce-syn nce-syn-${span.role}${dimmed ? " is-dim" : ""}`}
             data-role={span.role}
-            title={`${meta.label} · ${meta.en} — ${meta.hint}`}
+            title={ROLE_LABELS[span.role]}
           >
             {renderVocabText(span.text, atlas, vocabIds, highlightVocab, start)}
           </span>
@@ -464,8 +449,9 @@ export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }
   const [showQuestionZh, setShowQuestionZh] = useState(false);
   const [revealedLines, setRevealedLines] = useState<Record<number, boolean>>({});
   const [rateMenuOpen, setRateMenuOpen] = useState(false);
-  const [syntaxFocus, setSyntaxFocus] = useState<readonly SyntaxRole[]>(ALL_ROLES);
-  const syntaxColor = settings.syntaxColor;
+  const [syntaxFocus, setSyntaxFocus] = useState<readonly RoleId[]>(ALL_ROLES);
+  const syntaxColor = settings.syntaxColor && lesson?.lang !== "ja";
+  const lessonRoles = useLessonRoles(lesson?.book, lesson?.lessonId, syntaxColor);
 
   // Full entries cache for fallback grammar notes
   const [vocabEntries, setVocabEntries] = useState<Entry[]>([]);
@@ -511,6 +497,7 @@ export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }
     if (!lesson) return;
     touchLesson(lesson.id);
     setShowQuestionZh(false);
+    setSyntaxFocus(ALL_ROLES);
     setRevealedLines({});
     setDictIdx(0);
     setDictInput("");
@@ -927,13 +914,7 @@ export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }
             )}
           </div>
           <p className="nce-warmup-en" lang="en">
-            <LessonSentenceText
-              text={lesson.questionEn}
-              vocabIds={vocabIdSet}
-              highlightVocab={false}
-              syntaxColor={syntaxColor}
-              syntaxFocus={syntaxFocus}
-            />
+            <InteractiveSentence text={lesson.questionEn} word={NO_HIGHLIGHT} entryId="" />
           </p>
           {showQuestionZh && lesson.questionZh && (
             <p className="nce-warmup-zh">{lesson.questionZh}</p>
@@ -1031,7 +1012,7 @@ export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }
                   if (settings.sfx) void cue("tap");
                 }}
                 aria-pressed={syntaxColor}
-                title="按主语、谓语、宾/表语、介词短语、从句/连词与状语着色"
+                title="按主语、谓语、宾语、表语、状语/修饰与连接词着色"
               >
                 <Palette size={14} />
                 <span>句法着色</span>
@@ -1087,23 +1068,28 @@ export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }
               >
                 全部
               </button>
-              {SYNTAX_ROLES.map((item) => {
-                const active = syntaxFocus.includes(item.role);
+              {EN_ROLES.map((role) => {
+                const active = syntaxFocus.includes(role);
                 return (
                   <button
-                    key={item.role}
+                    key={role}
                     type="button"
-                    className={`nce-syn-chip nce-syn-chip-${item.role} ${active ? "is-active" : ""}`}
-                    onClick={() => setSyntaxFocus(toggleRole(syntaxFocus, item.role, SYNTAX_ROLES.length))}
+                    className={`nce-syn-chip nce-syn-chip-${role} ${active ? "is-active" : ""}`}
+                    onClick={() => setSyntaxFocus(toggleRole(syntaxFocus, role, EN_ROLES.length))}
                     aria-pressed={active}
-                    title={`${item.en} — ${item.hint}（点击聚焦，可多选）`}
                   >
                     <span className="nce-syn-dot" aria-hidden="true" />
-                    <span>{item.label}</span>
+                    <span>{ROLE_LABELS[role]}</span>
                   </button>
                 );
               })}
-              <span className="nce-syn-legend-tip">点击标签只看该成分，可多选</span>
+              <span className="nce-syn-legend-tip" role="status">
+                {lessonRoles?.failed
+                  ? "句子分析读取失败，请检查网络后重新打开本课"
+                  : lessonRoles
+                    ? "可多选；从句按整体着色，逐层拆解见「本句精讲」"
+                    : "正在读取句子分析…"}
+              </span>
             </div>
           )}
 
@@ -1176,7 +1162,7 @@ export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }
                               text={line.en}
                               vocabIds={vocabIdSet}
                               highlightVocab={highlightVocab}
-                              syntaxColor={syntaxColor}
+                              roles={line.sid ? lessonRoles?.bySentence.get(line.sid) : undefined}
                               syntaxFocus={syntaxFocus}
                             />
                           </LineSensesContext.Provider>

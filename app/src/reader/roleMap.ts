@@ -13,6 +13,34 @@ const EXISTENTIAL_BE_RE =
   /^(?:is|are|was|were|'s|isn't|aren't|wasn't|weren't|be|been|will|would|may|might|must|can|could|should|has|have|had|used|seems?|seemed|appears?|appeared)$/i;
 const POST_MOD_LAYER_KIND_RE = /(?:关系从句|定语从句|分词短语|分词修饰|现在分词|过去分词|同位语)/;
 const CLAUSE_CORE_KIND_RE = /(?:主语从句|宾语从句|表语从句|宾语内容从句|名词性内容从句|不定式)/;
+/** 真正主语（It is … that/to …）与主语从句；逻辑主语、主语补足语等只是带有“主语”二字的修饰层。 */
+const REAL_SUBJECT_KIND_RE = /真正主语|真主语|实际主语|外置.*主语|后置.*主语|主语.*后置|主语.*外置|主语从句|主语内容从句|主语疑问内容从句|不定式主语/;
+const NOT_REAL_SUBJECT_KIND_RE = /逻辑主语|补足|共用|省略|目的|there/;
+const isRealSubject = (ly: { kind?: string; depth?: number }) =>
+  (ly.depth || 1) === 1 && REAL_SUBJECT_KIND_RE.test(ly.kind || "") && !NOT_REAL_SUBJECT_KIND_RE.test(ly.kind || "");
+
+/** 固定“动词＋介词”搭配：介词引出的是动作对象，按宾语着色（look for / depend on）。键为介词，值匹配谓语末尾。 */
+const PREP_OBJECT_VERBS: Record<string, RegExp> = {
+  about: /\b(?:(?:talk|think|know)(?:s|ed|ing)?|thought|knew|forg[eo]t(?:s|ten|ting)?)$/i,
+  after: /\b(?:look(?:s|ed|ing)?|r[au]n)$/i,
+  at: /\b(?:(?:look|laugh|peer|scream)(?:s|ed|ing)?|(?:gaz|star|glar)(?:es?|ed|ing))$/i,
+  for: /\b(?:(?:look|ask|wait|search|account|cater|pay)(?:s|ed|ing)?|paid|(?:car|telephon)(?:es?|ed|ing)|fe(?:el|lt))$/i,
+  from: /\b(?:suffer|benefit|recover)(?:s|ed|ing)?$/i,
+  in: /\b(?:(?:persist|result)(?:s|ed|ing)?|(?:speciali[sz]|believ)(?:es?|ed|ing))$/i,
+  into: /\blook(?:s|ed|ing)?$/i,
+  of: /\b(?:(?:think|hear|dream|complain|consist|boast|speak|know)(?:s|ed|ing)?|thought|heard|spoke|beware|run out)$/i,
+  on: /\b(?:(?:depend|insist|comment|embark|draw)(?:s|ed|ing)?|rel(?:y|ies|ied|ying))$/i,
+  over: /\b(?:g[eo]t|presid(?:es?|ed|ing))$/i,
+  to: /\b(?:(?:listen|belong|talk|speak|object|appeal)(?:s|ed|ing)?|spoke|refer(?:s|red|ring)?|look(?:s|ed|ing)? forward|got round)$/i,
+  upon: /\bdepend(?:s|ed|ing)?$/i,
+  with: /\b(?:(?:meet|deal)(?:s|ing)?|met|dealt|vies?|(?:argu|compet)(?:es?|ed|ing)|remonstrated)$/i,
+};
+const PASSIVE_RE = /\b(?:am|is|are|was|were|be|been|being)\s+(?:\w+ly\s+)?\w+(?:ed|en|t|own|eard)$/i;
+export function isPrepObject(predicate: string, complement: string): boolean {
+  const pred = stripNestedChineseParens(predicate).trim();
+  const prep = /^[a-z]+/i.exec(stripNestedChineseParens(complement).trim())?.[0].toLowerCase() ?? "";
+  return Boolean(PREP_OBJECT_VERBS[prep]?.test(pred)) && !PASSIVE_RE.test(pred);
+}
 
 export function buildSentenceRoleMap(fullText: string, sentence: RawSentence): (RoleId | "")[] {
   const roleAt: (RoleId | "")[] = new Array(fullText.length).fill("");
@@ -70,6 +98,7 @@ export function buildSentenceRoleMap(fullText: string, sentence: RawSentence): (
       : { minCursor: startCursor };
     const objRanges = part.object ? findPhraseRanges(fullText, part.object, postPredOpts, "object") : [];
     const compRanges = part.complement ? findPhraseRanges(fullText, part.complement, postPredOpts, "complement") : [];
+    if (part.complement && !part.object && isPrepObject(part.predicate || "", part.complement)) objRanges.push(...compRanges.splice(0));
     const advOpts: MatchOpts = predStart >= 0
       ? { minCursor: startCursor, preferNear: predStart, preferSide: "any" }
       : { minCursor: startCursor };
@@ -79,6 +108,13 @@ export function buildSentenceRoleMap(fullText: string, sentence: RawSentence): (
     const spanEnd = allR.length ? Math.max(...allR.map((r) => r.end)) : 0;
     clauses.push({ subjRanges, predRanges, objRanges, compRanges, advRanges, spanStart, spanEnd, spanLen: spanEnd - spanStart });
     if (!isQuotedClause && predEnd > clauseCur) clauseCur = predEnd;
+  }
+  // 真正主语整段着色，不被其内部的修饰层切碎；主干已另行拆解其内部时保留逐项着色
+  for (const ly of sortedLayers) {
+    if (!isRealSubject(ly)) continue;
+    const ranges = findPhraseRanges(fullText, ly.text, { minCursor: 0 }, "layer");
+    const splitByMain = clauses.some((c) => c.predRanges.some((p) => ranges.some((r) => p.start >= r.start && p.end <= r.end)));
+    if (!splitByMain) paint(ranges, "subj");
   }
   const paintOrder = clauses
     .map((c, idx) => ({ c, idx }))
