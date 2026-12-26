@@ -38,8 +38,8 @@ import { diffSpelling, type ExpectedToken, type TypedToken } from "../lib/diff";
 import { useLessonAudio, type LoopMode } from "../lib/lessonAudio";
 import { VolumeControl } from "../ui/VolumeControl";
 import { ALL_ROLES, toggleRole } from "../lib/syntaxFocus";
-import { roleSpans, useLessonRoles, type SentenceRoles } from "../reader/lessonRoles";
-import { ROLE_ORDER, ROLE_LABELS, type RoleId } from "../reader/types";
+import { roleSpans, useLessonRoles } from "../reader/lessonRoles";
+import { JP_ROLE_LABELS, ROLE_ORDER, ROLE_LABELS, type RoleId, type SentenceRoles } from "../reader/types";
 import { go, href, openWord, type Route } from "../lib/router";
 import { cue } from "../lib/sound";
 import { accepts } from "../lib/spelling";
@@ -169,12 +169,14 @@ function renderVocabText(
 
 function LessonSentenceText({
   text,
+  isJa,
   vocabIds,
   highlightVocab,
   roles,
   syntaxFocus,
 }: {
   text: string;
+  isJa: boolean;
   vocabIds: Set<string>;
   highlightVocab: boolean;
   /** 每个字符的成分；未开启着色或分析未就绪时为空。 */
@@ -183,11 +185,13 @@ function LessonSentenceText({
 }) {
   const atlas = useAtlas();
   const spans = useMemo(() => (roles ? roleSpans(text, roles) : null), [text, roles]);
+  // 点词查义只有英语词库
+  const words = (part: string, start: number) =>
+    isJa ? part : renderVocabText(part, atlas, vocabIds, highlightVocab, start);
 
-  if (!spans) {
-    return <>{renderVocabText(text, atlas, vocabIds, highlightVocab, 0)}</>;
-  }
+  if (!spans) return <>{words(text, 0)}</>;
 
+  const labels = isJa ? JP_ROLE_LABELS : ROLE_LABELS;
   let at = 0;
   return (
     <>
@@ -195,11 +199,7 @@ function LessonSentenceText({
         const start = at;
         at += span.text.length;
         if (!span.role) {
-          return (
-            <Fragment key={idx}>
-              {renderVocabText(span.text, atlas, vocabIds, highlightVocab, start)}
-            </Fragment>
-          );
+          return <Fragment key={idx}>{words(span.text, start)}</Fragment>;
         }
         const dimmed = syntaxFocus.length > 0 && !syntaxFocus.includes(span.role);
         return (
@@ -207,9 +207,9 @@ function LessonSentenceText({
             key={idx}
             className={`nce-syn nce-syn-${span.role}${dimmed ? " is-dim" : ""}`}
             data-role={span.role}
-            title={ROLE_LABELS[span.role]}
+            title={labels[span.role]}
           >
-            {renderVocabText(span.text, atlas, vocabIds, highlightVocab, start)}
+            {words(span.text, start)}
           </span>
         );
       })}
@@ -450,8 +450,8 @@ export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }
   const [revealedLines, setRevealedLines] = useState<Record<number, boolean>>({});
   const [rateMenuOpen, setRateMenuOpen] = useState(false);
   const [syntaxFocus, setSyntaxFocus] = useState<readonly RoleId[]>(ALL_ROLES);
-  const syntaxColor = settings.syntaxColor && lesson?.lang !== "ja";
-  const lessonRoles = useLessonRoles(lesson?.book, lesson?.lessonId, syntaxColor);
+  const { syntaxColor } = settings;
+  const lessonRoles = useLessonRoles(lesson, syntaxColor);
 
   // Full entries cache for fallback grammar notes
   const [vocabEntries, setVocabEntries] = useState<Entry[]>([]);
@@ -1001,7 +1001,6 @@ export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }
             </div>
 
             <div className="nce-read-toggles">
-              {!isJa && (
               <button
                 type="button"
                 className={`nce-toggle-pill ${syntaxColor ? "is-on" : ""}`}
@@ -1017,7 +1016,6 @@ export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }
                 <Palette size={14} />
                 <span>句法着色</span>
               </button>
-              )}
 
               <button
                 type="button"
@@ -1079,7 +1077,7 @@ export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }
                     aria-pressed={active}
                   >
                     <span className="nce-syn-dot" aria-hidden="true" />
-                    <span>{ROLE_LABELS[role]}</span>
+                    <span>{(isJa ? JP_ROLE_LABELS : ROLE_LABELS)[role]}</span>
                   </button>
                 );
               })}
@@ -1154,19 +1152,16 @@ export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }
                   <div className="nce-line-body">
                     {(viewMode === "both" || viewMode === "en" || isRevealed) && (
                       <p className="nce-line-en" lang={textLang}>
-                        {isJa ? (
-                          line.en
-                        ) : (
-                          <LineSensesContext.Provider value={sensesByLine?.[i] ?? null}>
-                            <LessonSentenceText
-                              text={line.en}
-                              vocabIds={vocabIdSet}
-                              highlightVocab={highlightVocab}
-                              roles={line.sid ? lessonRoles?.bySentence.get(line.sid) : undefined}
-                              syntaxFocus={syntaxFocus}
-                            />
-                          </LineSensesContext.Provider>
-                        )}
+                        <LineSensesContext.Provider value={sensesByLine?.[i] ?? null}>
+                          <LessonSentenceText
+                            text={line.en}
+                            isJa={isJa}
+                            vocabIds={vocabIdSet}
+                            highlightVocab={highlightVocab}
+                            roles={line.sid ? lessonRoles?.bySentence.get(line.sid) : undefined}
+                            syntaxFocus={syntaxFocus}
+                          />
+                        </LineSensesContext.Provider>
                         {line.pattern && <span className="chip nce-pattern-chip">句型示范</span>}
                       </p>
                     )}

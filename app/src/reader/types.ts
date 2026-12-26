@@ -156,6 +156,13 @@ export interface LessonBrief {
 /** 角色 ID（不含 CSS 前缀）。 */
 export type RoleId = "subj" | "pred" | "obj" | "comp" | "mod" | "conj";
 
+/** 一句中每个字符的成分。 */
+export interface SentenceRoles {
+  roleAt: readonly (RoleId | "")[];
+  /** 日语每个片段的起点：相邻片段成分相同时也要分开显示。 */
+  starts?: ReadonlySet<number>;
+}
+
 export const ROLE_LABELS: Record<RoleId, string> = {
   subj: "主语",
   pred: "谓语",
