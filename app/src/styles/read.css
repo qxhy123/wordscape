@@ -493,19 +493,10 @@
   .rd-page {
     max-width: 1560px;
   }
-  .rd-text {
-    font-size: 24px;
-  }
-  .rd-text[lang="ja"] {
-    font-size: 22px;
-  }
   .rd-original {
     font-size: 19px;
   }
   .rd-original[lang="ja"] {
     font-size: 18px;
-  }
-  .rd-card {
-    font-size: 15.5px;
   }
 }

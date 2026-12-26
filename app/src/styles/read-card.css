@@ -501,6 +501,15 @@
   }
 }
 
+@media (min-width: 1280px) {
+  .rd-text {
+    font-size: 24px;
+  }
+  .rd-text[lang="ja"] {
+    font-size: 22px;
+  }
+}
+
 @media print {
   .rd-actions,
   .rd-analysis-bar,
