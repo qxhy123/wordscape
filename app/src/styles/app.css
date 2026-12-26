@@ -42,6 +42,7 @@
   --top: 68px;
   --tab: 0px;
   --gutter: 20px;
+  --page-max: 1200px;
   color-scheme: light;
 }
 
@@ -546,7 +547,7 @@ code {
 }
 .page {
   width: 100%;
-  max-width: 1200px;
+  max-width: var(--page-max);
   margin: 0 auto;
   padding: 28px var(--gutter) 64px;
   animation: page-in 0.5s var(--ease) both;
@@ -572,7 +573,7 @@ code {
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 0 max(var(--gutter), calc((100vw - 1200px) / 2 + var(--gutter)));
+  padding: 0 max(var(--gutter), calc((100vw - var(--page-max)) / 2 + var(--gutter)));
   background: color-mix(in oklab, var(--paper) 82%, transparent);
   backdrop-filter: saturate(1.4) blur(16px);
   -webkit-backdrop-filter: saturate(1.4) blur(16px);
@@ -720,7 +721,7 @@ code {
 }
 
 .footer {
-  max-width: 1200px;
+  max-width: var(--page-max);
   width: 100%;
   margin: 0 auto;
   padding: 28px var(--gutter) 36px;
@@ -4678,3 +4679,21 @@ a:hover .mark-needle,
   }
 }
 
+
+/* Wide screens: stretch the page and make body text a touch larger. */
+@media (min-width: 1280px) {
+  :root {
+    --page-max: 1400px;
+  }
+  body {
+    font-size: 15.5px;
+  }
+}
+@media (min-width: 1680px) {
+  :root {
+    --page-max: 1560px;
+  }
+  body {
+    font-size: 16px;
+  }
+}

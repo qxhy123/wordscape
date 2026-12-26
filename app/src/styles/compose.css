@@ -410,3 +410,15 @@
   padding-top: 14px;
   border-top: 1px dashed var(--line-strong);
 }
+
+@media (min-width: 1280px) {
+  .cp-page {
+    max-width: 1140px;
+  }
+}
+
+@media (min-width: 1680px) {
+  .cp-page {
+    max-width: 1240px;
+  }
+}

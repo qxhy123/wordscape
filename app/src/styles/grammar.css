@@ -461,3 +461,15 @@
   margin: 8px 0 0;
 }
 
+
+@media (min-width: 1280px) {
+  .gr-page {
+    max-width: 1320px;
+  }
+}
+
+@media (min-width: 1680px) {
+  .gr-page {
+    max-width: 1480px;
+  }
+}

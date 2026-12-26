@@ -2195,6 +2195,64 @@
   }
 }
 
+/* Wide screens: use the width for larger lesson text */
+@media (min-width: 1280px) {
+  .nce-lesson-page {
+    max-width: 1280px;
+  }
+  .nce-line {
+    padding: 18px 24px;
+    gap: 16px;
+  }
+  .nce-line-en {
+    font-size: 23px;
+  }
+  .nce-line-zh {
+    font-size: 16px;
+  }
+  .nce-line-zh.is-primary {
+    font-size: 18px;
+  }
+  .nce-md {
+    font-size: 16.5px;
+    line-height: 1.8;
+  }
+  .nce-md-h3 {
+    font-size: 19.5px;
+  }
+  .nce-md-h4 {
+    font-size: 17px;
+  }
+  .nce-md-h5,
+  .nce-md-h6 {
+    font-size: 17.5px;
+  }
+  .nce-md-code {
+    font-size: 14.5px;
+  }
+  .nce-md-table {
+    font-size: 15px;
+  }
+  .nce-notes-card {
+    padding: 30px 34px;
+  }
+  .nce-vocab-grid {
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  }
+  .nce-vocab-word {
+    font-size: 21px;
+  }
+  .nce-vocab-zh {
+    font-size: 15px;
+  }
+  .nce-vocab-phon {
+    font-size: 13.5px;
+  }
+  .nce-dock {
+    width: min(1040px, calc(100vw - 24px));
+  }
+}
+
 /* Cross-link banner to the spoken theatre (English shelf) */
 .nce-spoken-banner {
   display: flex;
@@ -2248,5 +2306,32 @@
   .nce-spoken-banner {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+@media (min-width: 1680px) {
+  .nce-lesson-page {
+    max-width: 1440px;
+  }
+  .nce-line-en {
+    font-size: 25px;
+  }
+  .nce-line-zh {
+    font-size: 17px;
+  }
+  .nce-line-zh.is-primary {
+    font-size: 19px;
+  }
+  .nce-md {
+    font-size: 17.5px;
+  }
+  .nce-md-h3 {
+    font-size: 21px;
+  }
+  .nce-md-h4 {
+    font-size: 18px;
+  }
+  .nce-dock {
+    width: min(1160px, calc(100vw - 24px));
   }
 }

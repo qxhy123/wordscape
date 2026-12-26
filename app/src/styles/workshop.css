@@ -43,3 +43,15 @@
 
 /* 牌桌全屏专注：收起言洲顶栏与底部标签栏。 */
 .ws-focus-mode .topbar, .ws-focus-mode .tabbar, .ws-focus-mode .workshop-bar { display: none !important; }
+
+@media (min-width: 1280px) {
+  .workshop-bar {
+    max-width: 1320px;
+  }
+}
+
+@media (min-width: 1680px) {
+  .workshop-bar {
+    max-width: 1440px;
+  }
+}
