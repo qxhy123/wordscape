@@ -2046,6 +2046,43 @@
   background: var(--terra-soft);
   color: var(--terra-ink);
 }
+.nce-loop-wrap {
+  position: relative;
+}
+.nce-loop-menu {
+  min-width: 186px;
+}
+.nce-loop-menu button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: auto;
+  padding: 8px 10px;
+  text-align: left;
+  font: 600 13px/1.25 var(--sans);
+}
+.nce-loop-menu button > svg:first-child {
+  flex: none;
+  color: var(--ink-3);
+}
+.nce-loop-menu button.is-on > svg:first-child {
+  color: var(--terra-ink);
+}
+.nce-loop-menu button > svg:last-child {
+  flex: none;
+  margin-left: auto;
+}
+.nce-loop-opt {
+  display: grid;
+  gap: 2px;
+}
+.nce-loop-opt small {
+  font: 400 11px/1.2 var(--sans);
+  color: var(--ink-3);
+}
+.nce-loop-menu button.is-on .nce-loop-opt small {
+  color: var(--ink-2);
+}
 
 /* ---------- Today Page Curriculum Cards ---------- */
 

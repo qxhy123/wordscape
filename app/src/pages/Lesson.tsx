@@ -72,11 +72,12 @@ type ViewMode = "both" | "en" | "zh";
 const NO_HIGHLIGHT = "\u0000";
 const DOCK_RATES = [0.75, 0.85, 1, 1.25, 1.5] as const;
 
-const LOOP_META: Record<LoopMode, { label: string; next: LoopMode; title: string }> = {
-  off: { label: "顺序", next: "line", title: "当前：顺序播放，点击切换单句循环 (L)" },
-  line: { label: "单句", next: "lesson", title: "当前：单句循环，点击切换全课循环 (L)" },
-  lesson: { label: "全课", next: "off", title: "当前：全课循环，点击切回顺序播放 (L)" },
-};
+const LOOP_LABELS: Record<LoopMode, string> = { off: "顺序", line: "单句", lesson: "全课" };
+const LOOP_OPTIONS: { mode: LoopMode; label: string; hint: string }[] = [
+  { mode: "off", label: "顺序播放", hint: "播完一句接着下一句" },
+  { mode: "line", label: "单句循环", hint: "反复播放当前这一句" },
+  { mode: "lesson", label: "全课循环", hint: "播完最后一句从头再来" },
+];
 
 function formatTime(sec: number): string {
   if (!Number.isFinite(sec) || sec < 0) return "0:00";
@@ -449,6 +450,7 @@ export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }
   const [showQuestionZh, setShowQuestionZh] = useState(false);
   const [revealedLines, setRevealedLines] = useState<Record<number, boolean>>({});
   const [rateMenuOpen, setRateMenuOpen] = useState(false);
+  const [loopMenuOpen, setLoopMenuOpen] = useState(false);
   const [syntaxFocus, setSyntaxFocus] = useState<readonly RoleId[]>(ALL_ROLES);
   const { syntaxColor } = settings;
   const lessonRoles = useLessonRoles(lesson, syntaxColor);
@@ -467,6 +469,7 @@ export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }
 
   const lineElsRef = useRef<Record<number, HTMLDivElement | null>>({});
   const rateMenuRef = useRef<HTMLDivElement | null>(null);
+  const loopMenuRef = useRef<HTMLDivElement | null>(null);
 
   // Audio callbacks
   const lessonIdRef = useRef<string | undefined>(lesson?.id);
@@ -546,15 +549,26 @@ export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }
     };
   }, [atlas, lesson, tab]);
 
-  // Close speed menu on outside click
+  // Close dock menus on outside click or Escape
   useEffect(() => {
-    if (!rateMenuOpen) return;
+    if (!rateMenuOpen && !loopMenuOpen) return;
     const onDown = (e: PointerEvent) => {
-      if (!rateMenuRef.current?.contains(e.target as Node)) setRateMenuOpen(false);
+      if (rateMenuOpen && !rateMenuRef.current?.contains(e.target as Node)) setRateMenuOpen(false);
+      if (loopMenuOpen && !loopMenuRef.current?.contains(e.target as Node)) setLoopMenuOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setRateMenuOpen(false);
+        setLoopMenuOpen(false);
+      }
     };
     document.addEventListener("pointerdown", onDown);
-    return () => document.removeEventListener("pointerdown", onDown);
-  }, [rateMenuOpen]);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [rateMenuOpen, loopMenuOpen]);
 
   // Keyboard shortcuts when not typing in an input
   useEffect(() => {
@@ -798,7 +812,6 @@ export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }
 
   const totalDuration = audio.duration > 0 ? audio.duration : lesson.duration;
   const progressPct = totalDuration > 0 ? Math.min(100, (audio.currentTime / totalDuration) * 100) : 0;
-  const loopInfo = LOOP_META[audio.loopMode];
 
   return (
     <div className="page nce-lesson-page">
@@ -1796,20 +1809,46 @@ export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }
               )}
             </div>
 
-            <button
-              type="button"
-              className={`nce-dock-pill ${audio.loopMode !== "off" ? "is-on" : ""}`}
-              onClick={() => audio.setLoopMode(loopInfo.next)}
-              title={loopInfo.title}
-              aria-label={loopInfo.title}
-            >
-              {audio.loopMode === "line" ? (
-                <Repeat1 size={15} />
-              ) : (
-                <Repeat size={15} />
+            <div className="nce-loop-wrap" ref={loopMenuRef}>
+              <button
+                type="button"
+                className={`nce-dock-pill ${audio.loopMode !== "off" ? "is-on" : ""}`}
+                onClick={() => setLoopMenuOpen((v) => !v)}
+                aria-expanded={loopMenuOpen}
+                aria-haspopup="menu"
+                title={`播放模式：${LOOP_LABELS[audio.loopMode]}（点击选择）`}
+              >
+                {audio.loopMode === "line" ? <Repeat1 size={15} /> : <Repeat size={15} />}
+                <span className="nce-dock-pill-label">{LOOP_LABELS[audio.loopMode]}</span>
+              </button>
+              {loopMenuOpen && (
+                <div className="nce-rate-menu nce-loop-menu" role="menu" aria-label="播放模式">
+                  {LOOP_OPTIONS.map((opt) => {
+                    const on = audio.loopMode === opt.mode;
+                    return (
+                      <button
+                        key={opt.mode}
+                        type="button"
+                        role="menuitemradio"
+                        aria-checked={on}
+                        className={on ? "is-on" : ""}
+                        onClick={() => {
+                          audio.setLoopMode(opt.mode);
+                          setLoopMenuOpen(false);
+                        }}
+                      >
+                        {opt.mode === "line" ? <Repeat1 size={14} /> : opt.mode === "lesson" ? <Repeat size={14} /> : <ArrowRight size={14} />}
+                        <span className="nce-loop-opt">
+                          <span>{opt.label}</span>
+                          <small>{opt.hint}</small>
+                        </span>
+                        {on && <Check size={14} />}
+                      </button>
+                    );
+                  })}
+                </div>
               )}
-              <span className="nce-dock-pill-label">{loopInfo.label}</span>
-            </button>
+            </div>
 
             <button
               type="button"
