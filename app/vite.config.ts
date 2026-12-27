@@ -21,6 +21,9 @@ function siteRoot(): Plugin {
 
 export default defineConfig({
   base: process.env.NCE_BASE || "/",
+  define: {
+    __DATA_VER__: JSON.stringify(Date.now().toString(36)),
+  },
   plugins: [react(), siteRoot()],
   server: { port: 5189, strictPort: true },
   preview: { port: 5189, strictPort: true },

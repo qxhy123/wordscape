@@ -1,3 +1,6 @@
+declare const __DATA_VER__: string | undefined;
+export const DATA_VER = typeof __DATA_VER__ === "string" ? __DATA_VER__ : "";
+
 export const APP_NAME = "言洲";
 export const APP_EN = "Wordscape";
 export const APP_TAGLINE = "一词一画，一课一程 · 新概念英语四册 × 标准日本语六册";
@@ -72,7 +75,8 @@ export function getLessonDataBase(): string {
 
 /** 私有课程数据（scripts/build-app-course.mjs 生成，资源源上的 app/public/data/private/）。 */
 export function privateDataUrl(rel: string): string {
-  return `${getLessonDataBase()}/private/${rel.replace(/^\/+/, "")}`;
+  const url = `${getLessonDataBase()}/private/${rel.replace(/^\/+/, "")}`;
+  return DATA_VER ? `${url}?v=${DATA_VER}` : url;
 }
 
 /** 逐句录音：line.audio 相对站点根目录。 */

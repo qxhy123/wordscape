@@ -1,4 +1,4 @@
-import { APP_EN, APP_NAME, ATLAS_MEDIA_BASE, contentUrl, DATA_BASE, getLessonDataBase } from "../config";
+import { APP_EN, APP_NAME, ATLAS_MEDIA_BASE, contentUrl, DATA_BASE, DATA_VER, getLessonDataBase } from "../config";
 import type {
   Atlas,
   BookId,
@@ -130,7 +130,8 @@ export async function loadAtlas(): Promise<Atlas> {
     cachedLessonBase = base;
     let p = bookLessonPending.get(book);
     if (!p) {
-      p = fetch(`${base}/lessons/b${book}.json`)
+      const q = DATA_VER ? `?v=${DATA_VER}` : "";
+      p = fetch(`${base}/lessons/b${book}.json${q}`)
         .then(async (r) => {
           const ct = r.headers.get("content-type") || "";
           if (!r.ok || ct.includes("text/html")) {

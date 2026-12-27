@@ -24,7 +24,7 @@ echo "==> 文本 $(wc -l < "$TEXT") 个，媒体 $(wc -l < "$MEDIA") 个 → $R2
 # 文本会随课文修订而变：短缓存；录音按内容哈希命名：长缓存。
 # 文件多而小（7 万余个），瓶颈是单文件往返，用高并发；重跑时 --fast-list 一次列出远端并跳过已上传的文件。
 rclone copy . "$R2_TARGET/$PREFIX" --files-from "$TEXT" --transfers=96 --checkers=96 --fast-list \
-  --header-upload "Cache-Control: public, max-age=3600" --progress
+  --header-upload "Cache-Control: public, max-age=60, must-revalidate" --progress
 rclone copy . "$R2_TARGET/$PREFIX" --files-from "$MEDIA" --transfers=96 --checkers=96 --fast-list \
   --header-upload "Cache-Control: public, max-age=31536000" --progress
 echo "完成。资源源地址：<R2 公共域名>/$PREFIX"
