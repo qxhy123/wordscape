@@ -17,6 +17,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const PRIVATE = [
   /^(?!(japanese\/)?vocab\/)(.*\/)?lessons\/(?!catalog\.js$)/,
   /(^|\/)(workshops|exercises)\//,
+  /^modern\//,
   /(^|\/)videos\/(?!index\.js$)/,
   /(^|\/)(natural-)?audio-index\.js$/,
   /^(?!vocab\/|spoken\/)(.*\/)?source\//,

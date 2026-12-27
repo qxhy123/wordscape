@@ -1,0 +1,1919 @@
+{
+  "b1-01": {
+    "book": 1,
+    "lessonId": "L01",
+    "tier": "T2",
+    "modernTitle": "Excuse me!",
+    "changeCount": 3,
+    "focus": [
+      "礼貌口语",
+      "日常物品"
+    ]
+  },
+  "b1-03": {
+    "book": 1,
+    "lessonId": "L05",
+    "tier": "T2",
+    "modernTitle": "Nice to meet you.",
+    "changeCount": 2,
+    "focus": [
+      "礼貌称呼",
+      "过时品牌",
+      "自然口语"
+    ]
+  },
+  "b1-04": {
+    "book": 1,
+    "lessonId": "L07",
+    "tier": "T1",
+    "modernTitle": "Are you a teacher?",
+    "changeCount": 8,
+    "focus": [
+      "过时职业",
+      "性别中性",
+      "自然口语"
+    ]
+  },
+  "b1-51": {
+    "book": 1,
+    "lessonId": "L101",
+    "tier": "T1",
+    "modernTitle": "A text from Jimmy",
+    "changeCount": 5,
+    "focus": [
+      "现代通讯",
+      "过时机构",
+      "自然口语"
+    ]
+  },
+  "b1-52": {
+    "book": 1,
+    "lessonId": "L103",
+    "tier": "T2",
+    "modernTitle": "The French test",
+    "changeCount": 4,
+    "focus": [
+      "校园表达",
+      "自然口语",
+      "日常表达"
+    ]
+  },
+  "b1-54": {
+    "book": 1,
+    "lessonId": "L107",
+    "tier": "T2",
+    "modernTitle": "It's too small.",
+    "changeCount": 5,
+    "focus": [
+      "正式称呼",
+      "性别中性",
+      "自然口语"
+    ]
+  },
+  "b1-55": {
+    "book": 1,
+    "lessonId": "L109",
+    "tier": "T2",
+    "modernTitle": "A good idea",
+    "changeCount": 5,
+    "focus": [
+      "生活习惯",
+      "自然口语",
+      "情态动词"
+    ]
+  },
+  "b1-57": {
+    "book": 1,
+    "lessonId": "L113",
+    "tier": "T1",
+    "modernTitle": "Exact change",
+    "changeCount": 5,
+    "focus": [
+      "现代交通",
+      "现代支付",
+      "尊重称谓"
+    ]
+  },
+  "b1-58": {
+    "book": 1,
+    "lessonId": "L115",
+    "tier": "T2",
+    "modernTitle": "Knock, knock!",
+    "changeCount": 4,
+    "focus": [
+      "自然口语",
+      "复合不定代词",
+      "日常表达"
+    ]
+  },
+  "b1-59": {
+    "book": 1,
+    "lessonId": "L117",
+    "tier": "T2",
+    "modernTitle": "Tommy's breakfast",
+    "changeCount": 5,
+    "focus": [
+      "性别中性",
+      "自然口语",
+      "日常表达"
+    ]
+  },
+  "b1-61": {
+    "book": 1,
+    "lessonId": "L121",
+    "tier": "T2",
+    "modernTitle": "The man in a hat",
+    "changeCount": 6,
+    "focus": [
+      "正式称呼",
+      "定语从句",
+      "自然口语"
+    ]
+  },
+  "b1-62": {
+    "book": 1,
+    "lessonId": "L123",
+    "tier": "T2",
+    "modernTitle": "A trip to Australia",
+    "changeCount": 5,
+    "focus": [
+      "日常表达",
+      "拼写更新",
+      "出行场景"
+    ]
+  },
+  "b1-63": {
+    "book": 1,
+    "lessonId": "L125",
+    "tier": "T2",
+    "modernTitle": "Tea for two",
+    "changeCount": 5,
+    "focus": [
+      "自然口语",
+      "情态动词",
+      "日常表达"
+    ]
+  },
+  "b1-64": {
+    "book": 1,
+    "lessonId": "L127",
+    "tier": "T2",
+    "modernTitle": "A famous actor",
+    "changeCount": 5,
+    "focus": [
+      "性别中性",
+      "自然口语",
+      "日常表达"
+    ]
+  },
+  "b1-65": {
+    "book": 1,
+    "lessonId": "L129",
+    "tier": "T2",
+    "modernTitle": "Seventy miles an hour",
+    "changeCount": 5,
+    "focus": [
+      "性别中性",
+      "自然口语",
+      "日常表达"
+    ]
+  },
+  "b1-66": {
+    "book": 1,
+    "lessonId": "L131",
+    "tier": "T2",
+    "modernTitle": "Don't be so sure!",
+    "changeCount": 4,
+    "focus": [
+      "旅行表达",
+      "观影场景",
+      "自然口语"
+    ]
+  },
+  "b1-67": {
+    "book": 1,
+    "lessonId": "L133",
+    "tier": "T1",
+    "modernTitle": "Breaking news!",
+    "changeCount": 6,
+    "focus": [
+      "现代媒体",
+      "过时地名",
+      "现代服饰"
+    ]
+  },
+  "b1-68": {
+    "book": 1,
+    "lessonId": "L135",
+    "tier": "T2",
+    "modernTitle": "The latest news",
+    "changeCount": 5,
+    "focus": [
+      "媒体报道",
+      "自然口语",
+      "日常表达"
+    ]
+  },
+  "b1-70": {
+    "book": 1,
+    "lessonId": "L139",
+    "tier": "T2",
+    "modernTitle": "Is that you, John?",
+    "changeCount": 3,
+    "focus": [
+      "电话场景",
+      "过时职业",
+      "自然口语"
+    ]
+  },
+  "b1-71": {
+    "book": 1,
+    "lessonId": "L141",
+    "tier": "T1",
+    "modernTitle": "Sally's first train ride",
+    "changeCount": 6,
+    "focus": [
+      "现代词汇",
+      "性别称谓",
+      "自然口语"
+    ]
+  },
+  "b1-08": {
+    "book": 1,
+    "lessonId": "L15",
+    "tier": "T1",
+    "modernTitle": "Your passports, please.",
+    "changeCount": 5,
+    "focus": [
+      "性别称谓",
+      "过时职业",
+      "自然口语"
+    ]
+  },
+  "b1-09": {
+    "book": 1,
+    "lessonId": "L17",
+    "tier": "T2",
+    "modernTitle": "Nice to meet you!",
+    "changeCount": 5,
+    "focus": [
+      "过时职业",
+      "正式寒暄",
+      "自然口语"
+    ]
+  },
+  "b1-10": {
+    "book": 1,
+    "lessonId": "L19",
+    "tier": "T2",
+    "modernTitle": "Tired and thirsty",
+    "changeCount": 4,
+    "focus": [
+      "日常表达",
+      "性别中性",
+      "礼貌口语"
+    ]
+  },
+  "b1-14": {
+    "book": 1,
+    "lessonId": "L27",
+    "tier": "T1",
+    "modernTitle": "Emma's living room",
+    "changeCount": 6,
+    "focus": [
+      "现代家居",
+      "性别称谓",
+      "健康意识"
+    ]
+  },
+  "b1-16": {
+    "book": 1,
+    "lessonId": "L31",
+    "tier": "T2",
+    "modernTitle": "Where's Sally?",
+    "changeCount": 6,
+    "focus": [
+      "正式寒暄",
+      "日常表达",
+      "办公场景"
+    ]
+  },
+  "b1-17": {
+    "book": 1,
+    "lessonId": "L33",
+    "tier": "T2",
+    "modernTitle": "A nice day",
+    "changeCount": 4,
+    "focus": [
+      "日常表达",
+      "拼写更新",
+      "自然口语"
+    ]
+  },
+  "b1-19": {
+    "book": 1,
+    "lessonId": "L37",
+    "tier": "T2",
+    "modernTitle": "Building a bookshelf",
+    "changeCount": 4,
+    "focus": [
+      "居家物品",
+      "拼写更新",
+      "自然口语"
+    ]
+  },
+  "b1-20": {
+    "book": 1,
+    "lessonId": "L39",
+    "tier": "T2",
+    "modernTitle": "Don't drop it!",
+    "changeCount": 3,
+    "focus": [
+      "自然口语",
+      "日常表达"
+    ]
+  },
+  "b1-21": {
+    "book": 1,
+    "lessonId": "L41",
+    "tier": "T2",
+    "modernTitle": "Penny's bag",
+    "changeCount": 3,
+    "focus": [
+      "生活物品",
+      "计量单位",
+      "自然口语"
+    ]
+  },
+  "b1-22": {
+    "book": 1,
+    "lessonId": "L43",
+    "tier": "T2",
+    "modernTitle": "Hurry up!",
+    "changeCount": 4,
+    "focus": [
+      "居家场景",
+      "自然口语"
+    ]
+  },
+  "b1-23": {
+    "book": 1,
+    "lessonId": "L45",
+    "tier": "T2",
+    "modernTitle": "The boss's note",
+    "changeCount": 5,
+    "focus": [
+      "正式称呼",
+      "办公场景",
+      "自然口语"
+    ]
+  },
+  "b1-25": {
+    "book": 1,
+    "lessonId": "L49",
+    "tier": "T2",
+    "modernTitle": "At the butcher counter",
+    "changeCount": 4,
+    "focus": [
+      "购物场景",
+      "计量单位",
+      "礼貌口语"
+    ]
+  },
+  "b1-26": {
+    "book": 1,
+    "lessonId": "L51",
+    "tier": "T2",
+    "modernTitle": "Nice weather",
+    "changeCount": 4,
+    "focus": [
+      "地名更新",
+      "日常表达",
+      "自然口语"
+    ]
+  },
+  "b1-30": {
+    "book": 1,
+    "lessonId": "L59",
+    "tier": "T2",
+    "modernTitle": "Anything else?",
+    "changeCount": 5,
+    "focus": [
+      "购物场景",
+      "礼貌口语",
+      "日常物品"
+    ]
+  },
+  "b1-32": {
+    "book": 1,
+    "lessonId": "L63",
+    "tier": "T2",
+    "modernTitle": "Thank you, doctor.",
+    "changeCount": 4,
+    "focus": [
+      "医疗场景",
+      "日常表达",
+      "自然口语"
+    ]
+  },
+  "b1-34": {
+    "book": 1,
+    "lessonId": "L67",
+    "tier": "T1",
+    "modernTitle": "The weekend",
+    "changeCount": 5,
+    "focus": [
+      "现代购物",
+      "性别称谓",
+      "自然口语"
+    ]
+  },
+  "b1-35": {
+    "book": 1,
+    "lessonId": "L69",
+    "tier": "T1",
+    "modernTitle": "The car race",
+    "changeCount": 5,
+    "focus": [
+      "年代更新",
+      "现代词汇",
+      "自然口语"
+    ]
+  },
+  "b1-38": {
+    "book": 1,
+    "lessonId": "L75",
+    "tier": "T1",
+    "modernTitle": "Uncomfortable shoes",
+    "changeCount": 5,
+    "focus": [
+      "性别中性",
+      "现代词汇",
+      "自然口语"
+    ]
+  },
+  "b1-40": {
+    "book": 1,
+    "lessonId": "L79",
+    "tier": "T1",
+    "modernTitle": "Carol's shopping list",
+    "changeCount": 6,
+    "focus": [
+      "现代购物",
+      "现代支付",
+      "自然口语"
+    ]
+  },
+  "b1-43": {
+    "book": 1,
+    "lessonId": "L85",
+    "tier": "T2",
+    "modernTitle": "Paris in the spring",
+    "changeCount": 4,
+    "focus": [
+      "观影场景",
+      "自然口语",
+      "日常表达"
+    ]
+  },
+  "b1-44": {
+    "book": 1,
+    "lessonId": "L87",
+    "tier": "T2",
+    "modernTitle": "A car crash",
+    "changeCount": 4,
+    "focus": [
+      "正式称呼",
+      "日常表达",
+      "自然口语"
+    ]
+  },
+  "b1-45": {
+    "book": 1,
+    "lessonId": "L89",
+    "tier": "T1",
+    "modernTitle": "For sale",
+    "changeCount": 5,
+    "focus": [
+      "现代物价",
+      "年代更新",
+      "性别中性"
+    ]
+  },
+  "b1-49": {
+    "book": 1,
+    "lessonId": "L97",
+    "tier": "T2",
+    "modernTitle": "A small blue case",
+    "changeCount": 5,
+    "focus": [
+      "正式称呼",
+      "货币与物品",
+      "自然口语"
+    ]
+  },
+  "b2-02": {
+    "book": 2,
+    "lessonId": "L02",
+    "tier": "T2",
+    "modernTitle": "Breakfast or lunch?",
+    "changeCount": 5,
+    "focus": [
+      "时态对比",
+      "老派感叹词",
+      "日常对话"
+    ]
+  },
+  "b2-05": {
+    "book": 2,
+    "lessonId": "L05",
+    "tier": "T2",
+    "modernTitle": "No wrong numbers",
+    "changeCount": 4,
+    "focus": [
+      "时态对比",
+      "英式旧词",
+      "幽默设定"
+    ]
+  },
+  "b2-06": {
+    "book": 2,
+    "lessonId": "L06",
+    "tier": "T2",
+    "modernTitle": "Percy Buttons",
+    "changeCount": 5,
+    "focus": [
+      "冠词与叙事",
+      "称谓更新",
+      "社区用词"
+    ]
+  },
+  "b2-07": {
+    "book": 2,
+    "lessonId": "L07",
+    "tier": "T2",
+    "modernTitle": "Too late",
+    "changeCount": 5,
+    "focus": [
+      "过去进行时",
+      "机场术语",
+      "悬疑叙事"
+    ]
+  },
+  "b2-10": {
+    "book": 2,
+    "lessonId": "L10",
+    "tier": "T2",
+    "modernTitle": "Not for jazz",
+    "changeCount": 4,
+    "focus": [
+      "被动语态",
+      "句式流畅",
+      "日常叙述"
+    ]
+  },
+  "b2-16": {
+    "book": 2,
+    "lessonId": "L16",
+    "tier": "T2",
+    "modernTitle": "A polite request",
+    "changeCount": 5,
+    "focus": [
+      "条件句自然化",
+      "交通场景",
+      "当代英式/通用口语"
+    ]
+  },
+  "b2-17": {
+    "book": 2,
+    "lessonId": "L17",
+    "tier": "T2",
+    "modernTitle": "Always young",
+    "changeCount": 5,
+    "focus": [
+      "情态动词",
+      "服饰与称呼",
+      "人物语气"
+    ]
+  },
+  "b2-19": {
+    "book": 2,
+    "lessonId": "L19",
+    "tier": "T2",
+    "modernTitle": "Sold out",
+    "changeCount": 5,
+    "focus": [
+      "情态动词",
+      "剧院购票",
+      "口语自然化"
+    ]
+  },
+  "b2-21": {
+    "book": 2,
+    "lessonId": "L21",
+    "tier": "T2",
+    "modernTitle": "Mad or not?",
+    "changeCount": 4,
+    "focus": [
+      "被动语态",
+      "情态推测",
+      "词汇更新"
+    ]
+  },
+  "b2-22": {
+    "book": 2,
+    "lessonId": "L22",
+    "tier": "T2",
+    "modernTitle": "A glass envelope",
+    "changeCount": 4,
+    "focus": [
+      "漂流瓶故事",
+      "动词搭配",
+      "时代语境"
+    ]
+  },
+  "b2-24": {
+    "book": 2,
+    "lessonId": "L24",
+    "tier": "T1",
+    "modernTitle": "It could be worse",
+    "changeCount": 6,
+    "focus": [
+      "叙述自然化",
+      "礼貌措辞",
+      "故事节奏"
+    ]
+  },
+  "b2-25": {
+    "book": 2,
+    "lessonId": "L25",
+    "tier": "T2",
+    "modernTitle": "Do the English speak English?",
+    "changeCount": 4,
+    "focus": [
+      "并列连词",
+      "车站场景",
+      "称谓与表达"
+    ]
+  },
+  "b2-29": {
+    "book": 2,
+    "lessonId": "L29",
+    "tier": "T2",
+    "modernTitle": "Taxi!",
+    "changeCount": 5,
+    "focus": [
+      "时态对比",
+      "英式词汇",
+      "故事节奏"
+    ]
+  },
+  "b2-32": {
+    "book": 2,
+    "lessonId": "L32",
+    "tier": "T2",
+    "modernTitle": "Shopping made easy",
+    "changeCount": 5,
+    "focus": [
+      "比较级语法",
+      "零售场景",
+      "当代词汇"
+    ]
+  },
+  "b2-34": {
+    "book": 2,
+    "lessonId": "L34",
+    "tier": "T2",
+    "modernTitle": "Quick work",
+    "changeCount": 4,
+    "focus": [
+      "被动语态",
+      "警务与物流",
+      "幽默反差"
+    ]
+  },
+  "b2-35": {
+    "book": 2,
+    "lessonId": "L35",
+    "tier": "T2",
+    "modernTitle": "Stop thief!",
+    "changeCount": 5,
+    "focus": [
+      "used to 与结果从句",
+      "新闻叙事",
+      "动词升级"
+    ]
+  },
+  "b2-36": {
+    "book": 2,
+    "lessonId": "L36",
+    "tier": "T2",
+    "modernTitle": "Across the Channel",
+    "changeCount": 4,
+    "focus": [
+      "将来进行时",
+      "新闻叙述",
+      "动词更新"
+    ]
+  },
+  "b2-40": {
+    "book": 2,
+    "lessonId": "L40",
+    "tier": "T2",
+    "modernTitle": "Food and talk",
+    "changeCount": 6,
+    "focus": [
+      "将来进行时",
+      "晚宴对话",
+      "口语自然化"
+    ]
+  },
+  "b2-41": {
+    "book": 2,
+    "lessonId": "L41",
+    "tier": "T2",
+    "modernTitle": "Do you call that a hat?",
+    "changeCount": 6,
+    "focus": [
+      "情态动词",
+      "夫妻对话",
+      "拼写与用词更新"
+    ]
+  },
+  "b2-45": {
+    "book": 2,
+    "lessonId": "L45",
+    "tier": "T1",
+    "modernTitle": "A clear conscience",
+    "changeCount": 5,
+    "focus": [
+      "被动语态",
+      "时代细节微调",
+      "叙事口语化"
+    ]
+  },
+  "b2-47": {
+    "book": 2,
+    "lessonId": "L47",
+    "tier": "T2",
+    "modernTitle": "A thirsty ghost",
+    "changeCount": 4,
+    "focus": [
+      "情态推测",
+      "过去完成时",
+      "英式旧词"
+    ]
+  },
+  "b2-48": {
+    "book": 2,
+    "lessonId": "L48",
+    "tier": "T2",
+    "modernTitle": "Did you want to tell me something?",
+    "changeCount": 4,
+    "focus": [
+      "间接引语",
+      "笑点保留",
+      "生活细节"
+    ]
+  },
+  "b2-50": {
+    "book": 2,
+    "lessonId": "L50",
+    "tier": "T2",
+    "modernTitle": "Taken for a ride",
+    "changeCount": 5,
+    "focus": [
+      "交通场景",
+      "公交词汇",
+      "幽默对话"
+    ]
+  },
+  "b2-51": {
+    "book": 2,
+    "lessonId": "L51",
+    "tier": "T2",
+    "modernTitle": "Reward for virtue",
+    "changeCount": 5,
+    "focus": [
+      "减肥生活",
+      "温和称谓",
+      "口语自然化"
+    ]
+  },
+  "b2-54": {
+    "book": 2,
+    "lessonId": "L54",
+    "tier": "T2",
+    "modernTitle": "Sticky fingers",
+    "changeCount": 5,
+    "focus": [
+      "倒装句型",
+      "电话场景",
+      "喜剧节奏"
+    ]
+  },
+  "b2-58": {
+    "book": 2,
+    "lessonId": "L58",
+    "tier": "T2",
+    "modernTitle": "A blessing in disguise?",
+    "changeCount": 5,
+    "focus": [
+      "被动语态",
+      "反讽幽默",
+      "时代语境"
+    ]
+  },
+  "b2-64": {
+    "book": 2,
+    "lessonId": "L64",
+    "tier": "T2",
+    "modernTitle": "The Channel Tunnel",
+    "changeCount": 5,
+    "focus": [
+      "虚拟语气",
+      "科普叙述",
+      "词汇更新"
+    ]
+  },
+  "b2-65": {
+    "book": 2,
+    "lessonId": "L65",
+    "tier": "T1",
+    "modernTitle": "Jumbo vs. the police",
+    "changeCount": 6,
+    "focus": [
+      "情态动词",
+      "性别中性称谓",
+      "英式老词更新"
+    ]
+  },
+  "b2-67": {
+    "book": 2,
+    "lessonId": "L67",
+    "tier": "T1",
+    "modernTitle": "Volcanoes",
+    "changeCount": 6,
+    "focus": [
+      "be able to / manage to",
+      "性别中性表达",
+      "科普语体"
+    ]
+  },
+  "b2-70": {
+    "book": 2,
+    "lessonId": "L70",
+    "tier": "T2",
+    "modernTitle": "Red for danger",
+    "changeCount": 5,
+    "focus": [
+      "过去完成时",
+      "现场叙事",
+      "书面转现代"
+    ]
+  },
+  "b2-71": {
+    "book": 2,
+    "lessonId": "L71",
+    "tier": "T2",
+    "modernTitle": "A famous clock",
+    "changeCount": 5,
+    "focus": [
+      "虚拟语气",
+      "被动语态",
+      "新闻科普"
+    ]
+  },
+  "b2-72": {
+    "book": 2,
+    "lessonId": "L72",
+    "tier": "T2",
+    "modernTitle": "A car called Bluebird",
+    "changeCount": 5,
+    "focus": [
+      "历史叙事",
+      "汽车术语",
+      "书面转新闻体"
+    ]
+  },
+  "b2-73": {
+    "book": 2,
+    "lessonId": "L73",
+    "tier": "T1",
+    "modernTitle": "The record-holder",
+    "changeCount": 7,
+    "focus": [
+      "英式老词更新",
+      "定语从句",
+      "叙事流畅度"
+    ]
+  },
+  "b2-74": {
+    "book": 2,
+    "lessonId": "L74",
+    "tier": "T2",
+    "modernTitle": "Out of the limelight",
+    "changeCount": 5,
+    "focus": [
+      "反转对话",
+      "旧派用词",
+      "口语收缩"
+    ]
+  },
+  "b2-76": {
+    "book": 2,
+    "lessonId": "L76",
+    "tier": "T1",
+    "modernTitle": "April Fools' Day",
+    "changeCount": 6,
+    "focus": [
+      "新闻播报语体",
+      "现在完成进行时",
+      "老派表达"
+    ]
+  },
+  "b2-79": {
+    "book": 2,
+    "lessonId": "L79",
+    "tier": "T2",
+    "modernTitle": "By air",
+    "changeCount": 5,
+    "focus": [
+      "used to对比",
+      "航空语境",
+      "词汇更新"
+    ]
+  },
+  "b2-81": {
+    "book": 2,
+    "lessonId": "L81",
+    "tier": "T1",
+    "modernTitle": "Escape",
+    "changeCount": 6,
+    "focus": [
+      "动作叙事",
+      "分词状语",
+      "老派表达"
+    ]
+  },
+  "b2-82": {
+    "book": 2,
+    "lessonId": "L82",
+    "tier": "T2",
+    "modernTitle": "Monster or fish?",
+    "changeCount": 5,
+    "focus": [
+      "科普报道",
+      "被动语态",
+      "中性用词"
+    ]
+  },
+  "b2-83": {
+    "book": 2,
+    "lessonId": "L83",
+    "tier": "T2",
+    "modernTitle": "After the elections",
+    "changeCount": 5,
+    "focus": [
+      "间接引语",
+      "冷幽默",
+      "语域更新"
+    ]
+  },
+  "b2-85": {
+    "book": 2,
+    "lessonId": "L85",
+    "tier": "T2",
+    "modernTitle": "Never too old to learn",
+    "changeCount": 5,
+    "focus": [
+      "将来完成时",
+      "书信语境",
+      "语域更新"
+    ]
+  },
+  "b2-89": {
+    "book": 2,
+    "lessonId": "L89",
+    "tier": "T1",
+    "modernTitle": "A slip of the tongue",
+    "changeCount": 6,
+    "focus": [
+      "情态动词完成式",
+      "幽默口误",
+      "老派表达"
+    ]
+  },
+  "b2-90": {
+    "book": 2,
+    "lessonId": "L90",
+    "tier": "T2",
+    "modernTitle": "What's for supper?",
+    "changeCount": 5,
+    "focus": [
+      "科普叙述",
+      "习惯表达",
+      "生动节奏"
+    ]
+  },
+  "b2-92": {
+    "book": 2,
+    "lessonId": "L92",
+    "tier": "T2",
+    "modernTitle": "Asking for trouble",
+    "changeCount": 5,
+    "focus": [
+      "动名词结构",
+      "警察对话",
+      "口语幽默"
+    ]
+  },
+  "b2-93": {
+    "book": 2,
+    "lessonId": "L93",
+    "tier": "T2",
+    "modernTitle": "A noble gift",
+    "changeCount": 5,
+    "focus": [
+      "被动语态",
+      "历史科普",
+      "动词更新"
+    ]
+  },
+  "b2-95": {
+    "book": 2,
+    "lessonId": "L95",
+    "tier": "T1",
+    "modernTitle": "Just another day at the embassy",
+    "changeCount": 6,
+    "focus": [
+      "对话口语化",
+      "英式老派表达",
+      "虚拟条件句"
+    ]
+  },
+  "b2-96": {
+    "book": 2,
+    "lessonId": "L96",
+    "tier": "T2",
+    "modernTitle": "The dead return",
+    "changeCount": 4,
+    "focus": [
+      "被动语态",
+      "文化描写",
+      "语域润色"
+    ]
+  },
+  "b3-02": {
+    "book": 3,
+    "lessonId": "L02",
+    "tier": "T2",
+    "modernTitle": "Thirteen equals one",
+    "changeCount": 4,
+    "focus": [
+      "英式日常词汇",
+      "自然对话语气",
+      "时态对比结构"
+    ]
+  },
+  "b3-03": {
+    "book": 3,
+    "lessonId": "L03",
+    "tier": "T2",
+    "modernTitle": "An unknown goddess",
+    "changeCount": 4,
+    "focus": [
+      "科普文风现代化",
+      "纪年与拼写更新",
+      "句式利落化"
+    ]
+  },
+  "b3-04": {
+    "book": 3,
+    "lessonId": "L04",
+    "tier": "T2",
+    "modernTitle": "The double life of Alfred Bloggs",
+    "changeCount": 5,
+    "focus": [
+      "过时职业称呼",
+      "英式机构用语",
+      "幽默反讽语气"
+    ]
+  },
+  "b3-05": {
+    "book": 3,
+    "lessonId": "L05",
+    "tier": "T2",
+    "modernTitle": "The facts",
+    "changeCount": 4,
+    "focus": [
+      "通信方式更新",
+      "媒体职场现代化",
+      "幽默节奏保留"
+    ]
+  },
+  "b3-07": {
+    "book": 3,
+    "lessonId": "L07",
+    "tier": "T1",
+    "modernTitle": "Damaged banknotes",
+    "changeCount": 6,
+    "focus": [
+      "过时机构绰号",
+      "英式老派措辞",
+      "条件与让步表达"
+    ]
+  },
+  "b3-10": {
+    "book": 3,
+    "lessonId": "L10",
+    "tier": "T2",
+    "modernTitle": "The sinking of the Titanic",
+    "changeCount": 4,
+    "focus": [
+      "标题与用词现代化",
+      "叙事节奏优化",
+      "保留历史准确性"
+    ]
+  },
+  "b3-11": {
+    "book": 3,
+    "lessonId": "L11",
+    "tier": "T2",
+    "modernTitle": "Not guilty",
+    "changeCount": 5,
+    "focus": [
+      "机场海关场景",
+      "去性别化表达",
+      "英式对话更新"
+    ]
+  },
+  "b3-12": {
+    "book": 3,
+    "lessonId": "L12",
+    "tier": "T2",
+    "modernTitle": "Life on a desert island",
+    "changeCount": 4,
+    "focus": [
+      "虚拟语气保留",
+      "叙事节奏优化",
+      "当代口语表达"
+    ]
+  },
+  "b3-15": {
+    "book": 3,
+    "lessonId": "L15",
+    "tier": "T2",
+    "modernTitle": "Fifty pence worth of trouble",
+    "changeCount": 5,
+    "focus": [
+      "英式日常词汇",
+      "人物称谓更新",
+      "轻松叙事语气"
+    ]
+  },
+  "b3-17": {
+    "book": 3,
+    "lessonId": "L17",
+    "tier": "T2",
+    "modernTitle": "The longest suspension bridge in the world",
+    "changeCount": 5,
+    "focus": [
+      "工程数据表达",
+      "英式书面语更新",
+      "定语与结果从句"
+    ]
+  },
+  "b3-18": {
+    "book": 3,
+    "lessonId": "L18",
+    "tier": "T2",
+    "modernTitle": "Electric currents in modern art",
+    "changeCount": 4,
+    "focus": [
+      "艺评语气更新",
+      "双关与修辞",
+      "情态动词推测"
+    ]
+  },
+  "b3-20": {
+    "book": 3,
+    "lessonId": "L20",
+    "tier": "T1",
+    "modernTitle": "Pioneer pilots",
+    "changeCount": 5,
+    "focus": [
+      "历史叙事保真",
+      "去性别化",
+      "过去完成时"
+    ]
+  },
+  "b3-21": {
+    "book": 3,
+    "lessonId": "L21",
+    "tier": "T2",
+    "modernTitle": "Daniel Mendoza",
+    "changeCount": 5,
+    "focus": [
+      "传记叙事语气",
+      "英式老派措辞",
+      "历史与体育表达"
+    ]
+  },
+  "b3-22": {
+    "book": 3,
+    "lessonId": "L22",
+    "tier": "T1",
+    "modernTitle": "By heart",
+    "changeCount": 5,
+    "focus": [
+      "古旧拼写与称呼",
+      "叙事节奏优化",
+      "戏剧幽默感"
+    ]
+  },
+  "b3-23": {
+    "book": 3,
+    "lessonId": "L23",
+    "tier": "T2",
+    "modernTitle": "One person's meat is another person's poison",
+    "changeCount": 5,
+    "focus": [
+      "标题性别中立",
+      "英美词汇更新",
+      "幽默叙述自然化"
+    ]
+  },
+  "b3-24": {
+    "book": 3,
+    "lessonId": "L24",
+    "tier": "T2",
+    "modernTitle": "A skeleton in the closet",
+    "changeCount": 5,
+    "focus": [
+      "英美习语差异",
+      "去性别化代词",
+      "老派服饰词"
+    ]
+  },
+  "b3-25": {
+    "book": 3,
+    "lessonId": "L25",
+    "tier": "T1",
+    "modernTitle": "The Cutty Sark",
+    "changeCount": 4,
+    "focus": [
+      "历史叙事保真",
+      "代词中性化",
+      "虚拟语气"
+    ]
+  },
+  "b3-26": {
+    "book": 3,
+    "lessonId": "L26",
+    "tier": "T2",
+    "modernTitle": "Wanted: a giant cookie tin",
+    "changeCount": 5,
+    "focus": [
+      "英美词汇更新",
+      "让步倒装结构",
+      "广告营销语气"
+    ]
+  },
+  "b3-27": {
+    "book": 3,
+    "lessonId": "L27",
+    "tier": "T1",
+    "modernTitle": "Nothing to sell and nothing to buy",
+    "changeCount": 5,
+    "focus": [
+      "过时标签更新",
+      "去性别化",
+      "议论文思辨"
+    ]
+  },
+  "b3-29": {
+    "book": 3,
+    "lessonId": "L29",
+    "tier": "T1",
+    "modernTitle": "Funny or not?",
+    "changeCount": 4,
+    "focus": [
+      "刻板印象弱化",
+      "幽默术语更新",
+      "叙事流畅度"
+    ]
+  },
+  "b3-30": {
+    "book": 3,
+    "lessonId": "L30",
+    "tier": "T2",
+    "modernTitle": "The death of a ghost",
+    "changeCount": 5,
+    "focus": [
+      "英美词汇更新",
+      "性别视角自然化",
+      "叙事流畅度"
+    ]
+  },
+  "b3-32": {
+    "book": 3,
+    "lessonId": "L32",
+    "tier": "T1",
+    "modernTitle": "A lost ship",
+    "changeCount": 4,
+    "focus": [
+      "历史叙事保真",
+      "代词中性化",
+      "被动语态"
+    ]
+  },
+  "b3-35": {
+    "book": 3,
+    "lessonId": "L35",
+    "tier": "T2",
+    "modernTitle": "Justice was done",
+    "changeCount": 5,
+    "focus": [
+      "性别中立表达",
+      "英美词汇更新",
+      "书面语自然化"
+    ]
+  },
+  "b3-37": {
+    "book": 3,
+    "lessonId": "L37",
+    "tier": "T2",
+    "modernTitle": "The Westhaven Express",
+    "changeCount": 5,
+    "focus": [
+      "铁路与出行表达",
+      "英式书面语简化",
+      "自嘲幽默语气"
+    ]
+  },
+  "b3-39": {
+    "book": 3,
+    "lessonId": "L39",
+    "tier": "T2",
+    "modernTitle": "Nothing to worry about",
+    "changeCount": 5,
+    "focus": [
+      "英美汽车词汇",
+      "动词节奏优化",
+      "幽默游记语气"
+    ]
+  },
+  "b3-40": {
+    "book": 3,
+    "lessonId": "L40",
+    "tier": "T2",
+    "modernTitle": "Who's who",
+    "changeCount": 5,
+    "focus": [
+      "性别中立表达",
+      "通信方式更新",
+      "书面语自然化"
+    ]
+  },
+  "b3-43": {
+    "book": 3,
+    "lessonId": "L43",
+    "tier": "T2",
+    "modernTitle": "Fully insured",
+    "changeCount": 5,
+    "focus": [
+      "英美词汇更新",
+      "专业词汇简化",
+      "叙事节奏优化"
+    ]
+  },
+  "b3-44": {
+    "book": 3,
+    "lessonId": "L44",
+    "tier": "T2",
+    "modernTitle": "Speed and comfort",
+    "changeCount": 4,
+    "focus": [
+      "交通体验更新",
+      "英美词汇更新",
+      "对比结构保留"
+    ]
+  },
+  "b3-45": {
+    "book": 3,
+    "lessonId": "L45",
+    "tier": "T2",
+    "modernTitle": "The power of the press",
+    "changeCount": 4,
+    "focus": [
+      "性别中立表达",
+      "媒体生态更新",
+      "词汇现代化"
+    ]
+  },
+  "b3-46": {
+    "book": 3,
+    "lessonId": "L46",
+    "tier": "T1",
+    "modernTitle": "Do it yourself",
+    "changeCount": 6,
+    "focus": [
+      "去性别刻板印象",
+      "倒装句保留",
+      "词汇与场景更新"
+    ]
+  },
+  "b3-47": {
+    "book": 3,
+    "lessonId": "L47",
+    "tier": "T2",
+    "modernTitle": "Too high a price?",
+    "changeCount": 5,
+    "focus": [
+      "英美词汇更新",
+      "时代细节更新",
+      "讽刺语调保留"
+    ]
+  },
+  "b3-49": {
+    "book": 3,
+    "lessonId": "L49",
+    "tier": "T1",
+    "modernTitle": "The ideal housekeeper",
+    "changeCount": 4,
+    "focus": [
+      "阶级语域柔化",
+      "叙事现代感",
+      "倒装句保留"
+    ]
+  },
+  "b3-51": {
+    "book": 3,
+    "lessonId": "L51",
+    "tier": "T1",
+    "modernTitle": "Predicting the future",
+    "changeCount": 5,
+    "focus": [
+      "科技表述更新",
+      "历史视角校准",
+      "排比句保留"
+    ]
+  },
+  "b3-52": {
+    "book": 3,
+    "lessonId": "L52",
+    "tier": "T1",
+    "modernTitle": "Mud is mud",
+    "changeCount": 4,
+    "focus": [
+      "去性别预设",
+      "书面语现代化",
+      "幽默节奏"
+    ]
+  },
+  "b3-53": {
+    "book": 3,
+    "lessonId": "L53",
+    "tier": "T2",
+    "modernTitle": "In the public interest",
+    "changeCount": 5,
+    "focus": [
+      "全面去性别化",
+      "公共治理词汇",
+      "现代公文语气"
+    ]
+  },
+  "b3-57": {
+    "book": 3,
+    "lessonId": "L57",
+    "tier": "T1",
+    "modernTitle": "Back in the old country",
+    "changeCount": 6,
+    "focus": [
+      "老派英式词汇",
+      "情感克制现代表达",
+      "过去完成时"
+    ]
+  },
+  "b3-58": {
+    "book": 3,
+    "lessonId": "L58",
+    "tier": "T1",
+    "modernTitle": "A spot of bother",
+    "changeCount": 5,
+    "focus": [
+      "老派英式生活词",
+      "冷幽默保留",
+      "长句节奏优化"
+    ]
+  },
+  "b3-59": {
+    "book": 3,
+    "lessonId": "L59",
+    "tier": "T2",
+    "modernTitle": "Collecting",
+    "changeCount": 5,
+    "focus": [
+      "生活细节现代化",
+      "代词风格去生硬",
+      "表达简洁化"
+    ]
+  },
+  "b3-60": {
+    "book": 3,
+    "lessonId": "L60",
+    "tier": "T1",
+    "modernTitle": "Too early and too late",
+    "changeCount": 6,
+    "focus": [
+      "铁路与日常词汇",
+      "去性别化",
+      "议论文语域"
+    ]
+  },
+  "b4-01": {
+    "book": 4,
+    "lessonId": "L01",
+    "tier": "T1",
+    "modernTitle": "Finding Early Humans",
+    "changeCount": 5,
+    "focus": [
+      "性别包容",
+      "考古学表述",
+      "去书面陈旧感"
+    ]
+  },
+  "b4-03": {
+    "book": 4,
+    "lessonId": "L03",
+    "tier": "T1",
+    "modernTitle": "Pioneers of the Matterhorn",
+    "changeCount": 5,
+    "focus": [
+      "去冗余",
+      "性别包容",
+      "叙事节奏"
+    ]
+  },
+  "b4-04": {
+    "book": 4,
+    "lessonId": "L04",
+    "tier": "T2",
+    "modernTitle": "Seeing Hands",
+    "changeCount": 5,
+    "focus": [
+      "新闻叙事更新",
+      "旧式用法替换",
+      "专有名词梳理"
+    ]
+  },
+  "b4-06": {
+    "book": 4,
+    "lessonId": "L06",
+    "tier": "T2",
+    "modernTitle": "The Sporting Spirit",
+    "changeCount": 5,
+    "focus": [
+      "奥威尔杂文节奏",
+      "中叶措辞更新",
+      "语篇衔接"
+    ]
+  },
+  "b4-07": {
+    "book": 4,
+    "lessonId": "L07",
+    "tier": "T2",
+    "modernTitle": "Bats",
+    "changeCount": 5,
+    "focus": [
+      "性别中立表达",
+      "科技术语更新",
+      "科普文体流畅"
+    ]
+  },
+  "b4-08": {
+    "book": 4,
+    "lessonId": "L08",
+    "tier": "T2",
+    "modernTitle": "Trading Standards",
+    "changeCount": 5,
+    "focus": [
+      "财经报道节奏",
+      "措辞精炼",
+      "标点与格式规范"
+    ]
+  },
+  "b4-09": {
+    "book": 4,
+    "lessonId": "L09",
+    "tier": "T2",
+    "modernTitle": "Royal Espionage",
+    "changeCount": 4,
+    "focus": [
+      "古旧词汇更新",
+      "性别视角审慎",
+      "历史叙事节奏"
+    ]
+  },
+  "b4-10": {
+    "book": 4,
+    "lessonId": "L10",
+    "tier": "T1",
+    "modernTitle": "Silicon Valley",
+    "changeCount": 5,
+    "focus": [
+      "时代背景更新",
+      "消除过时称谓",
+      "科技商业表达"
+    ]
+  },
+  "b4-11": {
+    "book": 4,
+    "lessonId": "L11",
+    "tier": "T2",
+    "modernTitle": "How to Grow Old",
+    "changeCount": 5,
+    "focus": [
+      "性别中立表达",
+      "古典书面语更新",
+      "散文意象保留"
+    ]
+  },
+  "b4-12": {
+    "book": 4,
+    "lessonId": "L12",
+    "tier": "T2",
+    "modernTitle": "Banks and Their Customers",
+    "changeCount": 4,
+    "focus": [
+      "性别包容",
+      "金融流程更新",
+      "句式流畅度"
+    ]
+  },
+  "b4-13": {
+    "book": 4,
+    "lessonId": "L13",
+    "tier": "T2",
+    "modernTitle": "The Search for Oil",
+    "changeCount": 4,
+    "focus": [
+      "性别包容",
+      "计量单位",
+      "科普语体"
+    ]
+  },
+  "b4-15": {
+    "book": 4,
+    "lessonId": "L15",
+    "tier": "T2",
+    "modernTitle": "Secrecy in Industry",
+    "changeCount": 5,
+    "focus": [
+      "性别包容",
+      "句式精简",
+      "词汇更新"
+    ]
+  },
+  "b4-16": {
+    "book": 4,
+    "lessonId": "L16",
+    "tier": "T2",
+    "modernTitle": "The Modern City",
+    "changeCount": 4,
+    "focus": [
+      "性别包容",
+      "英美用词统一",
+      "评论节奏"
+    ]
+  },
+  "b4-18": {
+    "book": 4,
+    "lessonId": "L18",
+    "tier": "T1",
+    "modernTitle": "Porpoises and Dolphins",
+    "changeCount": 5,
+    "focus": [
+      "科普准确性",
+      "性别包容",
+      "去拟人陈旧感"
+    ]
+  },
+  "b4-19": {
+    "book": 4,
+    "lessonId": "L19",
+    "tier": "T2",
+    "modernTitle": "The Stuff of Dreams",
+    "changeCount": 4,
+    "focus": [
+      "科普术语更新",
+      "句式精简",
+      "论证流畅度"
+    ]
+  },
+  "b4-20": {
+    "book": 4,
+    "lessonId": "L20",
+    "tier": "T2",
+    "modernTitle": "Snake Venom",
+    "changeCount": 5,
+    "focus": [
+      "科技术语准确",
+      "性别中立表达",
+      "科普文体更新"
+    ]
+  },
+  "b4-21": {
+    "book": 4,
+    "lessonId": "L21",
+    "tier": "T2",
+    "modernTitle": "William S. Hart and the Early Western",
+    "changeCount": 4,
+    "focus": [
+      "族群表述更新",
+      "影评文体",
+      "时代视角"
+    ]
+  },
+  "b4-22": {
+    "book": 4,
+    "lessonId": "L22",
+    "tier": "T2",
+    "modernTitle": "Knowledge and Progress",
+    "changeCount": 6,
+    "focus": [
+      "性别中立表达",
+      "古旧书面语更新",
+      "论述节奏优化"
+    ]
+  },
+  "b4-23": {
+    "book": 4,
+    "lessonId": "L23",
+    "tier": "T1",
+    "modernTitle": "Bird Flight",
+    "changeCount": 5,
+    "focus": [
+      "散文现代感",
+      "性别包容",
+      "去古奥句式"
+    ]
+  },
+  "b4-25": {
+    "book": 4,
+    "lessonId": "L25",
+    "tier": "T2",
+    "modernTitle": "Non-Auditory Effects of Noise",
+    "changeCount": 6,
+    "focus": [
+      "时代用语更新",
+      "性别包容",
+      "科学论证措辞"
+    ]
+  },
+  "b4-26": {
+    "book": 4,
+    "lessonId": "L26",
+    "tier": "T1",
+    "modernTitle": "The Past Life of the Earth",
+    "changeCount": 5,
+    "focus": [
+      "古生物术语",
+      "人称统一",
+      "精炼从句"
+    ]
+  },
+  "b4-28": {
+    "book": 4,
+    "lessonId": "L28",
+    "tier": "T2",
+    "modernTitle": "Patients and Doctors",
+    "changeCount": 5,
+    "focus": [
+      "性别中立表达",
+      "长句拆解精简",
+      "古旧措辞更新"
+    ]
+  },
+  "b4-30": {
+    "book": 4,
+    "lessonId": "L30",
+    "tier": "T2",
+    "modernTitle": "Exploring the Seafloor",
+    "changeCount": 4,
+    "focus": [
+      "计量单位更新",
+      "句式流畅度",
+      "科普措辞"
+    ]
+  },
+  "b4-31": {
+    "book": 4,
+    "lessonId": "L31",
+    "tier": "T1",
+    "modernTitle": "The Sculptor Speaks",
+    "changeCount": 5,
+    "focus": [
+      "性别包容",
+      "艺术散文",
+      "修正瑕疵"
+    ]
+  },
+  "b4-32": {
+    "book": 4,
+    "lessonId": "L32",
+    "tier": "T1",
+    "modernTitle": "Galileo Reborn",
+    "changeCount": 4,
+    "focus": [
+      "科学史语体",
+      "精炼修辞",
+      "现代可读性"
+    ]
+  },
+  "b4-34": {
+    "book": 4,
+    "lessonId": "L34",
+    "tier": "T1",
+    "modernTitle": "Adolescence",
+    "changeCount": 4,
+    "focus": [
+      "性别包容",
+      "句式轻盈",
+      "心理描写"
+    ]
+  },
+  "b4-38": {
+    "book": 4,
+    "lessonId": "L38",
+    "tier": "T2",
+    "modernTitle": "Water and the Traveler",
+    "changeCount": 5,
+    "focus": [
+      "拼写与术语更新",
+      "实用指南文体",
+      "句式精炼"
+    ]
+  },
+  "b4-41": {
+    "book": 4,
+    "lessonId": "L41",
+    "tier": "T1",
+    "modernTitle": "Training Working Elephants",
+    "changeCount": 4,
+    "focus": [
+      "历史视角",
+      "动物福利语境",
+      "性别包容"
+    ]
+  },
+  "b4-42": {
+    "book": 4,
+    "lessonId": "L42",
+    "tier": "T1",
+    "modernTitle": "Recording an Earthquake",
+    "changeCount": 5,
+    "focus": [
+      "物理科普",
+      "术语规范",
+      "性别包容"
+    ]
+  },
+  "b4-44": {
+    "book": 4,
+    "lessonId": "L44",
+    "tier": "T2",
+    "modernTitle": "Patterns of Culture",
+    "changeCount": 5,
+    "focus": [
+      "性别包容",
+      "句式精简",
+      "人类学视角"
+    ]
+  },
+  "b4-45": {
+    "book": 4,
+    "lessonId": "L45",
+    "tier": "T1",
+    "modernTitle": "Of Humanity and Galaxies",
+    "changeCount": 5,
+    "focus": [
+      "消除殖民与性别偏见",
+      "科学更新",
+      "思想随笔"
+    ]
+  },
+  "b4-47": {
+    "book": 4,
+    "lessonId": "L47",
+    "tier": "T2",
+    "modernTitle": "The Great Escape",
+    "changeCount": 6,
+    "focus": [
+      "性别中立表达",
+      "时代意象与拼写",
+      "幽默散文节奏"
+    ]
+  }
+}

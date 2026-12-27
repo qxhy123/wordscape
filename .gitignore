@@ -28,10 +28,12 @@ verification/**/*.png
 verification/**/*.webp
 verification/**/*.jpg
 verification/**/*.mp3
+verification/**/*.mp4
 japanese/verification/**/*.png
 japanese/verification/**/*.webp
 japanese/verification/**/*.jpg
 japanese/verification/**/*.mp3
+japanese/verification/**/*.mp4
 
 # Brooklyn Days spoken drama audio (mirrored from R2 audio/spoken/)
 spoken/audio/

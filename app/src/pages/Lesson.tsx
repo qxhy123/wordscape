@@ -64,9 +64,11 @@ import { toast } from "../ui/Toast";
 import { lookupWordInAtlas } from "../lib/wordTokens";
 import { lineSenses, LineSensesContext, useBookSenseTags } from "../ui/lineSenses";
 import { InteractiveSentence } from "../ui/WordLookup";
+import { useModernIndexEntry } from "../course/modern";
+import { ModernView } from "../ui/ModernView";
 import "../styles/nce.css";
 
-type LessonTab = "read" | "vocab" | "notes" | "dictation";
+type LessonTab = "read" | "vocab" | "notes" | "dictation" | "modern";
 type ViewMode = "both" | "en" | "zh";
 
 const NO_HIGHLIGHT = "\u0000";
@@ -454,6 +456,7 @@ export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }
   const [syntaxFocus, setSyntaxFocus] = useState<readonly RoleId[]>(ALL_ROLES);
   const { syntaxColor } = settings;
   const lessonRoles = useLessonRoles(lesson, syntaxColor);
+  const modernEntry = useModernIndexEntry(route.id);
 
   // Full entries cache for fallback grammar notes
   const [vocabEntries, setVocabEntries] = useState<Entry[]>([]);
@@ -988,9 +991,25 @@ export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }
             <span className="nce-tab-badge">{lessonProg.dictationBest}%</span>
           )}
         </button>
+
+        {modernEntry && (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === "modern"}
+            className={`nce-tab ${tab === "modern" ? "is-on" : ""}`}
+            onClick={() => setTab("modern")}
+          >
+            <Sparkles size={16} />
+            <span>现代重制</span>
+            <span className="nce-tab-badge">{modernEntry.tier}</span>
+          </button>
+        )}
       </div>
 
       {/* TAB 1: 精读点读 */}
+      {tab === "modern" && modernEntry && <ModernView entry={modernEntry} />}
+
       {tab === "read" && (
         <section className="nce-panel" role="tabpanel" aria-label="精读点读">
           <div className="nce-read-toolbar">
