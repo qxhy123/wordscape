@@ -824,7 +824,7 @@ window.NCE_CATALOG = [
   {
     "id": "L49",
     "number": 49,
-    "title": "At the butcher's",
+    "title": "At the butcher shop",
     "lessonNumbers": [
       49,
       50
@@ -1176,9 +1176,9 @@ window.NCE_CATALOG = [
       "病症表达",
       "一般现在时短答",
       "省略",
-      "must疑问句",
+      "have to疑问句",
       "动词原形",
-      "must短答",
+      "have to短答",
       "状态延续",
       "许可与义务",
       "宾语补充说明",
@@ -1265,7 +1265,7 @@ window.NCE_CATALOG = [
     "grammarTags": [
       "问候表达",
       "一般过去时be",
-      "店铺所有格省略",
+      "地点介词短语",
       "过去时be短答",
       "省略",
       "过去be疑问句",
@@ -1278,7 +1278,7 @@ window.NCE_CATALOG = [
       "星期时间介词",
       "跨句清单补充",
       "对话省略",
-      "固定健康问候",
+      "固定近况问候",
       "主语范围",
       "健康问候",
       "be going to结构",
@@ -1338,7 +1338,7 @@ window.NCE_CATALOG = [
       "直接引语",
       "身份对比与语气",
       "过去be特殊疑问句",
-      "店铺所有格省略",
+      "地点介词短语",
       "时间介词",
       "地点与时间"
     ]
@@ -1556,7 +1556,6 @@ window.NCE_CATALOG = [
       "数量表达",
       "一般现在时",
       "情态动词",
-      "所有格省略",
       "地点状语",
       "并列句",
       "不可数名词",
@@ -1760,8 +1759,7 @@ window.NCE_CATALOG = [
       "系表疑问",
       "yet",
       "一般现在时否定",
-      "称呼",
-      "名词后置修饰",
+      "复合名词短语",
       "特殊疑问句",
       "代词指代",
       "编号表达",
@@ -2050,7 +2048,6 @@ window.NCE_CATALOG = [
       "介词修饰",
       "时间短语",
       "请求问句",
-      "称呼",
       "并列分句",
       "形容词顺序",
       "have got",
@@ -2339,7 +2336,7 @@ window.NCE_CATALOG = [
     "sentenceCount": 37,
     "grammarTags": [
       "do一般疑问句",
-      "称呼语",
+      "指示限定词",
       "动词程度表达",
       "but转折",
       "too与very",
@@ -2348,7 +2345,7 @@ window.NCE_CATALOG = [
       "名词表语",
       "可数名词冠词",
       "形容词表语",
-      "smart语境词义",
+      "服饰评价",
       "泛指复数",
       "in fashion",
       "would like邀请",
@@ -2387,7 +2384,6 @@ window.NCE_CATALOG = [
       "比较级",
       "比较从句",
       "主谓一致",
-      "指示限定词",
       "人物身高"
     ]
   },
@@ -2402,7 +2398,7 @@ window.NCE_CATALOG = [
     "pairedLessonTitle": "How do they compare?",
     "sentenceCount": 61,
     "grammarTags": [
-      "Shall I主动提议",
+      "Should I主动提议",
       "that回指提议",
       "ready状态",
       "不可数名词",
@@ -2430,7 +2426,8 @@ window.NCE_CATALOG = [
       "a few可数数量",
       "afraid缓冲",
       "empty状态",
-      "what感叹片段",
+      "日常感叹表达",
+      "that回指前事",
       "matter动词",
       "it概括事情",
       "祈使句提供",
@@ -2451,7 +2448,7 @@ window.NCE_CATALOG = [
       "one缩合is",
       "不规则最高级",
       "现在完成时经历",
-      "mustn’t劝阻",
+      "shouldn’t劝阻",
       "省略关系词"
     ]
   },
@@ -2534,8 +2531,8 @@ window.NCE_CATALOG = [
       "服务场景省略",
       "可数名词",
       "目的地省略答语",
-      "称呼语",
       "sorry缓冲",
+      "介词短语",
       "复合修饰语单数",
       "can后原形",
       "否定问句",
@@ -2552,7 +2549,7 @@ window.NCE_CATALOG = [
       "复合修饰语",
       "情态动词省略动作",
       "neither否定倒装",
-      "very修饰形容词",
+      "副词修饰形容词",
       "must要求",
       "get off交通工具",
       "none of",
@@ -2806,7 +2803,6 @@ window.NCE_CATALOG = [
       "时间ago",
       "代词回指",
       "who主语问句",
-      "礼貌称呼",
       "名词短答",
       "关系从句",
       "现在进行时",
@@ -2844,8 +2840,7 @@ window.NCE_CATALOG = [
       "人称视角",
       "省略确认问句",
       "指示限定词",
-      "肯定确认",
-      "whom语体"
+      "肯定确认"
     ]
   },
   {
@@ -3142,7 +3137,6 @@ window.NCE_CATALOG = [
       "一般过去时",
       "一般现在时习惯",
       "always概括",
-      "亲昵称呼",
       "had better建议警告",
       "不可数advice",
       "未来时间",
@@ -3232,7 +3226,6 @@ window.NCE_CATALOG = [
       "地点表语",
       "will特殊疑问句",
       "方向疑问",
-      "英式表达",
       "原因疑问句",
       "形容词表语",
       "现在进行时疑问句",
