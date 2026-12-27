@@ -64,9 +64,7 @@ import { toast } from "../ui/Toast";
 import { lookupWordInAtlas } from "../lib/wordTokens";
 import { lineSenses, LineSensesContext, useBookSenseTags } from "../ui/lineSenses";
 import { InteractiveSentence } from "../ui/WordLookup";
-import { useModernIndexEntry, useModernLesson } from "../course/modern";
 import "../styles/nce.css";
-import "../styles/modern.css";
 
 type LessonTab = "read" | "vocab" | "notes" | "dictation";
 type ViewMode = "both" | "en" | "zh";
@@ -456,13 +454,6 @@ export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }
   const [syntaxFocus, setSyntaxFocus] = useState<readonly RoleId[]>(ALL_ROLES);
   const { syntaxColor } = settings;
   const lessonRoles = useLessonRoles(lesson, syntaxColor);
-  const modernEntry = useModernIndexEntry(route.id);
-  const { data: modernData } = useModernLesson(modernEntry);
-  const [showOriginal, setShowOriginal] = useState(false);
-  useEffect(() => {
-    setShowOriginal(false);
-  }, [route.id]);
-  const showingModern = Boolean(modernEntry && modernData && !showOriginal);
 
   // Full entries cache for fallback grammar notes
   const [vocabEntries, setVocabEntries] = useState<Entry[]>([]);
@@ -882,7 +873,7 @@ export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }
           </div>
 
           <h1 className="display nce-lesson-title" lang={textLang}>
-            {showingModern && modernData ? modernData.modernTitle : lesson.titleEn}
+            {lesson.titleEn}
           </h1>
           <p className="nce-lesson-zh">{lesson.titleZh}</p>
         </div>
@@ -1114,60 +1105,9 @@ export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }
           )}
 
           <p className="nce-read-hint">
-            {showingModern ? (
-              <>
-                当前已直接显示现代重制版正文（点击单词可速查，点左侧喇叭朗读）。
-                <button
-                  type="button"
-                  className="modern-inline-switch"
-                  onClick={() => setShowOriginal(true)}
-                >
-                  查看原版与原音
-                </button>
-              </>
-            ) : (
-              <>
-                点击句子播放该句（播完即停，不串句）；点 <Repeat1 size={13} className="nce-inline-ico" aria-hidden="true" /> 开启单句无限复读；底栏播放键可连播全课；点击英文单词弹出图文速查。
-                {modernEntry && modernData && (
-                  <button
-                    type="button"
-                    className="modern-inline-switch"
-                    onClick={() => setShowOriginal(false)}
-                  >
-                    返回现代版
-                  </button>
-                )}
-              </>
-            )}
+            点击句子播放该句（播完即停，不串句）；点 <Repeat1 size={13} className="nce-inline-ico" aria-hidden="true" /> 开启单句无限复读；底栏播放键可连播全课；点击英文单词弹出图文速查。
           </p>
 
-          {showingModern && modernData ? (
-            <div className="nce-lines">
-              {modernData.paragraphs.map((p, i) => (
-                <div key={p.id} className="nce-line">
-                  <div className="nce-line-gutter">
-                    <Speak
-                      url={null}
-                      text={p.text}
-                      accent="us"
-                      size="sm"
-                    />
-                    <span className="nce-line-num">{i + 1}</span>
-                  </div>
-                  <div className="nce-line-body">
-                    {viewMode !== "zh" && (
-                      <p className="nce-line-en" lang="en">
-                        <InteractiveSentence text={p.text} word={NO_HIGHLIGHT} entryId="" />
-                      </p>
-                    )}
-                    {viewMode !== "en" && p.zh && (
-                      <p className={`nce-line-zh ${viewMode === "zh" ? "is-primary" : ""}`}>{p.zh}</p>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
           <div className={`nce-lines${syntaxColor ? " is-syntax-on" : ""}`}>
             {lesson.lines.map((line, i) => {
               const isActive = audio.activeLineIdx === i;
@@ -1299,7 +1239,6 @@ export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }
               );
             })}
           </div>
-          )}
         </section>
       )}
 
