@@ -11,7 +11,7 @@ const TOOLS: ToolId[] = ["kana", "kanji", "expressions", "jvocab", "readings"];
 export type Route =
   | { page: "today" }
   | { page: "books"; book?: BookId; q?: string }
-  | { page: "lesson"; id: string; tab?: "read" | "vocab" | "notes" | "dictation" | "modern" }
+  | { page: "lesson"; id: string; tab?: "read" | "vocab" | "notes" | "dictation" }
   | { page: "spoken"; ep?: string; tab?: SpokenTab }
   /** 整课工坊：id 为原阅读器课号（L05）或 review / blitz / gauntlet / endless；缺省为讨伐地图。 */
   | { page: "workshop"; book: BookId; id?: string; stage?: string }
@@ -69,7 +69,7 @@ export function parse(hash: string): Location {
     route = { page: "books", book, q: params.get("q") || undefined };
   } else if (seg[0] === "lesson" && seg[1]) {
     const rawTab = params.get("tab");
-    const tab = rawTab === "read" || rawTab === "vocab" || rawTab === "notes" || rawTab === "dictation" || rawTab === "modern" ? rawTab : undefined;
+    const tab = rawTab === "read" || rawTab === "vocab" || rawTab === "notes" || rawTab === "dictation" ? rawTab : undefined;
     route = { page: "lesson", id: safeDecode(seg[1]), tab };
   } else if ((seg[0] === "read" || seg[0] === "compose" || seg[0] === "grammar") && seg[1]) {
     const n = Number(seg[1]);
