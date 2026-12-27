@@ -55,6 +55,11 @@ function tokenizeSegment(
   for (const tok of wordTokens(text, atlas, excludeId)) {
     if (tok.start > at) out.push({ kind: "text", text: text.slice(at, tok.start) });
     const tag = senses?.get(base + tok.start);
+    if (tag && tag.s === -1) {
+      out.push({ kind: "text", text: tok.text });
+      at = tok.start + tok.text.length;
+      continue;
+    }
     const tagged = tag && atlas.byId.get(tag.id);
     out.push(
       tag && tagged
