@@ -100,10 +100,32 @@ function getJson<T>(url: string): Promise<T> {
   return p as Promise<T>;
 }
 
+const MAX_LESSON_CACHE = 12;
+const lessonMemo = new Map<string, Promise<CourseLesson>>();
+
 export const isJapaneseBook = (book: BookId) => book >= 5;
 export const loadCourseIndex = (book: BookId) => getJson<CourseIndex>(privateDataUrl(`b${book}/index.json`));
-export const loadCourseLesson = (book: BookId, lessonId: string) =>
-  getJson<CourseLesson>(privateDataUrl(`b${book}/${lessonId}.json`));
+export const loadCourseLesson = (book: BookId, lessonId: string): Promise<CourseLesson> => {
+  const url = privateDataUrl(`b${book}/${lessonId}.json`);
+  const hit = lessonMemo.get(url);
+  if (hit) {
+    // Refresh LRU position
+    lessonMemo.delete(url);
+    lessonMemo.set(url, hit);
+    return hit;
+  }
+  const p = fetch(url).then((r) => {
+    if (!r.ok) throw new Error(`数据读取失败（HTTP ${r.status}）：${url.split("/").slice(-2).join("/")}。请在「我的 → 资源源」确认课程资源地址。`);
+    return r.json() as Promise<CourseLesson>;
+  });
+  p.catch(() => lessonMemo.delete(url));
+  lessonMemo.set(url, p);
+  if (lessonMemo.size > MAX_LESSON_CACHE) {
+    const oldest = lessonMemo.keys().next().value;
+    if (oldest) lessonMemo.delete(oldest);
+  }
+  return p;
+};
 /** 私有全局数据：search-en / search-ja / irregular-index / pronunciation / kanji / expressions。 */
 export const loadPrivate = <T>(name: string) => getJson<T>(privateDataUrl(`${name}.json`));
 /** 公开全局数据：irregular-dict / kana / kana-audio / kanji-audio / kanji-reading-audio / expressions-audio。 */

@@ -706,7 +706,7 @@ export function useLessonAudio(unit: LessonUnit | undefined, opts?: LessonAudioO
         const ctx = ensureAudioContextRunning();
         if (ctx) {
           const t = Math.min(bs.end, bs.offset + Math.max(0, ctx.currentTime - bs.ctxTime) * bs.rate);
-          if (forceUi || Math.abs(t - lastUiTimeRef.current) >= 0.025) {
+          if (forceUi || Math.abs(t - lastUiTimeRef.current) >= 0.25) {
             lastUiTimeRef.current = t;
             setCurrentTime(t);
           }
@@ -728,7 +728,7 @@ export function useLessonAudio(unit: LessonUnit | undefined, opts?: LessonAudioO
           const lineDur = line.end > line.t ? line.end - line.t : 0;
           const localT = lineDur > 0 ? Math.min(lineDur, Math.max(0, audio.currentTime)) : Math.max(0, audio.currentTime);
           const vt = line.t + localT;
-          if (forceUi || Math.abs(vt - lastUiTimeRef.current) >= 0.025) {
+          if (forceUi || Math.abs(vt - lastUiTimeRef.current) >= 0.25) {
             lastUiTimeRef.current = vt;
             setCurrentTime(vt);
           }
@@ -739,7 +739,7 @@ export function useLessonAudio(unit: LessonUnit | undefined, opts?: LessonAudioO
 
       const t = audio.currentTime;
 
-      if (forceUi || Math.abs(t - lastUiTimeRef.current) >= 0.03) {
+      if (forceUi || Math.abs(t - lastUiTimeRef.current) >= 0.25) {
         lastUiTimeRef.current = t;
         setCurrentTime(t);
       }

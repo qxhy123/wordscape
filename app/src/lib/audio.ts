@@ -73,6 +73,7 @@ const MEDIA_ACTIONS = [
 ] as const;
 
 let current: HTMLAudioElement | null = null;
+let sharedEl: HTMLAudioElement | null = null;
 let token = 0;
 let activePlaylist: AudioPlaylist | null = null;
 
@@ -284,7 +285,9 @@ async function speak(
   rate: number,
 ) {
   if (url && typeof Audio !== "undefined") {
-    const a = new Audio();
+    if (!sharedEl) sharedEl = new Audio();
+    const a = sharedEl;
+    a.pause();
     bindElementVolume(a, url);
     a.src = url;
     a.playbackRate = rate;
