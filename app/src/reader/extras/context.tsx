@@ -1,6 +1,7 @@
 // 精读页扩展的共享上下文：课文数据、逐句听读引擎、盲听状态、全局快捷键。
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import type { CourseBook, CourseIndex, RawLesson } from "../../course/data";
+import { useCourseProgress } from "../../course/progress";
 import { go } from "../../lib/router";
 import { RADIO_KEY, SentenceAudioEngine, type AudioSnapshot } from "./audioEngine";
 import "../../styles/read-extras.css";
@@ -72,6 +73,9 @@ const typing = (t: EventTarget | null) =>
 export function ReadExtrasProvider({ book, index, lesson, timeline = null, activeSentenceId = null, onActiveSentence, children }: ReadExtrasProps) {
   const cb = useRef(onActiveSentence);
   cb.current = onActiveSentence;
+  const { reader: doneReader } = useCourseProgress();
+  const doneRef = useRef(doneReader);
+  doneRef.current = doneReader;
   const engine = useMemo(
     () =>
       new SentenceAudioEngine(book, index, lesson, {
@@ -82,6 +86,11 @@ export function ReadExtrasProvider({ book, index, lesson, timeline = null, activ
           el?.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
         },
         onAdvance: (next) => go({ page: "read", book: book.id, lesson: next }),
+        // 投影中的 0 表示已完成但日期未知，同样要计入“只播已完成课文”。
+        isLessonDone: (lessonId) => {
+          const raw = doneRef.current[book.lang === "ja" ? "jpCompleted" : "nceCompleted"]?.[book.key]?.[lessonId];
+          return typeof raw === "number" && Number.isFinite(raw) && raw >= 0;
+        },
       }),
     [book, index, lesson],
   );

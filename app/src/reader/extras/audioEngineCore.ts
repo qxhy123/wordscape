@@ -47,6 +47,8 @@ export interface EngineHost {
   onSentence?: (id: string, playing: boolean, follow: boolean) => void;
   /** 电台续播：跳转到下一课并自动开播。 */
   onAdvance?: (lessonId: string) => void;
+  /** 统一完成状态（含旧版课堂完成），由 React 传入；缺省时回退到阅读器状态。 */
+  isLessonDone?: (lessonId: string) => boolean;
 }
 
 export const RADIO_KEY = "rd-radio-autostart";
@@ -163,7 +165,7 @@ export abstract class EngineCore {
       this.status(prefs.sleepMinutes === "0" ? "已取消定时停止。" : `⏱ 已设定 ${prefs.sleepMinutes} 分钟后自动停止播放。`, live);
     else if ("autoAdvance" in patch)
       this.status(
-        prefs.autoAdvance === "off" ? "电台续播已关闭：本课播完即停止。" : prefs.autoAdvance === "next" ? "📻 整课播完后自动续播下一课。" : "📻 整课播完后续播下一篇已精读课文。",
+        prefs.autoAdvance === "off" ? "电台续播已关闭：本课播完即停止。" : prefs.autoAdvance === "next" ? "📻 整课播完后自动续播下一课。" : "📻 整课播完后续播下一篇已完成课文。",
         live,
       );
   }
@@ -256,9 +258,9 @@ export abstract class EngineCore {
     const cat = this.index.catalog;
     const i = cat.findIndex((c) => c.id === this.lesson.id);
     if (i < 0) return null;
-    const state = readerState();
+    const done = this.host.isLessonDone;
     for (const c of cat.slice(i + 1)) {
-      if (this.snap.prefs.autoAdvance === "completed" && !isLessonDone(state, this.book, c.id)) continue;
+      if (this.snap.prefs.autoAdvance === "completed" && !(done ? done(c.id) : isLessonDone(readerState(), this.book, c.id))) continue;
       return c.id;
     }
     return null;

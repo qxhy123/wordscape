@@ -51,16 +51,27 @@ const LANG_TABS: [Lang | "all", string][] = [
   ["ja", "日语"],
 ];
 
-export function BookmarkReview() {
-  const [lang, setLang] = useState<Lang | "all">("all");
-  const [queue, setQueue] = useState(() => buildQueue("all"));
+export function BookmarkReview({ lang: routeLang }: { lang?: Lang }) {
+  const [lang, setLang] = useState<Lang | "all">(routeLang ?? "all");
+  const [queue, setQueue] = useState(() => buildQueue(routeLang ?? "all"));
   const [index, setIndex] = useState(0);
   const [undo, setUndo] = useState<Undo | null>(null);
   const [typed, setTyped] = useState("");
   const [revealed, setRevealed] = useState(false);
   const [hint, setHint] = useState("");
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const prevRouteLang = useRef(routeLang);
   const item = queue[index];
+
+  useEffect(() => {
+    if (prevRouteLang.current === routeLang) return;
+    prevRouteLang.current = routeLang;
+    const next = routeLang ?? "all";
+    setLang(next);
+    setQueue(buildQueue(next));
+    setIndex(0);
+    setUndo(null);
+  }, [routeLang]);
 
   const switchLang = (l: Lang | "all") => {
     setLang(l);

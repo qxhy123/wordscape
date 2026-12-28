@@ -35,6 +35,8 @@ import { createPortal } from "react-dom";
 import { prefetch, useAtlas, useLesson } from "../atlas/context";
 import type { Atlas, Entry, LessonLine, LessonUnit, WordRef } from "../atlas/types";
 import { diffSpelling, type ExpectedToken, type TypedToken } from "../lib/diff";
+import { LessonReport } from "../course/LessonReport";
+import { useCourseProgress } from "../course/progress";
 import { useLessonAudio, type LoopMode } from "../lib/lessonAudio";
 import { VolumeControl } from "../ui/VolumeControl";
 import { ALL_ROLES, toggleRole } from "../lib/syntaxFocus";
@@ -53,7 +55,6 @@ import {
   store,
   toggleBookmark,
   toggleKnown,
-  toggleLessonDone,
   touchLesson,
   useStore,
 } from "../store/store";
@@ -441,10 +442,13 @@ export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }
 
   const tab: LessonTab = route.tab ?? "read";
   const viewMode: ViewMode = settings.lessonView ?? "both";
+  const { progress: courseProgress, toggle: toggleDone } = useCourseProgress();
   const lessonProg = lesson ? getLessonProgress(progress, lesson.id) : undefined;
-  const isDone = lessonProg?.status === "done";
+  const isDone = lesson ? getLessonProgress(courseProgress, lesson.id)?.status === "done" : false;
 
   // Read mode controls
+  const [reportOpen, setReportOpen] = useState(false);
+  const closeReport = useCallback(() => setReportOpen(false), []);
   const [highlightVocab, setHighlightVocab] = useState(true);
   const [autoFollow, setAutoFollow] = useState(true);
   const [showQuestionZh, setShowQuestionZh] = useState(false);
@@ -507,6 +511,7 @@ export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }
     setDictShowZh(false);
     setDictShowCharDiff(false);
     setDictResults({});
+    setReportOpen(false);
   }, [lesson?.id]);
 
   // Auto-scroll active line into view in continuous read mode (never yank scroll while looping/playing a single sentence)
@@ -602,6 +607,7 @@ export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }
   const textLang = isJa ? "ja" : "en";
   // 逐句深度解析、造句练习与整课工坊都按原阅读器课号（L05）定位。
   const lessonId = lesson?.lessonId;
+  const reportLessonId = lesson?.lessonId || lesson?.id;
   const bookUnits = useMemo(
     () => (lesson ? (atlas.unitsByBook.get(lesson.book) ?? []) : []),
     [atlas.unitsByBook, lesson],
@@ -648,13 +654,14 @@ export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }
 
   const handleToggleDone = () => {
     if (!lesson) return;
-    const willBeDone = !isDone;
-    toggleLessonDone(lesson.id);
-    if (willBeDone) {
+    const now = toggleDone(lesson);
+    if (now) {
       if (settings.sfx) void cue("complete");
-      toast(`已完成 ${lesson.lessonLabel}「${lesson.titleEn}」`, "ok");
+      if (reportLessonId) setReportOpen(true);
+      else toast(`已完成 ${lesson.lessonLabel}「${lesson.titleEn}」`, "ok");
     } else {
       if (settings.sfx) void cue("tap");
+      setReportOpen(false);
       toast("已取消本课完成标记", "info");
     }
   };
@@ -902,8 +909,18 @@ export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }
             aria-pressed={isDone}
           >
             {isDone ? <CheckCircle2 size={18} /> : <CircleCheck size={18} />}
-            <span>{isDone ? "已掌握" : "标记已掌握"}</span>
+            <span>{isDone ? "已完成" : "标记完成"}</span>
           </button>
+          {isDone && reportLessonId && (
+            <button
+              type="button"
+              className="btn btn-ghost"
+              onClick={() => setReportOpen(true)}
+            >
+              <FileText size={16} />
+              <span>学习报告</span>
+            </button>
+          )}
         </div>
       </header>
 
@@ -1865,6 +1882,15 @@ export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }
       </aside>,
           document.body,
         )}
+
+      {reportOpen && reportLessonId && (
+        <LessonReport
+          book={lesson.book}
+          lessonId={reportLessonId}
+          title={lesson.titleEn || lesson.lessonLabel}
+          onClose={closeReport}
+        />
+      )}
     </div>
   );
 }

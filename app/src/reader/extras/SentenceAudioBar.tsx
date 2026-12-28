@@ -3,37 +3,52 @@ import { Gauge, Headphones, Mic, Pause, Play, Radio, Repeat, Settings2, SkipBack
 import { useEffect } from "react";
 import { styleNote } from "./audioPrefs";
 import { useAudioSnapshot, useReadExtras } from "./context";
+import "../../styles/mobile-player.css";
 
 export function SentenceAudioBar() {
   const { engine, book } = useReadExtras();
   const s = useAudioSnapshot();
   const ja = book.lang === "ja";
   const p = s.prefs;
+  const active = s.playing || s.canResume || s.currentId !== null;
   const badges = [
     p.speed === "0.8" && "🐢 0.8×",
     p.repetitions === "3" && "每句 3 遍",
     p.shadowGap && "🎤 留白跟读",
     p.autoAdvance === "next" && "📻 续播下一课",
-    p.autoAdvance === "completed" && "📻 已精读电台",
+    p.autoAdvance === "completed" && "📻 只播已完成课文",
     p.sleepMinutes !== "0" && `⏱ ${engine.sleepLeftMin() || p.sleepMinutes} 分钟后停`,
     s.loop === "lesson" && "🔁 整课循环",
     s.loop === "sentence" && "🔂 单句循环",
   ].filter(Boolean) as string[];
 
   return (
-    <section className="rd-audio" aria-label={ja ? "课文日语听读" : "课文美音听读"}>
+    <section className={`rd-audio${active ? " is-active" : ""}`} aria-label={ja ? "课文日语听读" : "课文美音听读"}>
       <div className="rd-audio-bar">
-        <button type="button" className="btn btn-primary rd-audio-btn" disabled={!s.sel.complete} onClick={() => engine.playLesson()}>
+        <button type="button" className="btn btn-primary rd-audio-btn rd-audio-start" disabled={!s.sel.complete} onClick={() => engine.playLesson()}>
           <Headphones size={16} /> 连读整课
         </button>
-        <button type="button" className="btn btn-ghost rd-audio-btn" disabled={!s.canResume} onClick={() => engine.continue()}>
+        <button
+          type="button"
+          className="icon-btn rd-audio-mobile-only rd-audio-toggle"
+          aria-label={s.playing ? "暂停" : s.canResume ? "继续" : "播放"}
+          title="播/停 (空格)"
+          onClick={() => engine.toggle()}
+        >
+          {s.playing ? <Pause size={17} /> : <Play size={17} />}
+        </button>
+        <button type="button" className="btn btn-ghost rd-audio-btn rd-audio-resume" disabled={!s.canResume} onClick={() => engine.continue()}>
           <Play size={15} /> 继续
         </button>
-        <button type="button" className="btn btn-ghost rd-audio-btn" onClick={() => engine.stop()}>
-          <Square size={14} /> 停止
+        <button type="button" className="icon-btn rd-audio-mobile-only rd-audio-prev" aria-label="上一句" title="上一句 (←)" onClick={() => engine.step(-1)}>
+          <SkipBack size={16} />
         </button>
-        <button type="button" className="btn btn-ghost rd-audio-btn" disabled={!s.nextId} onClick={() => engine.next()}>
-          下一句 →
+        <button type="button" className="btn btn-ghost rd-audio-btn rd-audio-stop" aria-label="停止" onClick={() => engine.stop()}>
+          <Square size={14} /> <span className="rd-audio-wide">停止</span>
+        </button>
+        <button type="button" className="btn btn-ghost rd-audio-btn rd-audio-next" aria-label="下一句" disabled={!s.nextId} onClick={() => engine.next()}>
+          <SkipForward size={15} className="rd-audio-compact-plus" />
+          <span className="rd-audio-wide">下一句 →</span>
         </button>
         {badges.length > 0 && (
           <span className="rd-audio-badges">
@@ -46,7 +61,9 @@ export function SentenceAudioBar() {
         )}
         <details className="rd-audio-settings">
           <summary>
-            <Settings2 size={15} /> 播放设置
+            <Settings2 size={15} />
+            <span className="rd-audio-wide">播放设置</span>
+            <span className="rd-audio-compact-label">设置</span>
           </summary>
           <div className="rd-audio-settings-body">
             <div className="rd-audio-toggles">
@@ -93,7 +110,7 @@ export function SentenceAudioBar() {
                 <select value={p.autoAdvance} onChange={(e) => engine.setPrefs({ autoAdvance: e.target.value as "off" | "next" | "completed" })}>
                   <option value="off">单课停止</option>
                   <option value="next">📻 顺序续播下一课</option>
-                  <option value="completed">📻 只播已精读课文</option>
+                  <option value="completed">📻 只播已完成课文</option>
                 </select>
               </label>
               <label>
@@ -142,13 +159,13 @@ function MiniPlayer() {
         : s.statusState === "ended"
           ? "播放完成"
           : "已暂停";
-  const radio = { off: "单课", next: "续播", completed: "精读台" }[p.autoAdvance];
+  const radio = { off: "单课", next: "续播", completed: "已完成" }[p.autoAdvance];
   const jump = () => {
     const id = s.currentId ?? engine.sentences[0]?.id;
     if (id) document.querySelector(`[data-sentence-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: "center", behavior: "smooth" });
   };
   return (
-    <aside className="rd-mini" aria-label="课文听读迷你播放器">
+    <aside className={`rd-mini${s.playing ? " is-playing" : ""}`} aria-label="课文听读迷你播放器">
       <button type="button" className="rd-mini-info" onClick={jump} title="定位到当前朗读句子">
         <strong>{s.currentId ? `${lesson.id} · ${s.currentId}` : "课文听读"}</strong>
         <span>{mini}</span>
@@ -175,7 +192,7 @@ function MiniPlayer() {
         <button
           type="button"
           className={`rd-mini-radio${p.autoAdvance !== "off" ? " is-on" : ""}`}
-          title="电台续播：单课停止 / 顺序续播下一课 / 只播已精读课文"
+          title="电台续播：单课停止 / 顺序续播下一课 / 只播已完成课文"
           onClick={() => {
             const order = ["off", "next", "completed"] as const;
             engine.setPrefs({ autoAdvance: order[(order.indexOf(p.autoAdvance) + 1) % 3] });

@@ -32,7 +32,7 @@ export type Route =
   /** 语法索引：tag 为语法标签，topic 为语法专题。 */
   | { page: "grammar"; book: BookId; tag?: string; topic?: string }
   | { page: "grammar-map"; lang: "en" | "ja" }
-  | { page: "bookmarks"; review?: boolean }
+  | { page: "bookmarks"; review?: boolean; lang?: "en" | "ja" }
   | { page: "irregular"; verb?: string }
   | { page: "tool"; tool: ToolId; rest: string[]; params: Record<string, string> }
   | { page: "atlas"; topic?: string; level?: string; q?: string; view?: string }
@@ -96,7 +96,10 @@ export function parse(hash: string): Location {
   } else if (seg[0] === "grammar-map") {
     route = { page: "grammar-map", lang: seg[1] === "ja" ? "ja" : "en" };
   } else if (seg[0] === "bookmarks") {
-    route = { page: "bookmarks", review: seg[1] === "review" };
+    const review = seg[1] === "review";
+    const rawLang = params.get("lang");
+    const lang = rawLang === "en" || rawLang === "ja" ? rawLang : undefined;
+    route = { page: "bookmarks", review, ...(review && lang ? { lang } : {}) };
   } else if (seg[0] === "irregular") {
     route = { page: "irregular", verb: seg[1] ? safeDecode(seg[1]) : undefined };
   } else if (TOOLS.includes(seg[0] as ToolId)) {
@@ -162,6 +165,7 @@ export function href(route: Route, word?: string | null) {
     base = `#/grammar-map/${route.lang}`;
   } else if (route.page === "bookmarks") {
     base = route.review ? "#/bookmarks/review" : "#/bookmarks";
+    if (route.review && route.lang) params.set("lang", route.lang);
   } else if (route.page === "irregular") {
     base = route.verb ? `#/irregular/${encodeURIComponent(route.verb)}` : "#/irregular";
   } else if (route.page === "tool") {

@@ -9,11 +9,13 @@ import {
   setCustomAssetBaseUrl,
 } from "../config";
 import type { BookId } from "../atlas/types";
+import { useCourseProgress } from "../course/progress";
 import { go } from "../lib/router";
 import { exportAnkiCsv } from "../store/anki";
 import { applySpellSetting } from "../store/session";
 import { isMastered } from "../store/srs";
 import { BackupBox, ContentSourceBox, SyncBox } from "../hub/MeData";
+import { WeeklyReview } from "../hub/WeeklyReview";
 import { clearKnown, dayKey, resetProgress, store, useStore, type Settings } from "../store/store";
 import { levelClass } from "../ui/EntryView";
 import { Heatmap } from "../ui/Heatmap";
@@ -27,7 +29,7 @@ import { streakOf } from "./Today";
 
 export function Me() {
   const atlas = useAtlas();
-  const progress = useStore((s) => s.progress);
+  const { progress, reader } = useCourseProgress();
   const settings = useStore((s) => s.settings);
   const saveError = useStore((s) => s.saveError);
   useEffect(() => hintOnce("me"), []);
@@ -86,7 +88,7 @@ export function Me() {
       return cards.filter((x) => (i === 0 ? x.due <= end.getTime() : x.due >= start.getTime() && x.due <= end.getTime())).length;
     });
     const lessons = progress.lessons ?? {};
-    const doneLessons = Object.values(lessons).filter((l) => l.status === "done").length;
+    const doneLessons = atlas.units.reduce((n, u) => n + (lessons[u.id]?.status === "done" ? 1 : 0), 0);
     const totalListens = Object.values(lessons).reduce((sum, l) => sum + (l.listenCount ?? 0), 0);
     return {
       learned: cards.length,
@@ -98,7 +100,7 @@ export function Me() {
       doneLessons,
       totalListens,
     };
-  }, [progress]);
+  }, [atlas.units, progress]);
 
   const bookStats = useMemo(() => {
     const lessons = progress.lessons ?? {};
@@ -129,7 +131,7 @@ export function Me() {
         vocabMastered,
       };
     });
-  }, [atlas, progress.cards, progress.lessons]);
+  }, [atlas, progress]);
 
   const set = (patch: Partial<Settings>) => store.settings(patch);
   const downloadAnki = () => {
@@ -156,12 +158,12 @@ export function Me() {
         <div>
           <dt>连续学习</dt>
           <dd>
-            {streakOf(progress.days)}
+            {streakOf(progress.days, reader)}
             <small>天</small>
           </dd>
         </div>
         <div>
-          <dt>已完课文</dt>
+          <dt>已完成课文</dt>
           <dd>
             {stats.doneLessons}
             <small>/{atlas.units.length}</small>
@@ -190,6 +192,8 @@ export function Me() {
           </dd>
         </div>
       </dl>
+
+      <WeeklyReview />
 
       <section className="panel" style={{ marginBottom: 18 }}>
         <div className="panel-head">
@@ -239,7 +243,7 @@ export function Me() {
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, color: "var(--ink-3)", fontVariantNumeric: "tabular-nums" }}>
                   <span>
-                    完课 <b style={{ color: "var(--ink)" }}>{done}</b>/{totalUnits}
+                    完成课文 <b style={{ color: "var(--ink)" }}>{done}</b>/{totalUnits}
                     {learning > 0 ? ` · 在学 ${learning}` : ""}
                   </span>
                   <span>

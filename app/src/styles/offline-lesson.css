@@ -1,0 +1,179 @@
+/* 精读更多菜单 · 离线课文 Sheet */
+.off-head {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 16px;
+  padding-right: 44px;
+}
+.off-title {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(22px, 3.4vw, 27px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.off-sub {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.off-options {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0 0 14px;
+}
+.off-label {
+  margin: 0 0 7px;
+  color: var(--ink-3);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.off-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px 13px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--card);
+  cursor: pointer;
+  transition: border-color 0.18s var(--ease), background-color 0.18s var(--ease), box-shadow 0.18s var(--ease);
+}
+.off-option:hover {
+  border-color: var(--line-strong);
+}
+.off-option.is-on {
+  border-color: var(--terra);
+  background: var(--terra-soft);
+  box-shadow: 0 0 0 1px var(--terra);
+}
+.off-option.is-disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.off-option:focus-within {
+  outline: 2px solid var(--terra);
+  outline-offset: 2px;
+}
+.off-option input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  accent-color: var(--terra);
+}
+.off-option > svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--terra-ink);
+}
+.off-option-body {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.off-option-body strong {
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.off-option-body small {
+  color: var(--ink-3);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.off-progress {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+.off-progress-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+.off-bar {
+  height: 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper-2);
+  overflow: hidden;
+}
+.off-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--terra);
+  transition: width 0.2s var(--ease);
+}
+.off-status {
+  margin: 0 0 12px;
+  padding: 9px 12px;
+  border-radius: var(--r-sm);
+  background: var(--paper-2);
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.off-status.off-ok {
+  background: var(--sage-soft);
+  color: var(--ink);
+}
+.off-status.off-warn {
+  background: var(--ochre-soft);
+  color: var(--ink);
+}
+.off-status.off-error {
+  background: var(--terra-soft);
+  color: var(--terra-ink);
+}
+.off-status.off-info {
+  background: var(--sky-soft);
+  color: var(--ink);
+}
+.off-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+.off-actions .btn {
+  gap: 6px;
+  min-height: 40px;
+}
+.off-hint {
+  margin: 12px 0 0;
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.off-spin {
+  animation: spin 0.8s linear infinite;
+}
+@media (max-width: 520px) {
+  .off-actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .off-spin {
+    animation: none;
+  }
+  .off-bar > span,
+  .off-option {
+    transition: none;
+  }
+}

@@ -12,6 +12,7 @@ import {
   type JpBookmark,
   type NceBookmark,
 } from "../course/readerState";
+import { BookmarkFocus } from "../grammar/BookmarkFocus";
 import { BookmarkReview } from "../grammar/BookmarkReview";
 import { bookFull, bookmarkAudioUrl, bookmarkBook, bookmarkText, type Lang } from "../grammar/shared";
 import { Mark } from "../grammar/ui";
@@ -20,8 +21,10 @@ import { href, type Route } from "../lib/router";
 import "../styles/grammar.css";
 
 export function BookmarksPage({ route }: { route: Extract<Route, { page: "bookmarks" }> }) {
-  useEffect(() => window.scrollTo(0, 0), [route.review]);
-  return <div className="page gr-page">{route.review ? <BookmarkReview /> : <BookmarkList />}</div>;
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [route.review, route.lang]);
+  return <div className="page gr-page">{route.review ? <BookmarkReview lang={route.lang} /> : <BookmarkList />}</div>;
 }
 
 interface Removed {
@@ -157,6 +160,7 @@ function BookmarkList() {
           </button>
         </div>
       </div>
+      <BookmarkFocus items={all} lang={lang} />
       <div className="gr-bm-list">
         {items.length ? (
           items.map((b) => <BookmarkCard key={`${b.lang}|${bookmarkKey(b)}`} b={b} query={query} onRemove={() => remove(b)} />)

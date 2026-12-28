@@ -1,0 +1,204 @@
+/* 今日 · 紧凑今日计划与折叠的详细进度。颜色全部走主题变量。 */
+
+.daily-plan {
+  margin: 0 0 12px;
+  padding: 14px 16px;
+  border-radius: var(--r);
+  border: 1px solid var(--line);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+}
+.daily-plan-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.daily-plan-head h2 {
+  margin: 0;
+  font: 600 clamp(17px, 2.2vw, 20px) / 1.25 var(--serif);
+  color: var(--ink);
+}
+.daily-plan-head > span {
+  flex: none;
+  font: 500 12px / 1.2 var(--sans);
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.daily-plan-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.daily-plan-task {
+  display: grid;
+  gap: 6px;
+  padding: 10px 0;
+}
+.daily-plan-task + .daily-plan-task {
+  border-top: 1px solid var(--line);
+}
+.daily-plan-task:last-child {
+  padding-bottom: 2px;
+}
+.daily-plan-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.daily-plan-title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 14.5px / 1.35 var(--serif);
+  color: var(--ink);
+}
+.daily-plan-title svg {
+  flex: none;
+  color: var(--terra);
+}
+.daily-plan-count {
+  flex: none;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--terra-soft);
+  color: var(--terra-ink);
+  font: 600 12px / 1.2 var(--sans);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.daily-plan-meta {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+}
+.daily-plan-cta {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--ink-2);
+  font: 500 13px / 1 var(--sans);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color 0.2s var(--ease),
+    color 0.2s,
+    background-color 0.2s,
+    transform 0.25s var(--spring);
+}
+.daily-plan-cta:hover {
+  border-color: var(--ink-4);
+  color: var(--ink);
+  background: var(--card-2);
+}
+.daily-plan-cta:active {
+  transform: scale(0.97);
+}
+.daily-plan-cta:focus-visible {
+  outline: 2px solid var(--terra);
+  outline-offset: 2px;
+}
+.daily-plan-cta.is-priority {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.daily-plan-cta.is-priority:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.daily-plan-empty {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+/* 原待办区：默认折叠为详细进度，保留全部链接。 */
+.daily-plan-more {
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+}
+.daily-plan-more > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 16px;
+  list-style: none;
+  cursor: pointer;
+  border-radius: inherit;
+}
+.daily-plan-more > summary::-webkit-details-marker {
+  display: none;
+}
+.daily-plan-more > summary::marker {
+  content: "";
+}
+.daily-plan-more > summary:focus-visible {
+  outline: 2px solid var(--terra);
+  outline-offset: -2px;
+}
+.daily-plan-more-title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font: 600 clamp(15px, 2vw, 17px) / 1.3 var(--serif);
+  color: var(--ink);
+}
+.daily-plan-more-chevron {
+  flex: none;
+  color: var(--ink-3);
+  transition: transform 0.2s var(--ease);
+}
+.daily-plan-more[open] > summary {
+  border-bottom: 1px solid var(--line);
+}
+.daily-plan-more[open] .daily-plan-more-chevron {
+  transform: rotate(180deg);
+}
+.daily-plan-more-body {
+  padding: 12px;
+}
+
+@media (max-width: 559px) {
+  .daily-plan {
+    padding: 12px 14px;
+  }
+  .daily-plan-more > summary {
+    padding: 10px 13px;
+  }
+  .daily-plan-more-body {
+    padding: 10px;
+  }
+  .daily-plan-meta {
+    font-size: 12px;
+  }
+  .daily-plan-cta {
+    height: 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .daily-plan-cta,
+  .daily-plan-more-chevron {
+    transition: none;
+  }
+}

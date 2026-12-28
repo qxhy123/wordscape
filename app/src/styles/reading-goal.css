@@ -1,0 +1,238 @@
+/* 今日 · 今日精读目标：一行摘要、紧凑进度条与展开的设置面板。 */
+
+.reading-goal {
+  margin: 0 0 2px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.reading-goal-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  min-height: 28px;
+}
+.reading-goal-label {
+  flex: none;
+  font: 600 12.5px / 1.3 var(--sans);
+  color: var(--ink-2);
+}
+.reading-goal-count {
+  flex: none;
+  font: 600 12.5px / 1.2 var(--sans);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.reading-goal-track {
+  flex: 1 1 48px;
+  min-width: 36px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+.reading-goal-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--terra);
+  transition: width 0.25s var(--ease);
+}
+.reading-goal.is-done .reading-goal-fill {
+  background: var(--sage);
+}
+.reading-goal-off {
+  flex: 1;
+  min-width: 0;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.reading-goal-badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--sage-soft);
+  color: var(--sage-ink);
+  font: 600 11.5px / 1.3 var(--sans);
+  white-space: nowrap;
+}
+.reading-goal-badge svg {
+  flex: none;
+}
+.reading-goal-edit {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--ink-2);
+  font: 500 12px / 1 var(--sans);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color 0.2s var(--ease),
+    color 0.2s,
+    background-color 0.2s,
+    transform 0.25s var(--spring);
+}
+.reading-goal-edit:hover {
+  border-color: var(--ink-4);
+  color: var(--ink);
+  background: var(--card-2);
+}
+.reading-goal-edit:active {
+  transform: scale(0.97);
+}
+.reading-goal-edit:focus-visible {
+  outline: 2px solid var(--terra);
+  outline-offset: 2px;
+}
+
+.reading-goal-panel {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--card-2);
+}
+.reading-goal-fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.reading-goal-fieldset legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font: 600 12px / 1.3 var(--sans);
+  color: var(--ink-3);
+}
+.reading-goal-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.reading-goal-option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--ink-2);
+  font: 500 12.5px / 1 var(--sans);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color 0.2s var(--ease),
+    color 0.2s,
+    background-color 0.2s;
+}
+.reading-goal-option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.reading-goal-option:hover {
+  border-color: var(--ink-4);
+  color: var(--ink);
+}
+.reading-goal-option.is-selected {
+  border-color: var(--terra);
+  background: var(--terra-soft);
+  color: var(--terra-ink);
+  font-weight: 600;
+}
+.reading-goal-option:focus-within {
+  outline: 2px solid var(--terra);
+  outline-offset: 2px;
+}
+.reading-goal-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.reading-goal-save,
+.reading-goal-cancel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font: 500 12.5px / 1 var(--sans);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color 0.2s var(--ease),
+    color 0.2s,
+    background-color 0.2s,
+    transform 0.25s var(--spring);
+}
+.reading-goal-save {
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+.reading-goal-cancel {
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--ink-2);
+}
+.reading-goal-cancel:hover {
+  border-color: var(--ink-4);
+  color: var(--ink);
+}
+.reading-goal-save:active,
+.reading-goal-cancel:active {
+  transform: scale(0.97);
+}
+.reading-goal-save:focus-visible,
+.reading-goal-cancel:focus-visible {
+  outline: 2px solid var(--terra);
+  outline-offset: 2px;
+}
+
+@media (max-width: 559px) {
+  .reading-goal-row {
+    gap: 5px 6px;
+  }
+  .reading-goal-label,
+  .reading-goal-count {
+    font-size: 12px;
+  }
+  .reading-goal-edit {
+    height: 28px;
+  }
+  .reading-goal-option,
+  .reading-goal-save,
+  .reading-goal-cancel {
+    height: 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reading-goal-fill,
+  .reading-goal-edit,
+  .reading-goal-option,
+  .reading-goal-save,
+  .reading-goal-cancel {
+    transition: none;
+  }
+}

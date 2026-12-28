@@ -70,7 +70,9 @@ export function GrammarMapPage({ route }: { route: Extract<Route, { page: "gramm
   }, [lang]);
   const tax = taxonomyOf(lang);
   const buckets = useMemo(() => (idx ? buildBuckets(lang, idx, tax) : null), [idx, lang, tax]);
-  useEffect(() => window.scrollTo(0, 0), [topicId]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [topicId]);
 
   if (error) return <LoadError error={error} />;
   if (!idx || !buckets) return <Loading text={`正在整理${COPY[lang].span}语法专题…`} />;

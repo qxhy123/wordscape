@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import type { Accent, BookId } from "../atlas/types";
+import { updateReaderState } from "../course/readerState";
 import { idbAvailable, idbGet, idbPut } from "./idb";
 import type { CardState, Grade } from "./srs";
 
@@ -132,7 +133,7 @@ export const defaultSettings: Settings = {
   dataset: "open",
   ambience: "off",
   ambienceVolume: 0.45,
-  splash: true,
+  splash: false,
   activeBook: 1,
   lessonView: "both",
   lessonRate: 1,
@@ -721,6 +722,10 @@ export function importBackup(text: string): { ok: true; cards: number } | { ok: 
 
 export function resetProgress() {
   state = { ...state, progress: emptyProgress(state.progress.datasetId) };
+  updateReaderState((s) => {
+    delete s.nceCompleted;
+    delete s.jpCompleted;
+  });
   emit();
   markDirty();
   flush();

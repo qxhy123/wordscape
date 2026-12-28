@@ -548,9 +548,6 @@
   border: 1px solid var(--line-strong);
   transition: color 0.18s, border-color 0.18s, background-color 0.18s;
 }
-.tabbar {
-  grid-template-columns: repeat(5, 1fr);
-}
 .nce-back-link {
   white-space: nowrap;
   flex-shrink: 0;

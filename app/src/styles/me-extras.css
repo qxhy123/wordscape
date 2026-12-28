@@ -608,6 +608,28 @@
   border-color: var(--terra);
 }
 
+/* ---------- Me stat strip: even 2/3/6 column layout for six metrics ---------- */
+
+.me .stat-strip {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.me .stat-strip > div:last-child {
+  grid-column: auto;
+}
+
+@media (min-width: 760px) {
+  .me .stat-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .me .stat-strip {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 520px) {
   .hm-grid {
     grid-auto-columns: minmax(15px, 1fr);

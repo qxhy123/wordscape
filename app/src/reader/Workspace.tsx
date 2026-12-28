@@ -9,6 +9,19 @@ import { SourcePane } from "./SourcePane";
 import type { ReaderSentence } from "./types";
 
 const NARROW_Q = "(max-width: 1080px)";
+function scrollSourceSentence(root: HTMLElement, id: string, narrow: boolean, smooth?: boolean) {
+  const btn = root.querySelector<HTMLElement>(`.rd-src-sentence[data-sid="${id}"]`);
+  const pane = root.querySelector<HTMLElement>(".rd-source");
+  if (!btn || !pane) return;
+  const b = btn.getBoundingClientRect();
+  if (!narrow) {
+    const p = pane.getBoundingClientRect();
+    if (b.top < p.top + 48 || b.bottom > p.bottom - 24)
+      btn.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "nearest" });
+  } else if (b.top < 24 || b.bottom > window.innerHeight - 60) {
+    btn.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+}
 function useNarrow() {
   return useSyncExternalStore(
     (f) => {
@@ -91,25 +104,26 @@ export function Workspace({ sentences, navOrder, matchSet, selectedId, scrollReq
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  // 恢复上次句：初次渲染无深链、无过滤且不是第一句时，复用滚动机制定位原文句
+  const restoreRef = useRef(!filtered && !scrollReq && selectedId && selectedId !== allIds[0] ? selectedId : "");
+  useEffect(() => {
+    const id = restoreRef.current;
+    if (!id) return;
+    const raf = requestAnimationFrame(() => {
+      if (rootRef.current) scrollSourceSentence(rootRef.current, id, narrow);
+    });
+    return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   useEffect(() => {
     if (!scrollReq || !rootRef.current) return;
     const { id, opts } = scrollReq;
     const root = rootRef.current;
     const raf = requestAnimationFrame(() => {
-      if (opts.scrollSource) {
-        const btn = root.querySelector<HTMLElement>(`.rd-src-sentence[data-sid="${id}"]`);
-        const pane = root.querySelector<HTMLElement>(".rd-source");
-        if (btn && pane) {
-          const b = btn.getBoundingClientRect();
-          if (!narrow) {
-            const p = pane.getBoundingClientRect();
-            if (b.top < p.top + 48 || b.bottom > p.bottom - 24) btn.scrollIntoView({ behavior: opts.smooth ? "smooth" : "auto", block: "nearest" });
-          } else if (b.top < 24 || b.bottom > window.innerHeight - 60) {
-            btn.scrollIntoView({ behavior: "smooth", block: "center" });
-          }
-        }
-      }
-      if (opts.scrollAnalysis) {
+      if (opts.scrollSource) scrollSourceSentence(root, id, narrow, opts.smooth);
+      // 窄屏原文与拆解同页滚动会互相打断，优先保证目标原文句可见；note/view 由句卡自身定位
+      if (opts.scrollAnalysis && !(narrow && opts.scrollSource)) {
         if (!narrow && !allExpanded) {
           const pane = root.querySelector<HTMLElement>(".rd-analysis-pane");
           if (pane && pane.getBoundingClientRect().top < 12) pane.scrollIntoView({ behavior: "smooth", block: "start" });

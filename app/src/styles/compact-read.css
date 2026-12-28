@@ -1,0 +1,287 @@
+/* 精读页手机紧凑布局：压缩抬头与原文前置区，让正文第一句进入首屏；桌面样式不变。 */
+@media (max-width: 759px) {
+  .rd-page {
+    padding-top: 8px;
+  }
+
+  /* ---------- 紧凑抬头：标题 + 返回一行，分析开关 + 更多一行 ---------- */
+  .rd-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 6px;
+    margin-bottom: 4px;
+  }
+  .rd-crumbs {
+    flex: 0 0 32px;
+    margin: 0;
+  }
+  .rd-crumbs .eyebrow {
+    display: none;
+  }
+  .rd-back {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    gap: 0;
+  }
+  .rd-back .rd-back-text {
+    display: none;
+  }
+  .rd-title {
+    order: 2;
+    flex: 1 1 calc(100% - 38px);
+    min-width: 0;
+    margin: 0;
+    font-size: 21px;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .rd-meta {
+    order: 3;
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.35;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .rd-paired {
+    order: 5;
+    flex: 1 1 100%;
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .rd-actions {
+    order: 4;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    gap: 4px;
+    margin: 0;
+  }
+  .rd-actions .chip-btn {
+    height: 32px;
+    padding: 0 10px;
+    font-size: 12.5px;
+    gap: 4px;
+  }
+  .rd-actions .chip-btn svg {
+    width: 14px;
+    height: 14px;
+    flex: none;
+  }
+  .rd-options-menu[hidden] {
+    display: none;
+  }
+  .rd-options-menu {
+    top: calc(100% + 6px);
+    left: auto;
+    right: 0;
+    z-index: 70;
+    min-width: 196px;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - var(--top) - 100px);
+    overflow-y: auto;
+    padding: 8px;
+    gap: 4px;
+  }
+  .rd-options-menu .chip-btn {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 36px;
+    padding: 0 10px;
+    font-size: 12.5px;
+    gap: 6px;
+    justify-content: flex-start;
+  }
+  .rd-more-item {
+    display: block;
+  }
+  .rd-more-item .chip-btn {
+    width: 100%;
+  }
+  .rd-more-sep {
+    display: block;
+    height: 1px;
+    margin: 2px 0;
+    background: var(--line);
+  }
+
+  /* ---------- 导读 / 词汇 / 句法图例：同一行折叠胶囊，展开占满整行 ---------- */
+  .rd-extras {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 6px;
+    margin: 6px 0;
+  }
+  .rd-extras > * {
+    min-width: 0;
+    margin: 0;
+  }
+  .rd-extras > .rd-brief,
+  .rd-extras > .rd-vocab,
+  .rd-extras > .rd-legend-fold {
+    flex: 0 1 auto;
+    padding: 0;
+    border-radius: 999px;
+    background: var(--card);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+  .rd-extras > .rd-vocab-empty {
+    flex: 1 1 100%;
+    padding: 10px 12px;
+    border-radius: var(--r);
+  }
+  .rd-extras > details > summary {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 32px;
+    padding: 0 7px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    list-style: none;
+  }
+  .rd-extras > details > summary::-webkit-details-marker {
+    display: none;
+  }
+  .rd-extras > details > summary::after {
+    content: "▾";
+    flex: none;
+    margin-left: auto;
+    font-size: 9px;
+    color: var(--ink-3);
+    transition: transform 0.15s var(--ease);
+  }
+  .rd-extras > details[open] > summary::after {
+    transform: rotate(180deg);
+  }
+  .rd-extras > .rd-brief > summary svg {
+    display: none;
+  }
+  .rd-extras > .rd-brief > summary .rd-muted,
+  .rd-extras > .rd-vocab > summary .rd-muted {
+    display: none;
+  }
+  .rd-extras > details[open] {
+    flex: 1 1 100%;
+    padding: 10px 12px;
+    border-radius: var(--r);
+    overflow: visible;
+  }
+  .rd-extras > details[open] > summary {
+    height: auto;
+    padding: 0;
+    white-space: normal;
+  }
+  .rd-extras .rd-brief-body {
+    margin-top: 8px;
+  }
+  .rd-extras .rd-brief-lead {
+    margin-bottom: 8px;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .rd-extras .rd-brief-block h3 {
+    margin: 10px 0 6px;
+  }
+  .rd-extras .rd-vocab-body {
+    margin-top: 8px;
+  }
+  .rd-extras .rd-legend {
+    margin: 8px 0 0;
+    font-size: 12px;
+  }
+
+  /* ---------- 原文前置区：缩小工具与段落留白 ---------- */
+  .rd-workspace {
+    margin: 6px 0 20px;
+    gap: 0;
+  }
+  .rd-source {
+    padding: 9px 12px 14px;
+    border-radius: var(--r);
+    font-size: 14px;
+  }
+  .rd-source-head {
+    gap: 4px;
+  }
+  .rd-source-head h2,
+  .rd-source-hint {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .rd-source-tools {
+    width: 100%;
+    flex-wrap: nowrap;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .rd-source-tools::-webkit-scrollbar {
+    display: none;
+  }
+  .rd-source-tools .chip-btn {
+    display: inline-flex;
+    align-items: center;
+    height: 28px;
+    padding: 0 8px;
+    font-size: 11px;
+    gap: 3px;
+  }
+  .rd-src-section h3 {
+    margin: 10px 0 4px;
+    font-size: 15px;
+  }
+  .rd-src-block + .rd-src-block {
+    margin-top: 6px;
+    padding-top: 6px;
+  }
+  .rd-para-label {
+    margin-bottom: 0;
+    font-size: 10.5px;
+  }
+  .rd-original {
+    margin: 2px 0 0;
+    font-size: 18px;
+    line-height: 1.7;
+  }
+  .rd-original[lang="ja"] {
+    font-size: 17px;
+    line-height: 1.75;
+  }
+  .rd-src-sentence {
+    margin: 2px 0;
+    padding: 3px 6px;
+  }
+  .rd-analysis-pane {
+    margin-top: 12px;
+  }
+  .rd-filter-banner {
+    margin-bottom: 8px;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+}

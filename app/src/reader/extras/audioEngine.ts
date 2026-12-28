@@ -166,7 +166,7 @@ export class SentenceAudioEngine extends EngineCore {
       }
       return this.status(
         this.snap.prefs.autoAdvance === "completed"
-          ? "📻 本册暂无其他已精读课文可续播（可先标记几课“已精读”或切回“顺序续播下一课”）。"
+          ? "📻 本册暂无其他已完成课文可续播（可先标记几课“已完成”或切回“顺序续播下一课”）。"
           : `📻 电台续播已到达本册最后一课（共播放本课 ${sel.spoken} 句）。`,
         "ended",
       );

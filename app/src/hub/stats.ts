@@ -1,6 +1,6 @@
 // 移植自原 home.js 的 collectStats：跨模块读取本机学习记录（工坊、难句收藏、旧版词光/日语词汇、造句草稿、口语剧）。
 // 只读旧 localStorage 键；言洲 App 自己的进度由 store/readerState 负责。
-import { JP_KEYS, readerState, todayStr } from "../course/readerState";
+import { JP_KEYS, readerState, todayStr, type ReaderState } from "../course/readerState";
 import { readLegacyJson } from "./legacy";
 
 export const NCE_VOLUMES = [1, 2, 3, 4] as const;
@@ -52,11 +52,45 @@ export interface HubStats {
     bookmarksDue: number;
   };
   spokenDone: number;
-  lastNce?: { book: number; lessonId: string; label?: string; title?: string };
-  lastJp?: { bookId: string; lessonId: string; label?: string; title?: string };
+  lastNce?: { book: number; lessonId: string; label?: string; title?: string; at?: number };
+  lastJp?: { bookId: string; lessonId: string; label?: string; title?: string; at?: number };
 }
 
 const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : 0);
+
+export interface CompletedLesson {
+  lang: "en" | "ja";
+  book: string;
+  lessonId: string;
+  at: number;
+}
+
+/** 投影 reader 中的课文完成记录：按 book + lessonId 去重，同一课保留较新的真实完成时间。 */
+export function completedLessons(reader: ReaderState): CompletedLesson[] {
+  const out: CompletedLesson[] = [];
+  const index = new Map<string, number>();
+  const add = (lang: "en" | "ja", table: Record<string, Record<string, number>> | undefined) => {
+    if (!table) return;
+    for (const [book, lessons] of Object.entries(table)) {
+      if (!lessons || typeof lessons !== "object") continue;
+      for (const [lessonId, raw] of Object.entries(lessons)) {
+        if (typeof raw !== "number" || !Number.isFinite(raw) || raw <= 0) continue;
+        const at = raw;
+        const key = `${book}|${lessonId}`;
+        const i = index.get(key);
+        if (i === undefined) {
+          index.set(key, out.length);
+          out.push({ lang, book, lessonId, at });
+        } else if (at > out[i].at) {
+          out[i] = { lang, book, lessonId, at };
+        }
+      }
+    }
+  };
+  add("en", reader.nceCompleted);
+  add("ja", reader.jpCompleted);
+  return out;
+}
 
 function countDrafts(raw: unknown): number {
   if (!Array.isArray(raw)) return 0;
@@ -79,10 +113,35 @@ function workshopOf(key: string): { due: number; done: number } {
   };
 }
 
-export function collectHubStats(): HubStats {
+/** 汇总口径：投影 reader 中的完成记录（0 表示已完成但日期未知），排除其他无效值。 */
+function countCompletedByBook(reader: ReaderState): Map<string, { en: number; ja: number }> {
+  const counts = new Map<string, { en: number; ja: number }>();
+  const seen = new Set<string>();
+  const add = (lang: "en" | "ja", table: Record<string, Record<string, number>> | undefined) => {
+    if (!table || typeof table !== "object") return;
+    for (const [book, lessons] of Object.entries(table)) {
+      if (!lessons || typeof lessons !== "object") continue;
+      for (const [lessonId, raw] of Object.entries(lessons)) {
+        if (raw !== 0 && !(typeof raw === "number" && Number.isFinite(raw) && raw > 0)) continue;
+        const key = `${lang}|${book}|${lessonId}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        const bucketKey = `${lang}|${book}`;
+        const bucket = counts.get(bucketKey) ?? { en: 0, ja: 0 };
+        bucket[lang] += 1;
+        counts.set(bucketKey, bucket);
+      }
+    }
+  };
+  add("en", reader.nceCompleted);
+  add("ja", reader.jpCompleted);
+  return counts;
+}
+
+export function collectHubStats(reader: ReaderState = readerState()): HubStats {
   const now = Date.now();
   const today = todayStr();
-  const reader = readerState();
+  const completedByBook = countCompletedByBook(reader);
 
   // 旧版词光（雅思词汇）进度
   const vocab = readLegacyJson<VocabStore>("nce-vocab-progress-v1", {});
@@ -101,7 +160,6 @@ export function collectHubStats(): HubStats {
 
   const workshopByBook: Record<number, { due: number; done: number }> = {};
   const nceByBook: Record<number, { done: number; written: number }> = {};
-  const nceCompleted = (reader.nceCompleted || {}) as Record<string, Record<string, number>>;
   let workshopDue = 0;
   let workshopTouched = 0;
   let firstDue: number | null = null;
@@ -113,7 +171,7 @@ export function collectHubStats(): HubStats {
     workshopDue += ws.due;
     workshopTouched += ws.done;
     if (ws.due > 0 && firstDue === null) firstDue = vol;
-    const done = Object.keys(nceCompleted[String(vol)] || {}).length;
+    const done = completedByBook.get(`en|${vol}`)?.en ?? 0;
     const written = countDrafts(readLegacyJson<unknown>(`nce-production-v1-book-${vol}`, []));
     nceByBook[vol] = { done, written };
     nceDone += done;
@@ -121,11 +179,10 @@ export function collectHubStats(): HubStats {
   }
 
   const jpByBook: HubStats["jp"]["byBook"] = {};
-  const jpCompleted = (reader.jpCompleted || {}) as Record<string, Record<string, number>>;
   let jpDone = 0;
   let jpDrafts = 0;
   for (const id of JP_KEYS) {
-    const done = Object.keys(jpCompleted[id] || {}).length;
+    const done = completedByBook.get(`ja|${id}`)?.ja ?? 0;
     const written = countDrafts(readLegacyJson<unknown>(`jp-production-v1-book-${id}`, []));
     const ws = workshopOf(`jp-workshop-v1-book-${id}`);
     jpByBook[id] = { done, written, wsDone: ws.done, wsDue: ws.due };

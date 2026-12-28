@@ -1,6 +1,6 @@
 // 逐句精读器：原站课文页（按段通读 + 逐句拆解）的 React 版本。
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { lessonLabel, loadCourseIndex, loadCourseLesson, loadPublic, type CourseIndex, type CourseLesson } from "../course/data";
 import { readerState, updateReaderState, useReaderState } from "../course/readerState";
 import { href, type Route } from "../lib/router";
@@ -19,8 +19,22 @@ import { taxonomyEn } from "../grammar/taxonomyEn";
 import { taxonomyJa } from "../grammar/taxonomyJa";
 import "../styles/read.css";
 import "../styles/read-card.css";
+import "../styles/compact-read.css";
 
 type ReadRoute = Extract<Route, { page: "read" }>;
+
+const COMPACT_READ_Q = "(max-width: 759px)";
+function useCompactRead() {
+  return useSyncExternalStore(
+    (cb) => {
+      const mq = window.matchMedia(COMPACT_READ_Q);
+      mq.addEventListener("change", cb);
+      return () => mq.removeEventListener("change", cb);
+    },
+    () => window.matchMedia(COMPACT_READ_Q).matches,
+    () => false,
+  );
+}
 
 let irregCache: Promise<IrregLookup> | null = null;
 const loadIrregLookup = () =>
@@ -67,6 +81,7 @@ function ReadLesson({ route, index, course }: { route: ReadRoute; index: CourseI
   const rs = useReaderState();
   const syntaxOn = rs.syntaxColor !== false;
   const irregOn = lang === "en" && rs.irregularColor !== false;
+  const compact = useCompactRead();
   const [focus, setFocus] = useState<readonly RoleId[]>(ALL_ROLES);
   const [lookup, setLookup] = useState<IrregLookup | null>(null);
   const [hideAnalysis, setHideAnalysis] = useState(false);
@@ -190,6 +205,7 @@ function ReadLesson({ route, index, course }: { route: ReadRoute; index: CourseI
   const prev = catIdx > 0 ? index.catalog[catIdx - 1] : undefined;
   const next = catIdx >= 0 ? index.catalog[catIdx + 1] : undefined;
   const brief = index.briefs[lesson.id] as LessonBrief | undefined;
+  const showLegend = syntaxOn || irregOn;
 
   return (
     <ReaderContext.Provider value={ctx}>
@@ -202,7 +218,7 @@ function ReadLesson({ route, index, course }: { route: ReadRoute; index: CourseI
         onActiveSentence={onAudioSentence}
       >
         <BlindRoot>
-          <ReadHeader sentenceCount={sentences.length} hideAnalysis={hideAnalysis} onToggleAnalysis={() => setHideAnalysis((v) => !v)} />
+          <ReadHeader sentenceCount={sentences.length} hideAnalysis={hideAnalysis} compact={compact} onToggleAnalysis={() => setHideAnalysis((v) => !v)} />
           <BlindBanner />
           {lang === "ja" && <JpWordPopover />}
           {matchSet && tag && (
@@ -222,11 +238,26 @@ function ReadLesson({ route, index, course }: { route: ReadRoute; index: CourseI
             </p>
           )}
           <SentenceAudioBar />
-          <div className="rd-extras">
-            {!matchSet && <ReadBrief brief={brief} />}
-            <LessonVocab />
-          </div>
-          {!hideAnalysis && <SyntaxLegend onFocus={setFocus} />}
+          {compact ? (
+            <div className="rd-extras">
+              {!matchSet && <ReadBrief brief={brief} />}
+              <LessonVocab />
+              {!hideAnalysis && showLegend && (
+                <details className="rd-legend-fold">
+                  <summary>句法图例</summary>
+                  <SyntaxLegend onFocus={setFocus} />
+                </details>
+              )}
+            </div>
+          ) : (
+            <>
+              <div className="rd-extras">
+                {!matchSet && <ReadBrief brief={brief} />}
+                <LessonVocab />
+              </div>
+              {!hideAnalysis && <SyntaxLegend onFocus={setFocus} />}
+            </>
+          )}
           <Workspace
             sentences={sentences}
             navOrder={navOrder}

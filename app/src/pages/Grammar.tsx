@@ -26,7 +26,9 @@ export function GrammarPage({ route }: { route: GrammarRoute }) {
       live = false;
     };
   }, [route.book]);
-  useEffect(() => window.scrollTo(0, 0), [route.book, route.tag, route.topic]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [route.book, route.tag, route.topic]);
 
   if (error) return <LoadError error={error} />;
   if (!index) return <Loading text="正在载入本册语法索引…" />;

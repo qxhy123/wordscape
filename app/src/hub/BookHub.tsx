@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { useMemo } from "react";
 import type { BookId } from "../atlas/types";
+import { useCourseProgress } from "../course/progress";
 import { JP_KEYS } from "../course/readerState";
 import { href, type Route, type ToolId } from "../lib/router";
 import "../styles/hub.css";
@@ -57,7 +58,8 @@ const JA_TOOLS: Tool[] = [
 
 /** 当前册的四个学习入口（放在书籍横幅里）。 */
 export function BookEntries({ book, firstLesson }: { book: BookId; firstLesson?: string }) {
-  const s = useMemo(collectHubStats, [book]);
+  const { reader } = useCourseProgress();
+  const s = useMemo(() => collectHubStats(reader), [reader]);
   const ws = book <= 4 ? s.workshop.byBook[book] : undefined;
   const jp = book >= 5 ? s.jp.byBook[JP_KEYS[book - 5]] : undefined;
   const wsDue = ws?.due ?? jp?.wsDue ?? 0;

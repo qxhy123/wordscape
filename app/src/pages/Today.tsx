@@ -11,19 +11,29 @@ import {
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { prefetch, useAtlas, useEntry } from "../atlas/context";
 import type { BookId, UnitSummary } from "../atlas/types";
+import { useCourseProgress } from "../course/progress";
+import { bookIdFromKey, type ReaderState } from "../course/readerState";
 import { go, openWord } from "../lib/router";
 import { cue } from "../lib/sound";
 import { hashSeed } from "../lib/text";
 import { TodayReading } from "../readings/TodayReading";
-import { hintOnce } from "../store/hints";
 import { planInfo } from "../store/plan";
 import { buildSession, masteredCount, todayPlan } from "../store/session";
 import { isMastered } from "../store/srs";
 import { dayKey, store, useStore } from "../store/store";
+import { completedLessons } from "../hub/stats";
 import { Highlight, levelClass, Pronounce } from "../ui/EntryView";
 import { Illustration } from "../ui/Illustration";
 import { Ring } from "../ui/Ring";
-import { TodayHub } from "../hub/TodayHub";
+import {
+  LANG_OPTIONS,
+  loadLangPref,
+  recentDateLabel,
+  saveLangPref,
+  TodayHub,
+  type LangPref,
+} from "../hub/TodayHub";
+import "../styles/compact-today.css";
 
 const Galaxy = lazy(() =>
   import("../galaxy/Galaxy").then((m) => ({ default: m.Galaxy })),
@@ -46,24 +56,49 @@ function formatDuration(sec: number) {
   return m > 0 ? `${m}分${String(s).padStart(2, "0")}秒` : `${s}秒`;
 }
 
-export function streakOf(days: Record<string, { r: number }>) {
+export function streakOf(days: Record<string, { r: number }>, reader: ReaderState) {
+  const active = new Set<string>();
+  for (const [key, stat] of Object.entries(days)) {
+    if (stat?.r > 0) active.add(key);
+  }
+  for (const item of completedLessons(reader)) {
+    active.add(dayKey(new Date(item.at)));
+  }
+  const now = new Date();
+  let offset = active.has(dayKey(now)) ? 0 : -1;
   let n = 0;
-  const d = new Date();
-  if (!(days[dayKey(d)]?.r > 0)) d.setDate(d.getDate() - 1);
-  while (days[dayKey(d)]?.r > 0) {
+  while (active.has(dayKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset)))) {
     n++;
-    d.setDate(d.getDate() - 1);
+    offset--;
   }
   return n;
 }
 
 export function Today({ paused = false }: { paused?: boolean }) {
   const atlas = useAtlas();
-  const progress = useStore((s) => s.progress);
+  const { progress, reader } = useCourseProgress();
   const settings = useStore((s) => s.settings);
   const [tick, setTick] = useState(() => Date.now());
+  const [lang, setLang] = useState<LangPref>(loadLangPref);
+  const lastNce = reader.lastNce as { book?: number; lessonId?: string; at?: number } | undefined;
+  const lastJp = reader.lastJp as { bookId?: string; lessonId?: string; at?: number } | undefined;
+  const pickLang = (v: LangPref) => {
+    setLang(v);
+    saveLangPref(v);
+  };
 
-  useEffect(() => hintOnce("today"), []);
+  // 最近精读：英语、日语按时间倒序，用 bookIdFromKey 与 atlas.units 匹配课文。
+  const recents = useMemo(() => {
+    const list: { lang: "en" | "ja"; unit: UnitSummary; at: number }[] = [];
+    const add = (l: "en" | "ja", book: BookId | undefined, lessonId?: string, at?: number) => {
+      if (!book || !lessonId) return;
+      const unit = atlas.units.find((u) => u.book === book && u.lessonId === lessonId);
+      if (unit) list.push({ lang: l, unit, at: Number(at) || 0 });
+    };
+    add("en", bookIdFromKey("en", lastNce?.book ?? 0), lastNce?.lessonId, lastNce?.at);
+    add("ja", bookIdFromKey("ja", lastJp?.bookId ?? ""), lastJp?.lessonId, lastJp?.at);
+    return list.sort((a, b) => b.at - a.at);
+  }, [atlas.units, lastNce, lastJp]);
 
   useEffect(() => {
     const refresh = () => setTick(Date.now());
@@ -96,7 +131,7 @@ export function Today({ paused = false }: { paused?: boolean }) {
 
   const now = new Date(tick);
   const today = progress.days[dayKey(now)];
-  const streak = streakOf(progress.days);
+  const streak = streakOf(progress.days, reader);
   const active =
     progress.session && !progress.session.finished ? progress.session : null;
   const total = plan.due.length + plan.fresh.length;
@@ -108,10 +143,65 @@ export function Today({ paused = false }: { paused?: boolean }) {
     [atlas, progress.mistakes],
   );
 
-  // Determine the hero "Continue Current Lesson" unit.
-  const { currentUnit, heroKicker, currentProg } = useMemo(() => {
+  // Hero unit: keep an unfinished lesson at hand, prefer the next unfinished in the same language.
+  const { currentUnit, heroKicker, heroRecent, currentProg } = useMemo(() => {
     const lessons = progress.lessons ?? {};
     const activeBook: BookId = settings.activeBook ?? 1;
+    const langOf = (book: BookId): "en" | "ja" =>
+      atlas.booksById.get(book)?.lang ?? atlas.units.find((u) => u.book === book)?.lang ?? "en";
+    const allowed = (l: "en" | "ja") => lang === "all" || lang === l;
+    const isDone = (u: UnitSummary) => lessons[u.id]?.status === "done";
+    const otherLang = (l: "en" | "ja"): "en" | "ja" => (l === "en" ? "ja" : "en");
+    const langBooks: Record<"en" | "ja", BookId[]> = { en: [], ja: [] };
+    for (const b of atlas.books) langBooks[langOf(b.id)].push(b.id);
+
+    const nextUnfinished = (targetLang: "en" | "ja", after?: UnitSummary): UnitSummary | undefined => {
+      const books = langBooks[targetLang];
+      if (after) {
+        const units = books.flatMap((bookId) => atlas.unitsByBook.get(bookId) ?? []);
+        const idx = units.findIndex((u) => u.id === after.id);
+        const ordered = idx >= 0 ? [...units.slice(idx + 1), ...units.slice(0, idx)] : units;
+        return ordered.find((u) => u.id !== after.id && !isDone(u));
+      }
+      const idx = books.indexOf(activeBook);
+      const ordered = idx > 0 ? [...books.slice(idx), ...books.slice(0, idx)] : books;
+      for (const bookId of ordered) {
+        const next = (atlas.unitsByBook.get(bookId) ?? []).find((u) => !isDone(u));
+        if (next) return next;
+      }
+      return undefined;
+    };
+
+    const recent = recents.find((r) => allowed(r.lang));
+    if (recent) {
+      const date = recentDateLabel(recent.at);
+      if (!isDone(recent.unit)) {
+        return {
+          currentUnit: recent.unit,
+          heroKicker: date ? `最近精读 · ${date}` : "最近精读",
+          heroRecent: true,
+          currentProg: lessons[recent.unit.id],
+        };
+      }
+      const next =
+        nextUnfinished(recent.lang, recent.unit) ??
+        (lang === "all" ? nextUnfinished(otherLang(recent.lang)) : undefined);
+      if (next) {
+        return {
+          currentUnit: next,
+          heroKicker: lessons[next.id]?.status === "learning" ? "继续当前课文" : "下一课推荐",
+          heroRecent: false,
+          currentProg: lessons[next.id],
+        };
+      }
+      return {
+        currentUnit: recent.unit,
+        heroKicker: date ? `已完成 · ${date} 回顾` : "已完成 · 回顾",
+        heroRecent: true,
+        currentProg: lessons[recent.unit.id],
+      };
+    }
+
     const lastUnit = progress.lastUnitId
       ? atlas.unitsById.get(progress.lastUnitId)
       : undefined;
@@ -120,38 +210,51 @@ export function Today({ paused = false }: { paused?: boolean }) {
     let picked: UnitSummary | undefined;
     let kicker = "开始新概念之旅";
 
-    if (lastUnit && lastProg?.status !== "done") {
-      picked = lastUnit;
-      kicker = "继续当前课文";
-    } else if (lastUnit && lastProg?.status === "done") {
-      const bookUnits = atlas.unitsByBook.get(lastUnit.book) ?? [];
-      const next = bookUnits.find(
-        (u) => u.num > lastUnit.num && lessons[u.id]?.status !== "done",
-      );
-      if (next) {
-        picked = next;
-        kicker = "下一课推荐";
-      } else {
+    if (lastUnit && allowed(langOf(lastUnit.book))) {
+      if (lastProg?.status !== "done") {
         picked = lastUnit;
-        kicker = "本册已完成 · 重温经典";
+        kicker = "继续当前课文";
+      } else {
+        const targetLang = langOf(lastUnit.book);
+        const next =
+          nextUnfinished(targetLang, lastUnit) ??
+          (lang === "all" ? nextUnfinished(otherLang(targetLang)) : undefined);
+        if (next) {
+          picked = next;
+          kicker = lessons[next.id]?.status === "learning" ? "继续当前课文" : "下一课推荐";
+        } else {
+          picked = lastUnit;
+          kicker = "本册已完成 · 重温经典";
+        }
       }
     }
 
     if (!picked) {
-      const bookUnits = atlas.unitsByBook.get(activeBook) ?? atlas.units;
+      const pickLang: "en" | "ja" = lang === "all" ? langOf(activeBook) : lang;
+      const firstBook = langBooks[pickLang][0];
+      const firstUnit =
+        firstBook !== undefined ? atlas.unitsByBook.get(firstBook)?.[0] : undefined;
       picked =
-        bookUnits.find((u) => lessons[u.id]?.status !== "done") ??
-        bookUnits[0] ??
+        nextUnfinished(pickLang) ??
+        (lang === "all" ? nextUnfinished(otherLang(pickLang)) : undefined) ??
+        firstUnit ??
         atlas.units[0];
-      kicker = lessons[picked?.id ?? ""] ? "继续当前课文" : "今日推荐课文";
+      kicker = picked && lessons[picked.id]
+        ? "继续当前课文"
+        : lang === "ja"
+          ? "日语推荐课文"
+          : lang === "en"
+            ? "英语推荐课文"
+            : "今日推荐课文";
     }
 
     return {
       currentUnit: picked,
       heroKicker: kicker,
+      heroRecent: false,
       currentProg: picked ? lessons[picked.id] : undefined,
     };
-  }, [atlas, progress.lastUnitId, progress.lessons, settings.activeBook]);
+  }, [atlas, progress.lastUnitId, progress.lessons, settings.activeBook, recents, lang]);
 
   const lessonTeaser = useMemo(() => {
     if (!currentUnit) return [];
@@ -160,6 +263,8 @@ export function Today({ paused = false }: { paused?: boolean }) {
       .filter((w): w is NonNullable<typeof w> => !!w)
       .slice(0, 5);
   }, [atlas, currentUnit]);
+
+  const recDone = currentProg?.status === "done";
 
   const startVocab = (opts?: {
     reviewOnly?: boolean;
@@ -209,11 +314,11 @@ export function Today({ paused = false }: { paused?: boolean }) {
   const mastered = masteredCount(progress);
   const doneLessons = useMemo(() => {
     const lessons = progress.lessons ?? {};
-    return Object.values(lessons).filter((l) => l.status === "done").length;
-  }, [progress.lessons]);
+    return atlas.units.reduce((n, u) => n + (lessons[u.id]?.status === "done" ? 1 : 0), 0);
+  }, [atlas.units, progress.lessons]);
 
   return (
-    <div className="page today">
+    <div className="page today compact-today">
       <header className="greet">
         <p className="eyebrow">
           {now.getMonth() + 1}月{now.getDate()}日 · 星期
@@ -222,6 +327,23 @@ export function Today({ paused = false }: { paused?: boolean }) {
         </p>
         <h1 className="display">{greeting(now.getHours())}，探索者。</h1>
       </header>
+
+      <div className="compact-today-lang">
+        <span>学习语言</span>
+        <div className="segmented compact-hub-filter" role="group" aria-label="筛选今日内容语言">
+          {LANG_OPTIONS.map(([k, label]) => (
+            <button
+              key={k}
+              type="button"
+              className={lang === k ? "is-on" : ""}
+              aria-pressed={lang === k}
+              onClick={() => pickLang(k)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
 
       {currentUnit && (
         <section className="journey nce-hero-lesson">
@@ -233,12 +355,16 @@ export function Today({ paused = false }: { paused?: boolean }) {
           />
           <div className="journey-body">
             <p className="eyebrow eyebrow-light">
-              {heroKicker} · 第{currentUnit.book}册 · {currentUnit.lessonLabel}
+              {heroKicker} · {atlas.booksById.get(currentUnit.book)?.title ?? `第${currentUnit.book}册`} ·{" "}
+              {currentUnit.lessonLabel}
             </p>
-            <h2 lang="en">{currentUnit.titleEn}</h2>
+            <h2 lang={currentUnit.lang === "ja" || currentUnit.book >= 5 ? "ja" : "en"}>
+              {currentUnit.titleEn}
+            </h2>
             <p className="journey-lede">
-              {currentUnit.titleZh}
-              {" · "}
+              {currentUnit.titleZh && currentUnit.titleZh !== currentUnit.lessonLabel
+                ? `${currentUnit.titleZh} · `
+                : ""}
               {currentUnit.lineCount} 句精读 · {formatDuration(currentUnit.duration)}
               {currentProg?.listenCount
                 ? ` · 已精听 ${currentProg.listenCount} 遍`
@@ -265,21 +391,27 @@ export function Today({ paused = false }: { paused?: boolean }) {
               <button
                 type="button"
                 className="btn btn-primary btn-xl"
-                onClick={() => go({ page: "lesson", id: currentUnit.id })}
-              >
-                <BookOpen size={19} />
-                {currentProg ? "继续精读本课" : "开始本课精读"}{" "}
-                <ArrowRight size={20} />
-              </button>
-              <button
-                type="button"
-                className="btn btn-glass"
                 onClick={() =>
-                  go({ page: "lesson", id: currentUnit.id, tab: "vocab" })
+                  heroRecent && currentUnit.lessonId
+                    ? go({ page: "read", book: currentUnit.book, lesson: currentUnit.lessonId })
+                    : go({ page: "lesson", id: currentUnit.id })
                 }
               >
-                <Sparkles size={16} /> 本课生词 ({currentUnit.vocab.length})
+                <BookOpen size={19} />
+                {heroRecent ? "继续精读" : currentProg ? "继续精读本课" : "开始本课精读"}{" "}
+                <ArrowRight size={20} />
               </button>
+              {currentUnit.vocab.length > 0 && (
+                <button
+                  type="button"
+                  className="btn btn-glass"
+                  onClick={() =>
+                    go({ page: "lesson", id: currentUnit.id, tab: "vocab" })
+                  }
+                >
+                  <Sparkles size={16} /> 本课生词 ({currentUnit.vocab.length})
+                </button>
+              )}
               <button
                 type="button"
                 className="btn btn-glass"
@@ -303,7 +435,29 @@ export function Today({ paused = false }: { paused?: boolean }) {
         </section>
       )}
 
-      <TodayHub />
+      <TodayHub
+        recommended={currentUnit?.lessonId ? `${currentUnit.book}/${currentUnit.lessonId}` : undefined}
+        lang={lang}
+        dateKey={dayKey(now)}
+        recommendedLesson={
+          currentUnit
+            ? {
+                lang: currentUnit.lang ?? atlas.booksById.get(currentUnit.book)?.lang ?? "en",
+                book: currentUnit.book,
+                unitId: currentUnit.id,
+                lessonId: currentUnit.lessonId,
+                label: currentUnit.lessonLabel,
+                title: currentUnit.titleEn,
+                lines: currentUnit.lineCount,
+                done: recDone,
+                started: Boolean(heroRecent || currentProg),
+              }
+            : undefined
+        }
+        vocabPlan={{ due: plan.due.length, fresh: plan.fresh.length }}
+        activeRemaining={active ? Math.max(0, active.steps.length - active.index) : undefined}
+        onStartVocab={() => startVocab()}
+      />
 
       <div className="today-grid">
         <section className="panel streak-panel nce-fsrs-card">
@@ -453,7 +607,7 @@ export function Today({ paused = false }: { paused?: boolean }) {
 
           <dl className="mini-stats">
             <div>
-              <dt>已完课文</dt>
+              <dt>已完成课文</dt>
               <dd>
                 {doneLessons}
                 <small>/{atlas.units.length}</small>
@@ -483,19 +637,17 @@ export function Today({ paused = false }: { paused?: boolean }) {
 
 function BookProgressStrip() {
   const atlas = useAtlas();
-  const cards = useStore((s) => s.progress.cards);
-  const lessons = useStore((s) => s.progress.lessons ?? {});
+  const { progress } = useCourseProgress();
+  const cards = progress.cards;
+  const lessons = progress.lessons;
   const activeBook = useStore((s) => s.settings.activeBook ?? 1);
 
   const booksStats = useMemo(() => {
     return atlas.books.map((book) => {
       const units = atlas.unitsByBook.get(book.id) ?? [];
       let done = 0;
-      let learning = 0;
       for (const u of units) {
-        const lp = lessons[u.id];
-        if (lp?.status === "done") done++;
-        else if (lp?.status === "learning") learning++;
+        if (lessons[u.id]?.status === "done") done++;
       }
       let vocabTotal = 0;
       let vocabSeen = 0;
@@ -513,7 +665,6 @@ function BookProgressStrip() {
       return {
         book,
         done,
-        learning,
         totalUnits: units.length || book.unitCount,
         vocabTotal,
         vocabSeen,
@@ -634,7 +785,7 @@ function BookProgressStrip() {
                   }}
                 >
                   <span>
-                    课文 <b style={{ color: "var(--ink)" }}>{done}</b>/
+                    完成课文 <b style={{ color: "var(--ink)" }}>{done}</b>/
                     {totalUnits}
                   </span>
                   <span>
@@ -731,7 +882,17 @@ function WordOfDay() {
         className="wotd-art"
       />
       <div className="wotd-body">
-        <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 8,
+            flexWrap: "wrap",
+            width: "100%",
+            minWidth: 0,
+            maxWidth: "100%",
+          }}
+        >
           <h3 className="eyebrow" style={{ margin: 0 }}>今日一词</h3>
           {firstUnit && (
             <span className={`chip chip-level ${levelClass(atlas.cefr[firstUnit.book - 1])}`}>

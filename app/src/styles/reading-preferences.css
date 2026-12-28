@@ -1,0 +1,168 @@
+/* 精读原文排版设置：设置弹层，以及只作用于原文字号 / 行距 / 字体的缩放规则。 */
+.rd-options-menu[hidden] {
+  display: none;
+}
+
+/* 基准值与现有样式一致；未设置偏好时不写任何覆盖，默认保留原样。 */
+.rd-page .rd-original {
+  --rd-base-size: 20px;
+  --rd-base-leading: 1.85;
+}
+.rd-page .rd-original[lang="ja"] {
+  --rd-base-size: 19px;
+  --rd-base-leading: 1.85;
+}
+.rd-page .rd-text {
+  --rd-base-size: 25px;
+  --rd-base-leading: 1.65;
+}
+.rd-page .rd-text[lang="ja"] {
+  --rd-base-size: 23px;
+  --rd-base-leading: 1.8;
+}
+@media (max-width: 759px) {
+  .rd-page .rd-original {
+    --rd-base-size: 18px;
+    --rd-base-leading: 1.7;
+  }
+  .rd-page .rd-original[lang="ja"] {
+    --rd-base-size: 17px;
+    --rd-base-leading: 1.75;
+  }
+}
+@media (max-width: 680px) {
+  .rd-page .rd-text {
+    --rd-base-size: 22px;
+  }
+}
+@media (min-width: 1280px) {
+  .rd-page .rd-original {
+    --rd-base-size: 22px;
+  }
+  .rd-page .rd-original[lang="ja"] {
+    --rd-base-size: 20px;
+  }
+  .rd-page .rd-text {
+    --rd-base-size: 28px;
+  }
+  .rd-page .rd-text[lang="ja"] {
+    --rd-base-size: 26px;
+  }
+}
+
+/* 仅改精读原文；点词按钮继承原文，盲听 blur 与手机布局不受影响。 */
+.rd-page[data-rd-size] .rd-original,
+.rd-page[data-rd-size] .rd-text {
+  font-size: calc(var(--rd-base-size) * var(--rd-font-scale, 1));
+}
+.rd-page[data-rd-leading] .rd-original,
+.rd-page[data-rd-leading] .rd-text {
+  line-height: calc(var(--rd-base-leading) * var(--rd-line-scale, 1));
+}
+.rd-page[data-rd-font="serif"] .rd-original,
+.rd-page[data-rd-font="serif"] .rd-text {
+  font-family: var(--serif);
+}
+.rd-page[data-rd-font="sans"] .rd-original,
+.rd-page[data-rd-font="sans"] .rd-text {
+  font-family: var(--sans);
+}
+
+/* ---------- 设置弹层 ---------- */
+.rd-prefs {
+  display: grid;
+}
+.rd-prefs .rd-prefs-head {
+  margin: 0 0 14px;
+  padding-right: 44px;
+}
+.rd-prefs .rd-prefs-title {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(22px, 3.4vw, 27px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.rd-prefs .rd-prefs-sub {
+  margin: 6px 0 0;
+  color: var(--ink-3);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.rd-prefs-preview {
+  margin: 0 0 6px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.rd-prefs .rd-prefs-tag {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--ink-3);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.rd-prefs .rd-prefs-preview p {
+  margin: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.rd-prefs .field {
+  padding: 12px 0;
+}
+.rd-prefs-range {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: min(230px, 100%);
+}
+.rd-prefs .rd-prefs-range input {
+  flex: 1;
+  width: 180px;
+  min-width: 140px;
+  accent-color: var(--terra);
+}
+.rd-prefs .rd-prefs-range b {
+  flex: none;
+  min-width: 42px;
+  text-align: right;
+  color: var(--ink-2);
+  font: 600 12.5px/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.rd-prefs .segmented {
+  max-width: 100%;
+}
+.rd-prefs-foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 4px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.rd-prefs .rd-prefs-reset {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+@media (max-width: 520px) {
+  .rd-prefs-range {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  .rd-prefs .rd-prefs-range input {
+    width: auto;
+    min-width: 0;
+  }
+  .rd-prefs-foot {
+    justify-content: stretch;
+  }
+  .rd-prefs .rd-prefs-reset {
+    width: 100%;
+  }
+}

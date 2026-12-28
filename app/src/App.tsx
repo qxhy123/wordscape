@@ -106,6 +106,10 @@ function Shell() {
   const focus = route.page === "learn";
 
   useEffect(() => {
+    if (route.page !== "today") setSplash(false);
+  }, [route.page]);
+
+  useEffect(() => {
     const on = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
       const typing = t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable;
