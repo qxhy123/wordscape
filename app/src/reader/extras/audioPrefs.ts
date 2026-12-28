@@ -3,9 +3,10 @@ import { contentUrl } from "../../config";
 import type { AudioEntry, CourseIndex, RawLesson, RawSentence } from "../../course/data";
 import { readerState, updateReaderState } from "../../course/readerState";
 
-export type AutoAdvance = "off" | "next" | "completed";
+export type AudioSpeed = "0.6" | "0.8" | "1" | "1.2" | "1.5";
+export type AutoAdvance = "off" | "next" | "completed" | "playlist";
 export interface AudioPrefs {
-  speed: "1" | "0.8";
+  speed: AudioSpeed;
   repetitions: "1" | "3";
   preferredStyle: "natural" | "classic";
   shadowGap: boolean;
@@ -29,12 +30,12 @@ export function loadAudioPrefs(): AudioPrefs {
   const pick = <K extends keyof AudioPrefs>(k: K, allowed: readonly AudioPrefs[K][]): AudioPrefs[K] =>
     allowed.includes(raw[k] as AudioPrefs[K]) ? (raw[k] as AudioPrefs[K]) : DEFAULTS[k];
   return {
-    speed: pick("speed", ["1", "0.8"]),
+    speed: pick("speed", ["0.6", "0.8", "1", "1.2", "1.5"]),
     repetitions: pick("repetitions", ["1", "3"]),
     preferredStyle: pick("preferredStyle", ["natural", "classic"]),
     shadowGap: raw.shadowGap === true,
     autoFollow: raw.autoFollow !== false,
-    autoAdvance: pick("autoAdvance", ["off", "next", "completed"]),
+    autoAdvance: pick("autoAdvance", ["off", "next", "completed", "playlist"]),
     sleepMinutes: pick("sleepMinutes", ["0", "15", "30", "45", "60"]),
   };
 }

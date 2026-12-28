@@ -1,9 +1,9 @@
 // 课文逐句听读引擎（原 assets/sentence-audio.js、japanese/assets/sentence-audio.js 的播放逻辑）：
-// 逐句播放、每句遍数、留白跟读、单句 / 整课循环、定时停止与电台续播。
+// 逐句播放、每句遍数、留白跟读、单句 / 整课 / A-B 范围循环、定时停止与电台 / 播放列表续播。
 import { stopAudio as stopAppAudio } from "../../lib/audio";
 import { bindElementVolume } from "../../lib/audioVolume";
 import { sourceLabel, type EntryResult } from "./audioPrefs";
-import { EngineCore, RADIO_KEY, type LoopMode, type PlayMode } from "./audioEngineCore";
+import { EngineCore, type LoopMode, type PlayMode } from "./audioEngineCore";
 
 export { RADIO_KEY, type AudioSnapshot, type LoopMode, type PlayMode } from "./audioEngineCore";
 
@@ -12,7 +12,10 @@ export class SentenceAudioEngine extends EngineCore {
     return new Promise((resolve) => {
       if (token !== this.gen) return resolve(false);
       const endAt = Date.now() + ms;
-      const tick = () => label && this.status(`${label}（剩余 ${(Math.max(0, endAt - Date.now()) / 1000).toFixed(1)}s）`, "gap");
+      const tick = () => {
+        if (token !== this.gen) return finish(false);
+        if (label) this.status(`${label}（剩余 ${(Math.max(0, endAt - Date.now()) / 1000).toFixed(1)}s）`, "gap");
+      };
       const interval = label ? window.setInterval(tick, 200) : 0;
       const timer = window.setTimeout(() => finish(true), ms);
       const finish = (ok: boolean) => {
@@ -31,14 +34,22 @@ export class SentenceAudioEngine extends EngineCore {
     const a = this.audio;
     return new Promise((resolve) => {
       if (token !== this.gen || !r.url || !r.entry) return resolve(false);
+      let seek: (() => void) | null = null;
       const finish = (ok: boolean) => {
         a.removeEventListener("ended", ended);
         a.removeEventListener("error", failed);
+        if (seek) {
+          a.removeEventListener("loadedmetadata", seek);
+          seek = null;
+        }
         this.finishers.delete(finish);
         if (token === this.gen) this.set({ playingId: null });
         resolve(ok);
       };
-      const ended = () => finish(true);
+      const ended = () => {
+        if (token !== this.gen) return finish(false);
+        finish(true);
+      };
       const failed = () => {
         if (token === this.gen) {
           this.set({ playing: false });
@@ -55,7 +66,8 @@ export class SentenceAudioEngine extends EngineCore {
       a.preservesPitch = true;
       a.dataset.sentenceId = s.id;
       if (offset > 0.05) {
-        const seek = () => {
+        seek = () => {
+          if (token !== this.gen) return;
           try {
             a.currentTime = Math.min(offset, Math.max(0, (a.duration || offset) - 0.05));
           } catch {
@@ -65,11 +77,19 @@ export class SentenceAudioEngine extends EngineCore {
         a.addEventListener("loadedmetadata", seek, { once: true });
       }
       this.mark(pos, true);
+      this.persistPosition(pos, offset);
       const notes = ((r.entry.notes as unknown[]) || [])
         .map((n) => (typeof n === "string" ? n : ((n as Record<string, string>)?.text ?? (n as Record<string, string>)?.explanation ?? (n as Record<string, string>)?.note ?? "")))
         .filter(Boolean);
       this.set({ note: notes.join(" ") });
-      const cycle = this.snap.loop !== "off" ? ` · ${this.snap.loop === "lesson" ? "整课" : "单句"}无限循环中` : "";
+      const cycle =
+        this.snap.loop === "range"
+          ? " · A-B 范围循环中"
+          : this.snap.loop === "lesson"
+            ? " · 整课无限循环中"
+            : this.snap.loop === "sentence"
+              ? " · 单句无限循环中"
+              : "";
       this.status(
         `${this.lesson.id} · ${s.id} · 原文第 ${pos + 1}/${this.sentences.length} 句 · 第 ${rep}/${count} 遍 · ${sourceLabel(r.entry, this.ja)}${cycle}`,
         "playing",
@@ -88,6 +108,12 @@ export class SentenceAudioEngine extends EngineCore {
     let pending = offset;
     for (let i = pos; i < this.sentences.length; i++) {
       if (token !== this.gen) return false;
+      const range = this.snap.loop === "range" ? this.snap.range : null;
+      if (range && i > range.b) break;
+      if (range && i < range.a) {
+        i = range.a - 1;
+        continue;
+      }
       const s = this.sentences[i];
       const r = this.entry(s.id);
       if (r.unspoken) continue;
@@ -96,11 +122,21 @@ export class SentenceAudioEngine extends EngineCore {
         this.status(`${s.id}：${r.reason}。连读已停止。`, "unavailable");
         return false;
       }
+      if (this.sleepExpired()) {
+        this.set({ playing: false });
+        this.status("⏱ 定时时间已到，已自动停止播放。", "ended");
+        return false;
+      }
       const count = Number(this.snap.prefs.repetitions);
       for (let rep = 1; rep <= count; rep++) {
         const off = pending;
         pending = 0;
         if (!(await this.playClip(i, r, token, rep, count, off))) return false;
+        if (this.sleepExpired()) {
+          this.set({ playing: false });
+          this.status("⏱ 定时时间已到，已自动停止播放。", "ended");
+          return false;
+        }
         if (this.snap.prefs.shadowGap) {
           const suffix = rep < count ? `请跟读，随后播第 ${rep + 1}/${count} 遍` : "请大声复述本句";
           if (!(await this.wait(this.shadowMs(r), token, `${s.id} · 🎤 留白跟读：${suffix}`))) return false;
@@ -110,11 +146,6 @@ export class SentenceAudioEngine extends EngineCore {
         }
       }
       if (mode === "sentence") break;
-      if (this.sleepExpired()) {
-        this.set({ playing: false });
-        this.status("⏱ 定时时间已到，已自动停止播放。", "ended");
-        return false;
-      }
       if (!this.snap.prefs.shadowGap && !(await this.wait(this.snap.sel.style === "natural" ? 150 : 350, token))) return false;
     }
     return token === this.gen;
@@ -126,28 +157,58 @@ export class SentenceAudioEngine extends EngineCore {
     this.cancel();
     this.resume = null;
     const token = this.gen;
+    let range: { a: number; b: number } | null = null;
+    let activeLoop = loop;
+    if (loop === "range") {
+      const r = this.snap.range;
+      if (r && r.a >= 0 && r.b < this.sentences.length && r.a <= r.b) {
+        range = { a: r.a, b: r.b };
+        if (pos < range.a || pos > range.b) pos = range.a;
+      } else {
+        activeLoop = "off";
+      }
+    }
     this.set({
       mode,
       playing: true,
       canResume: false,
-      loop,
-      loopSentenceId: loop === "sentence" ? this.sentences[pos].id : "",
+      resumeId: null,
+      loop: activeLoop,
+      loopSentenceId: activeLoop === "sentence" ? this.sentences[pos].id : "",
+      range: activeLoop === "range" ? range : null,
     });
     let cycle = 0;
     let start = pos;
     for (;;) {
       cycle++;
       if (!(await this.playRange(start, mode, token, cycle === 1 ? offset : 0))) {
-        if (token === this.gen) this.set({ playing: false, loop: "off", loopSentenceId: "" });
+        if (token === this.gen) this.set({ playing: false, loop: "off", loopSentenceId: "", range: null });
         return;
       }
-      const looping = mode === "lesson" ? loop === "lesson" : loop === "sentence";
+      const looping = mode === "lesson" ? activeLoop === "lesson" || activeLoop === "range" : activeLoop === "sentence";
       if (!looping) break;
-      this.status(`${mode === "lesson" ? "整课" : "单句"}无限循环 · 第 ${cycle} 轮完成，即将重新开始。`, "loop");
+      const liveLoop = this.snap.loop;
+      if (liveLoop === "off" || (activeLoop === "range" && liveLoop !== "range")) break;
+      this.status(
+        activeLoop === "range" && range
+          ? `A-B 范围无限循环（第 ${range.a + 1}–${range.b + 1} 句）· 第 ${cycle} 轮完成，即将重新开始。`
+          : `${mode === "lesson" ? "整课" : "单句"}无限循环 · 第 ${cycle} 轮完成，即将重新开始。`,
+        "loop",
+      );
       if (!(await this.wait(400, token))) return;
-      if (mode === "lesson") start = this.nextSpoken(0);
+      if (token !== this.gen) return;
+      const nowLoop = this.snap.loop;
+      if (nowLoop === "off" || (activeLoop === "range" && nowLoop !== "range")) break;
+      if (activeLoop === "range") {
+        const r = this.snap.range;
+        if (!r) break;
+        start = r.a;
+      } else if (mode === "lesson") start = this.nextSpoken(0);
     }
-    this.set({ playing: false, loop: "off", loopSentenceId: "" });
+    if (token !== this.gen) return;
+    this.set({ playing: false, loop: "off", loopSentenceId: "", range: null });
+    this.clearPosition();
+    this.set({ canResume: false, resumeId: null });
     const sel = this.snap.sel;
     if (mode === "lesson" && this.snap.prefs.autoAdvance !== "off") {
       if (this.sleepExpired()) return this.status("⏱ 定时时间已到，已自动停止播放。", "ended");
@@ -156,18 +217,16 @@ export class SentenceAudioEngine extends EngineCore {
         const entry = this.index.catalog.find((c) => c.id === next);
         this.status(`📻 本课播完，即将自动续播：${next}. ${entry?.title ?? ""}…`, "loop");
         if (!(await this.wait(1400, token))) return;
-        try {
-          sessionStorage.setItem(RADIO_KEY, `${this.book.id}/${next}`);
-        } catch {
-          // ignore
-        }
-        this.host.onAdvance?.(next);
+        if (token !== this.gen) return;
+        this.advanceTo(next);
         return;
       }
       return this.status(
-        this.snap.prefs.autoAdvance === "completed"
-          ? "📻 本册暂无其他已完成课文可续播（可先标记几课“已完成”或切回“顺序续播下一课”）。"
-          : `📻 电台续播已到达本册最后一课（共播放本课 ${sel.spoken} 句）。`,
+        this.snap.prefs.autoAdvance === "playlist"
+          ? `📻 播放列表已播完（共播放本课 ${sel.spoken} 句）。`
+          : this.snap.prefs.autoAdvance === "completed"
+            ? "📻 本册暂无其他已完成课文可续播（可先标记几课“已完成”或切回“顺序续播下一课”）。"
+            : `📻 电台续播已到达本册最后一课（共播放本课 ${sel.spoken} 句）。`,
         "ended",
       );
     }

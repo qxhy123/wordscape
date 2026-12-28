@@ -4,6 +4,7 @@ import type { CourseBook, CourseIndex, RawLesson } from "../../course/data";
 import { useCourseProgress } from "../../course/progress";
 import { go } from "../../lib/router";
 import { RADIO_KEY, SentenceAudioEngine, type AudioSnapshot } from "./audioEngine";
+import { useMediaControls } from "./useMediaControls";
 import "../../styles/read-extras.css";
 
 export interface ReadExtrasProps {
@@ -94,17 +95,46 @@ export function ReadExtrasProvider({ book, index, lesson, timeline = null, activ
       }),
     [book, index, lesson],
   );
-  useEffect(() => () => engine.destroy(), [engine]);
+  useEffect(() => {
+    const onPageHide = () => {
+      if (engine.getSnapshot().playing) engine.pause();
+    };
+    window.addEventListener("pagehide", onPageHide);
+    return () => {
+      window.removeEventListener("pagehide", onPageHide);
+      engine.destroy();
+    };
+  }, [engine]);
 
   // 电台续播：上一课播完跳过来后自动开播。
+  // 标记立即消费以避免残留；ref 延后一拍清理，让 StrictMode 重挂载时能再次开播。
+  const radioRef = useRef<string | null>(null);
   useEffect(() => {
+    const expected = `${book.id}/${lesson.id}`;
+    let mark: string | null = null;
     try {
-      if (sessionStorage.getItem(RADIO_KEY) !== `${book.id}/${lesson.id}`) return;
-      sessionStorage.removeItem(RADIO_KEY);
+      mark = sessionStorage.getItem(RADIO_KEY);
     } catch {
       return;
     }
+    if (mark !== null) {
+      try {
+        sessionStorage.removeItem(RADIO_KEY);
+      } catch {
+        // ignore
+      }
+    }
+    if (mark !== null && mark !== expected) {
+      radioRef.current = null;
+      return;
+    }
+    if (mark === expected) radioRef.current = expected;
+    if (radioRef.current !== expected) return;
     engine.playLesson();
+    const timer = window.setTimeout(() => {
+      if (radioRef.current === expected) radioRef.current = null;
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [engine, book.id, lesson.id]);
 
   const [blind, setBlind] = useState(() => {
@@ -164,25 +194,7 @@ export function ReadExtrasProvider({ book, index, lesson, timeline = null, activ
   }, [engine, toggleBlind, videoOpen]);
 
   // 系统媒体控件
-  useEffect(() => {
-    if (!("mediaSession" in navigator)) return;
-    const ms = navigator.mediaSession;
-    const bind = (a: MediaSessionAction, h: MediaSessionActionHandler | null) => {
-      try {
-        ms.setActionHandler(a, h);
-      } catch {
-        // unsupported action
-      }
-    };
-    bind("play", () => engine.toggle());
-    bind("pause", () => {
-      if (engine.getSnapshot().playing) engine.stop("已暂停播放。");
-    });
-    bind("stop", () => engine.stop());
-    bind("nexttrack", () => engine.step(1));
-    bind("previoustrack", () => engine.step(-1));
-    return () => (["play", "pause", "stop", "nexttrack", "previoustrack"] as const).forEach((a) => bind(a, null));
-  }, [engine]);
+  useMediaControls(engine, videoOpen);
 
   const value = useMemo<Ctx>(
     () => ({ book, index, lesson, timeline, activeSentenceId, engine, blind, toggleBlind, peeked, togglePeek, videoOpen, setVideoOpen }),

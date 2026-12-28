@@ -6,6 +6,46 @@
   display: none;
 }
 
+/* 播放器入口（PlayerPanel 自带按钮，沿用其 .player-open 视觉）与桌面迷你条入口 */
+.rd-audio-player {
+  display: inline-flex;
+  flex: none;
+  min-width: 0;
+}
+.rd-audio-player button svg {
+  flex: none;
+}
+.rd-mini .rd-mini-player-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font: 600 12px/1 var(--sans);
+  white-space: nowrap;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+}
+.rd-mini .rd-mini-player-btn svg {
+  flex: none;
+  color: var(--terra);
+}
+.rd-mini .rd-mini-player-btn:hover {
+  border-color: var(--terra);
+  background: var(--card-2);
+  color: var(--terra-ink);
+}
+.rd-audio-player button:focus-visible,
+.rd-mini .rd-mini-player-btn:focus-visible {
+  outline: 2px solid var(--terra);
+  outline-offset: 2px;
+}
+
 @media (max-width: 759px) {
   /* 精读页使用听读栏，隐藏手机全局底部导航并取消其占位留白 */
   .app:not(.is-focus):has(.rd-page) {
@@ -72,22 +112,29 @@
   .rd-page .rd-audio-stop {
     order: 5;
   }
-  .rd-page .rd-audio-settings {
+  .rd-page .rd-audio-player {
     order: 6;
     margin-left: auto;
+    max-width: 100%;
+  }
+  .rd-page .rd-audio-settings {
+    order: 7;
+    margin-left: 0;
     min-width: 0;
+    flex: none;
   }
 
   .rd-page .rd-audio-badges {
     display: none;
   }
 
-  /* 空闲：连读整课 / 下一句 / 播放设置 */
-  .rd-page .rd-audio:not(.is-active) .rd-audio-stop {
+  /* 空闲：连读整课 / 播放器 / 播放设置（下一句等低优先级按钮收起） */
+  .rd-page .rd-audio:not(.is-active) .rd-audio-stop,
+  .rd-page .rd-audio:not(.is-active) .rd-audio-next {
     display: none;
   }
 
-  /* 播放与暂停：播停 / 上一句 / 下一句 / 停止 / 设置 */
+  /* 播放与暂停：播停 / 上一句 / 下一句 / 停止 / 播放器 / 设置 */
   .rd-page .rd-audio.is-active .rd-audio-start {
     display: none;
   }
@@ -114,6 +161,15 @@
   }
   .rd-page .rd-audio.is-active .rd-audio-compact-plus {
     display: inline-block;
+  }
+
+  .rd-page .rd-audio-player button {
+    height: 34px;
+    padding: 0 10px;
+    gap: 4px;
+    font: 600 12.5px/1 var(--sans);
+    box-shadow: none;
+    max-width: 100%;
   }
 
   .rd-page .rd-audio-settings > summary {
@@ -174,11 +230,70 @@
     overflow-wrap: anywhere;
     font-weight: 600;
   }
+  .rd-page .rd-audio-resume-hint {
+    margin: 2px 0 0;
+    font-size: 11px;
+    line-height: 1.35;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .rd-page .rd-audio-note {
     margin: 4px 0 0;
     max-height: 22dvh;
     padding: 4px 8px;
     font-size: 11.5px;
     line-height: 1.45;
+  }
+}
+
+/* 小屏手机（含 320px）：收紧按钮、间距与播放器入口，保持单行且不溢出 */
+@media (max-width: 420px) {
+  .rd-page .rd-audio {
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+  }
+  .rd-page .rd-audio-bar {
+    gap: 4px;
+  }
+  .rd-page .rd-audio-btn {
+    padding: 0 9px;
+    gap: 3px;
+    font-size: 12px;
+  }
+  .rd-page .rd-audio.is-active .rd-audio-mobile-only,
+  .rd-page .rd-audio.is-active .rd-audio-stop,
+  .rd-page .rd-audio.is-active .rd-audio-next {
+    width: 32px;
+    height: 32px;
+  }
+  .rd-page .rd-audio-player button {
+    height: 34px;
+    padding: 0 8px;
+    gap: 3px;
+    font-size: 12px;
+  }
+  .rd-page .rd-audio-player button svg {
+    width: 14px;
+    height: 14px;
+  }
+  .rd-page .rd-audio-settings > summary {
+    height: 34px;
+    padding: 0 8px;
+    gap: 3px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 340px) {
+  .rd-page .rd-audio.is-active .rd-audio-mobile-only,
+  .rd-page .rd-audio.is-active .rd-audio-stop,
+  .rd-page .rd-audio.is-active .rd-audio-next {
+    width: 30px;
+    height: 30px;
+  }
+  .rd-page .rd-audio-player button,
+  .rd-page .rd-audio-settings > summary {
+    padding: 0 7px;
+    font-size: 11.5px;
   }
 }
