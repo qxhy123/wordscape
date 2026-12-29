@@ -1,10 +1,20 @@
-// 今日 · 紧凑今日计划：只基于真实记录生成最多 3 项，每项一个直接入口。
-import { ArrowRight, BookMarked, BookOpen, Hammer, Languages, PenLine, Sparkles } from "lucide-react";
+// 今日 · 今日计划：下一步行动卡 + 紧凑清单；只基于真实记录，优先已开始词汇与到期复习。
+import {
+  ArrowRight,
+  BookMarked,
+  BookOpen,
+  ChevronDown,
+  Hammer,
+  Languages,
+  PenLine,
+  Sparkles,
+} from "lucide-react";
 import type { ReactNode } from "react";
 import type { BookId } from "../atlas/types";
 import { JP_KEYS } from "../course/readerState";
 import { href } from "../lib/router";
 import { lessonFlowProgress } from "../reader/ReadBrief";
+import { DailyMetrics } from "./DailyMetrics";
 import { ReadingGoal } from "./ReadingGoal";
 import type { HubStats } from "./stats";
 import type { LangPref } from "./TodayHub";
@@ -22,6 +32,7 @@ export interface RecommendedLesson {
   lines: number;
   done: boolean;
   started: boolean;
+  lastSentenceId?: string;
 }
 
 export interface DailyVocabPlan {
@@ -42,6 +53,48 @@ interface Task {
   onAction?: () => void;
 }
 
+function TaskAction({
+  task,
+  compact = false,
+  priority = false,
+}: {
+  task: Task;
+  compact?: boolean;
+  priority?: boolean;
+}) {
+  const className = `daily-plan-cta${priority ? " is-priority" : ""}${compact ? " is-compact" : ""}`;
+  const content = (
+    <>
+      {task.cta} <ArrowRight size={compact ? 12 : 13} aria-hidden="true" />
+    </>
+  );
+  return task.href ? (
+    <a className={className} href={task.href}>
+      {content}
+    </a>
+  ) : (
+    <button type="button" className={className} onClick={() => task.onAction?.()}>
+      {content}
+    </button>
+  );
+}
+
+function TaskRow({ task }: { task: Task }) {
+  return (
+    <li className="daily-plan-task">
+      <div className="daily-plan-task-main">
+        <p className="daily-plan-title">
+          {task.icon}
+          <span className="daily-plan-task-name">{task.title}</span>
+          <span className="daily-plan-count">{task.count}</span>
+        </p>
+        <p className="daily-plan-meta">{task.meta}</p>
+      </div>
+      <TaskAction task={task} compact />
+    </li>
+  );
+}
+
 export function DailyPlan({
   lang,
   stats,
@@ -55,15 +108,68 @@ export function DailyPlan({
 }) {
   const showEn = lang !== "ja";
   const showJa = lang !== "en";
-  const tasks: Task[] = [];
+  const dueTasks: Task[] = [];
+  let activeVocab: Task | undefined;
+  let newWords: Task | undefined;
+  let recommendedTask: Task | undefined;
 
-  // 1. 到期难句
+  // 1. 已开始未完成词汇最优先；否则到期词汇进入复习分组，新词留到最后。
+  if (showEn) {
+    const { due, fresh, activeRemaining, onStart } = vocab;
+    if (activeRemaining && activeRemaining > 0) {
+      activeVocab = {
+        id: "vocab-en-active",
+        icon: <Sparkles size={15} aria-hidden="true" />,
+        title: "继续英语词汇",
+        count: `还剩 ${activeRemaining} 步`,
+        meta: "已开始未完成 · 进度已保存",
+        cta: "继续复习",
+        onAction: onStart,
+      };
+    } else if (due > 0) {
+      const meta = [`待复习 ${due} 词`];
+      if (fresh > 0) meta.push(`新词 ${fresh} 词`);
+      dueTasks.push({
+        id: "vocab-en-due",
+        icon: <Sparkles size={15} aria-hidden="true" />,
+        title: "英语词汇复习",
+        count: `${due} 词到期`,
+        meta: meta.join(" · "),
+        cta: "开始复习",
+        onAction: onStart,
+      });
+    } else if (fresh > 0) {
+      newWords = {
+        id: "vocab-en-new",
+        icon: <Sparkles size={15} aria-hidden="true" />,
+        title: "英语新词",
+        count: `${fresh} 个新词`,
+        meta: "今日新词 · 按当前词库计划",
+        cta: "学新词",
+        onAction: onStart,
+      };
+    }
+  }
+
+  if (showJa && stats.jpVocab.due > 0) {
+    dueTasks.push({
+      id: "vocab-ja",
+      icon: <Languages size={15} aria-hidden="true" />,
+      title: "日语词汇复习",
+      count: `${stats.jpVocab.due} 词到期`,
+      meta: `已学 ${stats.jpVocab.learned} 词 · 较熟悉 ${stats.jpVocab.mastered} 词`,
+      cta: "去背词",
+      href: JVOCAB,
+    });
+  }
+
+  // 2. 到期难句
   const enBm = showEn ? stats.nce.bookmarksDue : 0;
   const jaBm = showJa ? stats.jp.bookmarksDue : 0;
   const bmDue = enBm + jaBm;
   if (bmDue > 0) {
     const total = (showEn ? stats.nce.bookmarks : 0) + (showJa ? stats.jp.bookmarks : 0);
-    tasks.push({
+    dueTasks.push({
       id: "bookmarks",
       icon: <BookMarked size={15} aria-hidden="true" />,
       title: "难句复习",
@@ -77,7 +183,7 @@ export function DailyPlan({
     });
   }
 
-  // 2. 到期工坊
+  // 3. 到期工坊
   const enWs = showEn ? stats.workshop.due : 0;
   const jpWsDue = showJa
     ? JP_KEYS.reduce((n, k) => n + (stats.jp.byBook[k]?.wsDue ?? 0), 0)
@@ -96,7 +202,7 @@ export function DailyPlan({
       showEn && enWs > 0 ? `英语 ${enWs} 课` : "",
       showJa && jpWsDue > 0 ? `日语 ${jpWsDue} 课` : "",
     ].filter(Boolean);
-    tasks.push({
+    dueTasks.push({
       id: "workshop",
       icon: <Hammer size={15} aria-hidden="true" />,
       title: "工坊复习",
@@ -112,54 +218,7 @@ export function DailyPlan({
     });
   }
 
-  // 3. 词汇：英语沿用 Today 的 plan 与 start 逻辑，日语走真实词汇路由
-  let freshEnTask: Task | undefined;
-  if (showEn) {
-    const { due, fresh, activeRemaining, onStart } = vocab;
-    if (activeRemaining && activeRemaining > 0) {
-      tasks.push({
-        id: "vocab-en",
-        icon: <Sparkles size={15} aria-hidden="true" />,
-        title: "英语词汇复习",
-        count: `还剩 ${activeRemaining} 步`,
-        meta: "进行中的词汇复习 · 进度已保存",
-        cta: "继续复习",
-        onAction: onStart,
-      });
-    } else if (due + fresh > 0) {
-      const parts: string[] = [];
-      if (due > 0) parts.push(`待复习 ${due} 词`);
-      if (fresh > 0) parts.push(`新词 ${fresh} 词`);
-      const task: Task = {
-        id: "vocab-en",
-        icon: <Sparkles size={15} aria-hidden="true" />,
-        title: "英语词汇复习",
-        count: `${due + fresh} 词`,
-        meta: parts.join(" · "),
-        cta: due > 0 ? "开始复习" : "学新词",
-        onAction: onStart,
-      };
-      if (due === 0) freshEnTask = task;
-      else tasks.push(task);
-    }
-  }
-
-  if (showJa && stats.jpVocab.due > 0) {
-    tasks.push({
-      id: "vocab-ja",
-      icon: <Languages size={15} aria-hidden="true" />,
-      title: "日语词汇复习",
-      count: `${stats.jpVocab.due} 词到期`,
-      meta: `已学 ${stats.jpVocab.learned} 词 · 较熟悉 ${stats.jpVocab.mastered} 词`,
-      cta: "去背词",
-      href: JVOCAB,
-    });
-  }
-
-  // 仅有新词且无活跃复习时，英语新词排在日语到期后
-  if (freshEnTask) tasks.push(freshEnTask);
-
-  // 4. 当前推荐课：未完成直接精读；已完成优先推荐未完成造句，其次未完成工坊，都完成则不再列出
+  // 4. 推荐课程：未完成直接精读；已完成只补未完成输出，不重复已完成课。
   if (recommended && (recommended.lang === "en" ? showEn : showJa)) {
     if (recommended.done) {
       const bookKey =
@@ -170,7 +229,7 @@ export function DailyPlan({
         ? lessonFlowProgress(recommended.lang, bookKey, recommended.lessonId)
         : { practice: 0, workshop: 0 };
       if (flow.practice < 3) {
-        tasks.push({
+        recommendedTask = {
           id: "recommended",
           icon: <PenLine size={15} aria-hidden="true" />,
           title: "本课造句",
@@ -180,9 +239,9 @@ export function DailyPlan({
           href: recommended.lessonId
             ? href({ page: "compose", book: recommended.book, lesson: recommended.lessonId })
             : href({ page: "compose", book: recommended.book }),
-        });
+        };
       } else if (flow.workshop < 5) {
-        tasks.push({
+        recommendedTask = {
           id: "recommended",
           icon: <Hammer size={15} aria-hidden="true" />,
           title: "本课工坊",
@@ -192,64 +251,98 @@ export function DailyPlan({
           href: recommended.lessonId
             ? href({ page: "workshop", book: recommended.book, id: recommended.lessonId })
             : href({ page: "workshop", book: recommended.book }),
-        });
+        };
       }
-    } else {
-      tasks.push({
+    } else if (!activeVocab && dueTasks.length === 0) {
+      // 有进行中或到期任务时，hero 已展示同一门课，这里不再重复；否则作为下一步候选。
+      recommendedTask = {
         id: "recommended",
         icon: <BookOpen size={15} aria-hidden="true" />,
-        title: recommended.started ? "继续精读推荐课" : "精读推荐课",
+        title: "精读本课",
         count: `${recommended.lines} 句`,
         meta: `${recommended.label} · ${recommended.title}`,
         cta: recommended.started ? "继续精读" : "开始精读",
         href: recommended.lessonId
-          ? href({ page: "read", book: recommended.book, lesson: recommended.lessonId })
+          ? href({
+              page: "read",
+              book: recommended.book,
+              lesson: recommended.lessonId,
+              ...(recommended.lastSentenceId ? { s: recommended.lastSentenceId } : {}),
+            })
           : href({ page: "lesson", id: recommended.unitId }),
-      });
+      };
     }
   }
 
-  const shown = tasks.slice(0, 3);
+  const tasks: Task[] = [
+    ...(activeVocab ? [activeVocab] : []),
+    ...dueTasks,
+    ...(recommendedTask ? [recommendedTask] : []),
+    ...(newWords ? [newWords] : []),
+  ];
+  const next = tasks[0];
+  const rest = tasks.slice(1);
+  const visibleRest = rest.slice(0, 2);
+  const hiddenRest = rest.slice(2);
 
   return (
     <section className="daily-plan" aria-labelledby="daily-plan-title">
       <div className="daily-plan-head">
         <h2 id="daily-plan-title">今日计划</h2>
-        <span>{shown.length ? `${shown.length} 项` : "暂无到期"}</span>
+        <span>{tasks.length ? `${tasks.length} 项` : "暂无待办"}</span>
       </div>
-      <ReadingGoal lang={lang} />
-      {shown.length ? (
-        <ol className="daily-plan-list">
-          {shown.map((task, i) => (
-            <li className="daily-plan-task" key={task.id}>
-              <div className="daily-plan-row">
-                <p className="daily-plan-title">
-                  {task.icon}
-                  {task.title}
-                </p>
-                <span className="daily-plan-count">{task.count}</span>
-              </div>
-              <div className="daily-plan-row">
-                <p className="daily-plan-meta">{task.meta}</p>
-                {task.href ? (
-                  <a className={`daily-plan-cta${i === 0 ? " is-priority" : ""}`} href={task.href}>
-                    {task.cta} <ArrowRight size={13} aria-hidden="true" />
-                  </a>
-                ) : (
-                  <button
-                    type="button"
-                    className={`daily-plan-cta${i === 0 ? " is-priority" : ""}`}
-                    onClick={() => task.onAction?.()}
-                  >
-                    {task.cta} <ArrowRight size={13} aria-hidden="true" />
-                  </button>
-                )}
-              </div>
-            </li>
-          ))}
-        </ol>
+      <div className="daily-plan-brief">
+        <ReadingGoal lang={lang} />
+        <DailyMetrics lang={lang} />
+      </div>
+      {next ? (
+        <article className="daily-plan-next" aria-label="下一步行动">
+          <div className="daily-plan-next-head">
+            <span className="daily-plan-step">下一步</span>
+            <span className="daily-plan-count">{next.count}</span>
+          </div>
+          <h3 className="daily-plan-next-title">
+            {next.icon}
+            {next.title}
+          </h3>
+          <p className="daily-plan-next-meta">{next.meta}</p>
+          <TaskAction task={next} priority />
+        </article>
       ) : (
-        <p className="daily-plan-empty">今天暂无到期任务。</p>
+        <div className="daily-plan-empty">
+          <p>今天暂无到期任务，可以主动挑一门课文开始。</p>
+          <a
+            className="daily-plan-cta is-priority"
+            href={href({
+              page: "books",
+              book: lang === "ja" ? 5 : lang === "en" ? 1 : undefined,
+            })}
+          >
+            去选课 <ArrowRight size={14} aria-hidden="true" />
+          </a>
+        </div>
+      )}
+      {visibleRest.length > 0 && (
+        <div className="daily-plan-rest">
+          <ol className="daily-plan-list">
+            {visibleRest.map((task) => (
+              <TaskRow key={task.id} task={task} />
+            ))}
+          </ol>
+          {hiddenRest.length > 0 && (
+            <details className="daily-plan-overflow">
+              <summary>
+                展开其余 {hiddenRest.length} 项
+                <ChevronDown size={15} aria-hidden="true" />
+              </summary>
+              <ol className="daily-plan-list">
+                {hiddenRest.map((task) => (
+                  <TaskRow key={task.id} task={task} />
+                ))}
+              </ol>
+            </details>
+          )}
+        </div>
       )}
     </section>
   );

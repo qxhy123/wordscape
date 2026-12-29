@@ -11,6 +11,7 @@ const GOAL_OPTIONS = [0, 1, 2, 3, 5] as const;
 type DailyGoal = (typeof GOAL_OPTIONS)[number];
 const DEFAULT_GOAL: DailyGoal = 1;
 const SCOPE_LABEL: Record<LangPref, string> = { all: "全部", en: "英语", ja: "日语" };
+const GOAL_LABEL: Record<LangPref, string> = { all: "每日目标", en: "英语目标", ja: "日语目标" };
 
 const isGoal = (v: unknown): v is DailyGoal =>
   typeof v === "number" && (GOAL_OPTIONS as readonly number[]).includes(v);
@@ -23,12 +24,15 @@ function saveGoal(lang: LangPref, goal: DailyGoal) {
   });
 }
 
-/** 本地自然日的起止毫秒时间戳。 */
-function dayBounds(dayKey: string): [number, number] {
+/** 本地自然日的起止毫秒时间戳；无效日期键返回 null。 */
+function dayBounds(dayKey: string): [number, number] | null {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dayKey)) return null;
   const [y, m, d] = dayKey.split("-").map(Number);
-  const start = new Date(y, m - 1, d).getTime();
+  const date = new Date(y, m - 1, d);
+  if (date.getFullYear() !== y || date.getMonth() !== m - 1 || date.getDate() !== d) return null;
+  const start = date.getTime();
   const end = new Date(y, m - 1, d + 1).getTime();
-  return [start, end];
+  return Number.isFinite(start) && Number.isFinite(end) && start < end ? [start, end] : null;
 }
 
 /** 本地日期键，跨日后自动刷新。 */
@@ -76,16 +80,38 @@ export function ReadingGoal({ lang }: { lang: LangPref }) {
   const stored = savedGoals[lang];
   const goal = isGoal(stored) ? stored : DEFAULT_GOAL;
   const count = useMemo(() => {
-    const [start, end] = dayBounds(dayKey);
+    const bounds = dayBounds(dayKey);
+    if (!bounds) return 0;
+    const [start, end] = bounds;
     let n = 0;
     for (const item of completedLessons(reader)) {
       if (lang !== "all" && item.lang !== lang) continue;
+      // 0、NaN 等未知完成时间不计入今天。
+      if (!Number.isFinite(item.at) || item.at <= 0) continue;
       if (item.at >= start && item.at < end) n += 1;
     }
     return n;
   }, [dayKey, lang, reader]);
   const achieved = goal > 0 && count >= goal;
+  const exceeded = goal > 0 && count > goal;
+  const overBy = exceeded ? count - goal : 0;
   const percent = goal > 0 ? Math.min(100, (count / goal) * 100) : 0;
+  const progressText =
+    goal === 0
+      ? `不设目标，今日已完成 ${count} 课`
+      : exceeded
+        ? `今日已完成 ${count} 课，目标 ${goal} 课，超额 ${overBy} 课`
+        : achieved
+          ? `今日已完成 ${count} 课，目标 ${goal} 课，已达标`
+          : `今日已完成 ${count} 课，目标 ${goal} 课，还差 ${goal - count} 课`;
+  const stateClass =
+    goal === 0
+      ? " is-off"
+      : exceeded
+        ? " is-done is-over"
+        : achieved
+          ? " is-done"
+          : "";
 
   useEffect(() => {
     setEditing(false);
@@ -120,47 +146,52 @@ export function ReadingGoal({ lang }: { lang: LangPref }) {
   };
 
   return (
-    <section className={`reading-goal${achieved ? " is-done" : ""}`} aria-label="每日课文目标">
+    <section className={`reading-goal${stateClass}`} aria-label="每日课文目标">
       <div className="reading-goal-row">
-        <span className="reading-goal-label">每日课文目标</span>
-        {goal > 0 ? (
-          <>
-            <span className="reading-goal-count">
-              {count}/{goal} 课
-            </span>
-            <div
-              className="reading-goal-track"
-              role="progressbar"
-              aria-label="每日课文目标进度"
-              aria-valuemin={0}
-              aria-valuemax={goal}
-              aria-valuenow={Math.min(count, goal)}
-              aria-valuetext={`已完成课文 ${count} 课，目标 ${goal} 课`}
-            >
-              <span className="reading-goal-fill" style={{ width: `${percent}%` }} />
-            </div>
-            {achieved && (
-              <span className="reading-goal-badge" role="status">
-                <Check size={12} aria-hidden="true" />
-                已达标
-              </span>
-            )}
-          </>
-        ) : (
-          <span className="reading-goal-off">已关闭</span>
-        )}
+        <span className="reading-goal-label">{GOAL_LABEL[lang]}</span>
+        <span className="reading-goal-count">
+          {goal > 0 ? `今日 ${count}/${goal} 课` : `今日 ${count} 课`}
+        </span>
+        {exceeded ? (
+          <span className="reading-goal-badge is-over" role="status">
+            <Check size={11} aria-hidden="true" />
+            超额 {overBy} 课
+          </span>
+        ) : achieved ? (
+          <span className="reading-goal-badge" role="status">
+            <Check size={11} aria-hidden="true" />
+            已达标
+          </span>
+        ) : goal === 0 ? (
+          <span className="reading-goal-off">不设目标</span>
+        ) : null}
         <button
           ref={editRef}
           type="button"
           className="reading-goal-edit"
           aria-expanded={editing}
           aria-controls={editing ? panelId : undefined}
+          aria-label={`修改${GOAL_LABEL[lang]}`}
+          title={`修改${GOAL_LABEL[lang]}`}
           onClick={() => (editing ? closeEdit() : openEdit())}
         >
           <Pencil size={12} aria-hidden="true" />
-          修改
+          <span className="reading-goal-edit-text">修改</span>
         </button>
       </div>
+      {goal > 0 && (
+        <div
+          className="reading-goal-track"
+          role="progressbar"
+          aria-label={`${GOAL_LABEL[lang]}进度`}
+          aria-valuemin={0}
+          aria-valuemax={goal}
+          aria-valuenow={Math.min(count, goal)}
+          aria-valuetext={progressText}
+        >
+          <span className="reading-goal-fill" style={{ width: `${percent}%` }} />
+        </div>
+      )}
       {editing && (
         <form
           ref={panelRef}
@@ -189,7 +220,7 @@ export function ReadingGoal({ lang }: { lang: LangPref }) {
                     checked={draft === n}
                     onChange={() => setDraft(n)}
                   />
-                  <span>{n === 0 ? "关闭" : `${n} 课`}</span>
+                  <span>{n === 0 ? "不设目标" : `${n} 课`}</span>
                 </label>
               ))}
             </div>

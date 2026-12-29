@@ -1,0 +1,64 @@
+/* 今日 · 今日实际学习记录：紧凑标签行，随主题变量与窄屏换行。 */
+
+.daily-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 8px;
+  margin: 0;
+  padding: 8px 0 10px;
+  border-bottom: 1px solid var(--line);
+}
+.daily-metrics-label {
+  flex: none;
+  font: 600 12.5px / 1.3 var(--sans);
+  color: var(--ink-2);
+}
+.daily-metrics-list {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.daily-metrics-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--card-2);
+  color: var(--ink-2);
+  font: 500 12px / 1.35 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.daily-metrics-chip svg {
+  flex: none;
+  color: var(--terra);
+}
+.daily-metrics-chip span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.daily-metrics-empty {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+@media (max-width: 559px) {
+  .daily-metrics {
+    padding: 7px 0 9px;
+  }
+  .daily-metrics-label,
+  .daily-metrics-chip {
+    font-size: 12px;
+  }
+}

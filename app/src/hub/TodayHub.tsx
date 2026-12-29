@@ -109,6 +109,7 @@ export function TodayHub({
   vocabPlan,
   activeRemaining,
   onStartVocab,
+  hero,
 }: {
   recommended?: string;
   lang: LangPref;
@@ -117,6 +118,7 @@ export function TodayHub({
   vocabPlan: { due: number; fresh: number };
   activeRemaining?: number;
   onStartVocab: () => void;
+  hero?: ReactNode;
 }) {
   const atlas = useAtlas();
   const { reader } = useCourseProgress();
@@ -130,6 +132,12 @@ export function TodayHub({
   const lastNceBook = s.lastNce?.book ? bookIdFromKey("en", s.lastNce.book) : undefined;
   const lastJpBook = s.lastJp?.bookId ? bookIdFromKey("ja", s.lastJp.bookId) : undefined;
 
+  const heroLessonKey =
+    recommended ??
+    (recommendedLesson?.lessonId
+      ? `${recommendedLesson.book}/${recommendedLesson.lessonId}`
+      : undefined);
+
   // 首卡优先最近精读：英语、日语按阅读时间倒序；与首屏推荐相同的课文不再重复。
   const recent = useMemo(() => {
     const list: {
@@ -142,7 +150,7 @@ export function TodayHub({
       cta: string;
       at: number;
     }[] = [];
-    const isDup = (book: BookId, lessonId: string) => recommended === `${book}/${lessonId}`;
+    const isDup = (book: BookId, lessonId: string) => heroLessonKey === `${book}/${lessonId}`;
     if (lastNceBook && s.lastNce?.lessonId && !isDup(lastNceBook, s.lastNce.lessonId)) {
       const date = recentDateLabel(s.lastNce.at);
       const book = atlas.booksById.get(lastNceBook)?.title ?? `第${lastNceBook}册`;
@@ -172,7 +180,7 @@ export function TodayHub({
       });
     }
     return list.sort((a, b) => b.at - a.at);
-  }, [atlas.booksById, lastNceBook, lastJpBook, s.lastNce, s.lastJp, recommended]);
+  }, [atlas.booksById, lastNceBook, lastJpBook, s.lastNce, s.lastJp, heroLessonKey]);
 
   const recentShown = recent.filter((r) => lang === "all" || r.lang === lang);
   const showEn = lang !== "ja";
@@ -187,17 +195,20 @@ export function TodayHub({
 
   return (
     <section className="hub-section" aria-label="今日待办与进度汇总">
-      <DailyPlan
-        lang={lang}
-        stats={s}
-        recommended={recommendedLesson}
-        vocab={{
-          due: vocabPlan.due,
-          fresh: vocabPlan.fresh,
-          activeRemaining,
-          onStart: onStartVocab,
-        }}
-      />
+      <div className="today-launch">
+        <DailyPlan
+          lang={lang}
+          stats={s}
+          recommended={recommendedLesson}
+          vocab={{
+            due: vocabPlan.due,
+            fresh: vocabPlan.fresh,
+            activeRemaining,
+            onStart: onStartVocab,
+          }}
+        />
+        {hero}
+      </div>
 
       {recentShown.length > 0 && (
         <div className="hub-continue compact-hub-recent">

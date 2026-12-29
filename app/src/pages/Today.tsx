@@ -6,16 +6,18 @@ import {
   Keyboard,
   Library,
   RotateCcw,
+  School,
   Sparkles,
 } from "lucide-react";
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { prefetch, useAtlas, useEntry } from "../atlas/context";
 import type { BookId, UnitSummary } from "../atlas/types";
 import { useCourseProgress } from "../course/progress";
-import { bookIdFromKey, type ReaderState } from "../course/readerState";
-import { go, openWord } from "../lib/router";
+import { bookIdFromKey, JP_KEYS, type ReaderState } from "../course/readerState";
+import { go, href, openWord } from "../lib/router";
 import { cue } from "../lib/sound";
 import { hashSeed } from "../lib/text";
+import { readPosition } from "../reader/extras/listeningPosition";
 import { TodayReading } from "../readings/TodayReading";
 import { planInfo } from "../store/plan";
 import { buildSession, masteredCount, todayPlan } from "../store/session";
@@ -34,6 +36,7 @@ import {
   type LangPref,
 } from "../hub/TodayHub";
 import "../styles/compact-today.css";
+import "../styles/today-launch.css";
 
 const Galaxy = lazy(() =>
   import("../galaxy/Galaxy").then((m) => ({ default: m.Galaxy })),
@@ -56,13 +59,40 @@ function formatDuration(sec: number) {
   return m > 0 ? `${m}分${String(s).padStart(2, "0")}秒` : `${s}秒`;
 }
 
-export function streakOf(days: Record<string, { r: number }>, reader: ReaderState) {
+function localDayKey(at: number) {
+  if (!Number.isFinite(at) || at <= 0) return undefined;
+  const d = new Date(at);
+  return Number.isNaN(d.getTime()) ? undefined : dayKey(d);
+}
+
+interface StreakProgress {
+  revlog?: { at: number }[];
+  typing?: { at: number }[];
+}
+
+export function streakOf(
+  days: Record<string, { n?: number; r?: number; c?: number; t?: number }>,
+  reader: ReaderState,
+  extra?: StreakProgress,
+) {
   const active = new Set<string>();
+  const addTimestamp = (at: number) => {
+    const key = localDayKey(at);
+    if (key) active.add(key);
+  };
   for (const [key, stat] of Object.entries(days)) {
-    if (stat?.r > 0) active.add(key);
+    if (stat && ((stat.n ?? 0) > 0 || (stat.r ?? 0) > 0 || (stat.c ?? 0) > 0 || (stat.t ?? 0) > 0)) {
+      active.add(key);
+    }
   }
-  for (const item of completedLessons(reader)) {
-    active.add(dayKey(new Date(item.at)));
+  for (const item of completedLessons(reader)) addTimestamp(item.at);
+  for (const entry of extra?.revlog ?? []) addTimestamp(entry.at);
+  for (const round of extra?.typing ?? []) addTimestamp(round.at);
+  for (const [key, buckets] of Object.entries(reader.activity ?? {})) {
+    if (!buckets) continue;
+    if (Object.values(buckets).some((n) => typeof n === "number" && Number.isFinite(n) && n > 0)) {
+      active.add(key);
+    }
   }
   const now = new Date();
   let offset = active.has(dayKey(now)) ? 0 : -1;
@@ -131,13 +161,22 @@ export function Today({ paused = false }: { paused?: boolean }) {
 
   const now = new Date(tick);
   const today = progress.days[dayKey(now)];
-  const streak = streakOf(progress.days, reader);
+  const streak = streakOf(progress.days, reader, progress);
+  // 英语 FSRS 作答只取 revlog（按本地自然日），不用混入课文听写的 days.r。
+  const reviewByDay = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const entry of progress.revlog ?? []) {
+      const key = localDayKey(entry.at);
+      if (key) counts[key] = (counts[key] ?? 0) + 1;
+    }
+    return counts;
+  }, [progress.revlog]);
   const active =
     progress.session && !progress.session.finished ? progress.session : null;
   const total = plan.due.length + plan.fresh.length;
   const quota = useMemo(() => planInfo(atlas, progress, settings, tick).quota, [atlas, progress, settings, tick]);
   const goal = Math.max(1, quota + Math.min(plan.due.length, 60));
-  const doneToday = today?.r ?? 0;
+  const doneToday = reviewByDay[dayKey(now)] ?? 0;
   const mistakeIds = useMemo(
     () => progress.mistakes.filter((id) => atlas.byId.has(id)),
     [atlas, progress.mistakes],
@@ -266,6 +305,32 @@ export function Today({ paused = false }: { paused?: boolean }) {
 
   const recDone = currentProg?.status === "done";
 
+  // 精读断点来自 reader 最后句子；课堂断点来自课堂播放器记录的行号。
+  const heroProgress = useMemo(() => {
+    if (!currentUnit?.lessonId) {
+      return { lastSentenceId: undefined, sentenceIndex: undefined, classroomLine: undefined };
+    }
+    const lessonId = currentUnit.lessonId;
+    const isJa = (currentUnit.lang ?? atlas.booksById.get(currentUnit.book)?.lang) === "ja";
+    const bookKey = isJa
+      ? JP_KEYS[currentUnit.book - 5] ?? String(currentUnit.book)
+      : String(currentUnit.book);
+    const table = reader.lastSentence as Record<string, Record<string, string>> | undefined;
+    const sid = table?.[bookKey]?.[lessonId];
+    const match = sid ? /-S(\d+)$/i.exec(sid) : null;
+    const n = match ? Number(match[1]) : 0;
+    const sentenceIndex = n > 0 && n <= currentUnit.lineCount ? n : undefined;
+    const classroomLine =
+      currentProg?.lineIdx !== undefined
+        ? Math.min(currentUnit.lineCount, Math.max(1, currentProg.lineIdx + 1))
+        : undefined;
+    return { lastSentenceId: sid, sentenceIndex, classroomLine };
+  }, [atlas.booksById, currentProg, currentUnit, reader.lastSentence]);
+
+  const listenPos = currentUnit?.lessonId
+    ? readPosition(currentUnit.book, currentUnit.lessonId)
+    : null;
+
   const startVocab = (opts?: {
     reviewOnly?: boolean;
     newOnly?: boolean;
@@ -305,7 +370,7 @@ export function Today({ paused = false }: { paused?: boolean }) {
     return {
       k,
       label: "日一二三四五六"[d.getDay()],
-      v: progress.days[k]?.r ?? 0,
+      v: reviewByDay[k] ?? 0,
       today: i === 6,
     };
   });
@@ -317,125 +382,143 @@ export function Today({ paused = false }: { paused?: boolean }) {
     return atlas.units.reduce((n, u) => n + (lessons[u.id]?.status === "done" ? 1 : 0), 0);
   }, [atlas.units, progress.lessons]);
 
-  return (
-    <div className="page today compact-today">
-      <header className="greet">
-        <p className="eyebrow">
-          {now.getMonth() + 1}月{now.getDate()}日 · 星期
-          {"日一二三四五六"[now.getDay()]}
-          {streak > 0 ? ` · 连续学习 ${streak} 天` : ""}
+  const hero = currentUnit ? (
+    <section className="journey nce-hero-lesson today-course" aria-label="继续学习">
+      <img
+        className="journey-art"
+        src={`${BRAND}/hero.webp`}
+        alt=""
+        fetchPriority="high"
+      />
+      <div className="journey-body">
+        <p className="eyebrow eyebrow-light">
+          {heroKicker} · {atlas.booksById.get(currentUnit.book)?.title ?? `第${currentUnit.book}册`} ·{" "}
+          {currentUnit.lessonLabel}
         </p>
-        <h1 className="display">{greeting(now.getHours())}，探索者。</h1>
-      </header>
-
-      <div className="compact-today-lang">
-        <span>学习语言</span>
-        <div className="segmented compact-hub-filter" role="group" aria-label="筛选今日内容语言">
-          {LANG_OPTIONS.map(([k, label]) => (
-            <button
-              key={k}
-              type="button"
-              className={lang === k ? "is-on" : ""}
-              aria-pressed={lang === k}
-              onClick={() => pickLang(k)}
+        <h2 lang={currentUnit.lang === "ja" || currentUnit.book >= 5 ? "ja" : "en"}>
+          {currentUnit.titleEn}
+        </h2>
+        <p className="journey-lede">
+          {currentUnit.titleZh && currentUnit.titleZh !== currentUnit.lessonLabel
+            ? `${currentUnit.titleZh} · `
+            : ""}
+          {currentUnit.lineCount} 句精读 · {formatDuration(currentUnit.duration)}
+          {heroProgress.sentenceIndex
+            ? ` · 精读至第 ${heroProgress.sentenceIndex} 句`
+            : ""}
+          {heroProgress.classroomLine
+            ? ` · 课堂至第 ${heroProgress.classroomLine} 句`
+            : ""}
+          {currentProg?.listenCount ? ` · 已精听 ${currentProg.listenCount} 遍` : ""}
+          {currentProg?.dictationBest !== undefined
+            ? ` · 听写最高 ${currentProg.dictationBest}%`
+            : ""}
+        </p>
+        {lessonTeaser.length > 0 && (
+          <div className="teaser" aria-label="本课核心生词">
+            {lessonTeaser.map((w, i) => (
+              <Illustration
+                key={w.id}
+                src={atlas.img(w, "thumb")}
+                word={w.word}
+                topic={w.topic}
+                className={`teaser-${i}`}
+              />
+            ))}
+            <span>本课 {currentUnit.vocab.length} 个核心词</span>
+          </div>
+        )}
+        <div className="journey-actions">
+          <button
+            type="button"
+            className="btn btn-primary btn-xl"
+            onClick={() =>
+              currentUnit.lessonId
+                ? go({
+                    page: "read",
+                    book: currentUnit.book,
+                    lesson: currentUnit.lessonId,
+                    ...(heroProgress.lastSentenceId ? { s: heroProgress.lastSentenceId } : {}),
+                  })
+                : go({ page: "lesson", id: currentUnit.id })
+            }
+          >
+            <BookOpen size={19} aria-hidden="true" />
+            {heroProgress.sentenceIndex
+              ? `精读 · 第${heroProgress.sentenceIndex}句`
+              : heroRecent
+                ? "继续精读"
+                : currentProg
+                  ? "继续精读本课"
+                  : "开始本课精读"}{" "}
+            <ArrowRight size={20} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className="btn btn-glass"
+            onClick={() => go({ page: "lesson", id: currentUnit.id })}
+          >
+            <School size={16} aria-hidden="true" /> 课堂
+          </button>
+          <button
+            type="button"
+            className="btn btn-glass"
+            onClick={() => go({ page: "lesson", id: currentUnit.id, tab: "dictation" })}
+          >
+            <Headphones size={16} aria-hidden="true" /> 听写
+          </button>
+          <button
+            type="button"
+            className="btn btn-glass"
+            onClick={() => go({ page: "books", book: currentUnit.book })}
+          >
+            <Library size={16} aria-hidden="true" /> 选课
+          </button>
+          {listenPos && currentUnit.lessonId && (
+            <a
+              className="btn btn-glass today-course-listen"
+              href={href({ page: "listen", book: currentUnit.book, lesson: currentUnit.lessonId })}
+              title={`继续听力断点（${listenPos.id}）`}
             >
-              {label}
-            </button>
-          ))}
+              <Headphones size={16} aria-hidden="true" /> 继续听力
+            </a>
+          )}
         </div>
       </div>
+    </section>
+  ) : undefined;
 
-      {currentUnit && (
-        <section className="journey nce-hero-lesson">
-          <img
-            className="journey-art"
-            src={`${BRAND}/hero.webp`}
-            alt=""
-            fetchPriority="high"
-          />
-          <div className="journey-body">
-            <p className="eyebrow eyebrow-light">
-              {heroKicker} · {atlas.booksById.get(currentUnit.book)?.title ?? `第${currentUnit.book}册`} ·{" "}
-              {currentUnit.lessonLabel}
-            </p>
-            <h2 lang={currentUnit.lang === "ja" || currentUnit.book >= 5 ? "ja" : "en"}>
-              {currentUnit.titleEn}
-            </h2>
-            <p className="journey-lede">
-              {currentUnit.titleZh && currentUnit.titleZh !== currentUnit.lessonLabel
-                ? `${currentUnit.titleZh} · `
-                : ""}
-              {currentUnit.lineCount} 句精读 · {formatDuration(currentUnit.duration)}
-              {currentProg?.listenCount
-                ? ` · 已精听 ${currentProg.listenCount} 遍`
-                : ""}
-              {currentProg?.dictationBest !== undefined
-                ? ` · 听写最高 ${currentProg.dictationBest}%`
-                : ""}
-            </p>
-            {lessonTeaser.length > 0 && (
-              <div className="teaser" aria-label="本课核心生词">
-                {lessonTeaser.map((w, i) => (
-                  <Illustration
-                    key={w.id}
-                    src={atlas.img(w, "thumb")}
-                    word={w.word}
-                    topic={w.topic}
-                    className={`teaser-${i}`}
-                  />
-                ))}
-                <span>本课 {currentUnit.vocab.length} 个核心词</span>
-              </div>
-            )}
-            <div className="journey-actions">
+  return (
+    <div className="page today compact-today">
+      <header className="greet today-greet">
+        <div className="today-greet-copy">
+          <h1 className="display">{greeting(now.getHours())}，探索者。</h1>
+          <p className="eyebrow">
+            {now.getMonth() + 1}月{now.getDate()}日 · 星期
+            {"日一二三四五六"[now.getDay()]}
+            {streak > 0 ? ` · 连续学习 ${streak} 天` : ""}
+          </p>
+        </div>
+        <div className="compact-today-lang today-greet-lang">
+          <span>学习语言</span>
+          <div className="segmented compact-hub-filter" role="group" aria-label="筛选今日内容语言">
+            {LANG_OPTIONS.map(([k, label]) => (
               <button
+                key={k}
                 type="button"
-                className="btn btn-primary btn-xl"
-                onClick={() =>
-                  heroRecent && currentUnit.lessonId
-                    ? go({ page: "read", book: currentUnit.book, lesson: currentUnit.lessonId })
-                    : go({ page: "lesson", id: currentUnit.id })
-                }
+                className={lang === k ? "is-on" : ""}
+                aria-pressed={lang === k}
+                onClick={() => pickLang(k)}
               >
-                <BookOpen size={19} />
-                {heroRecent ? "继续精读" : currentProg ? "继续精读本课" : "开始本课精读"}{" "}
-                <ArrowRight size={20} />
+                {label}
               </button>
-              {currentUnit.vocab.length > 0 && (
-                <button
-                  type="button"
-                  className="btn btn-glass"
-                  onClick={() =>
-                    go({ page: "lesson", id: currentUnit.id, tab: "vocab" })
-                  }
-                >
-                  <Sparkles size={16} /> 本课生词 ({currentUnit.vocab.length})
-                </button>
-              )}
-              <button
-                type="button"
-                className="btn btn-glass"
-                onClick={() =>
-                  go({ page: "lesson", id: currentUnit.id, tab: "dictation" })
-                }
-              >
-                <Headphones size={16} /> 句段听写
-              </button>
-              <button
-                type="button"
-                className="btn btn-glass"
-                onClick={() =>
-                  go({ page: "books", book: currentUnit.book })
-                }
-              >
-                <Library size={16} /> 选课目录
-              </button>
-            </div>
+            ))}
           </div>
-        </section>
-      )}
+        </div>
+      </header>
 
       <TodayHub
+        hero={hero}
         recommended={currentUnit?.lessonId ? `${currentUnit.book}/${currentUnit.lessonId}` : undefined}
         lang={lang}
         dateKey={dayKey(now)}
@@ -451,6 +534,7 @@ export function Today({ paused = false }: { paused?: boolean }) {
                 lines: currentUnit.lineCount,
                 done: recDone,
                 started: Boolean(heroRecent || currentProg),
+                lastSentenceId: heroProgress.lastSentenceId,
               }
             : undefined
         }
@@ -460,6 +544,7 @@ export function Today({ paused = false }: { paused?: boolean }) {
       />
 
       <div className="today-grid">
+        {lang !== "ja" && (
         <section className="panel streak-panel nce-fsrs-card">
           <div className="panel-head">
             <h3 className="eyebrow">每日词汇复习 · FSRS-6</h3>
@@ -623,13 +708,14 @@ export function Today({ paused = false }: { paused?: boolean }) {
             </div>
           </dl>
         </section>
+        )}
 
-        <WordOfDay />
-        <TodayReading />
+        {lang !== "ja" && <WordOfDay />}
+        {lang !== "ja" && <TodayReading />}
 
         <BookProgressStrip />
-        <GalaxyPanel learned={learned} total={atlas.count} paused={paused} />
-        <Topics />
+        {lang !== "ja" && <GalaxyPanel learned={learned} total={atlas.count} paused={paused} />}
+        {lang !== "ja" && <Topics />}
       </div>
     </div>
   );

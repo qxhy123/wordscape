@@ -1,7 +1,11 @@
-/* 今日 · 紧凑今日计划与折叠的详细进度。颜色全部走主题变量。 */
+/* 今日 · 今日计划：下一步行动卡与紧凑清单。颜色全部走主题变量。 */
 
 .daily-plan {
-  margin: 0 0 12px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
   padding: 14px 16px;
   border-radius: var(--r);
   border: 1px solid var(--line);
@@ -27,6 +31,75 @@
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+.daily-plan-brief {
+  display: grid;
+  min-width: 0;
+}
+
+/* 第一项：突出的下一步行动卡 */
+.daily-plan-next {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  margin-top: 10px;
+  padding: 11px 13px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--terra);
+  background: var(--card-2);
+}
+.daily-plan-next-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.daily-plan-step {
+  flex: none;
+  font: 600 11.5px / 1.3 var(--sans);
+  letter-spacing: 0.08em;
+  color: var(--terra-ink);
+}
+.daily-plan-next-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font: 600 clamp(16px, 2vw, 18px) / 1.3 var(--serif);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.daily-plan-next-title svg {
+  flex: none;
+  color: var(--terra);
+}
+.daily-plan-next-meta {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+}
+.daily-plan-next .daily-plan-cta {
+  justify-self: start;
+  margin-top: 2px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  gap: 6px;
+}
+
+/* 其余任务：紧凑清单 */
+.daily-plan-rest {
+  min-width: 0;
+  margin-top: 10px;
+  padding-top: 2px;
+  border-top: 1px solid var(--line);
+}
 .daily-plan-list {
   list-style: none;
   margin: 0;
@@ -34,34 +107,40 @@
 }
 .daily-plan-task {
   display: grid;
-  gap: 6px;
-  padding: 10px 0;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 10px;
+  min-width: 0;
+  padding: 9px 0;
 }
 .daily-plan-task + .daily-plan-task {
   border-top: 1px solid var(--line);
 }
 .daily-plan-task:last-child {
-  padding-bottom: 2px;
+  padding-bottom: 0;
 }
-.daily-plan-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.daily-plan-task-main {
+  display: grid;
+  gap: 2px;
   min-width: 0;
 }
 .daily-plan-title {
-  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
   min-width: 0;
   margin: 0;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font: 600 14.5px / 1.35 var(--serif);
+  font: 600 14px / 1.35 var(--serif);
   color: var(--ink);
 }
 .daily-plan-title svg {
   flex: none;
   color: var(--terra);
+}
+.daily-plan-task-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .daily-plan-count {
   flex: none;
@@ -74,10 +153,9 @@
   font-variant-numeric: tabular-nums;
 }
 .daily-plan-meta {
-  flex: 1;
   min-width: 0;
   margin: 0;
-  font-size: 12.5px;
+  font-size: 12px;
   line-height: 1.5;
   color: var(--ink-3);
   overflow-wrap: anywhere;
@@ -124,10 +202,87 @@
   border-color: var(--ink);
   color: var(--paper);
 }
-.daily-plan-empty {
-  margin: 6px 0 0;
-  font-size: 13px;
+.daily-plan-cta.is-compact {
+  height: 32px;
+  padding: 0 8px;
+  gap: 2px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 12.5px;
+}
+.daily-plan-cta.is-compact:hover {
+  border-color: var(--line-strong);
+  background: var(--card-2);
+  color: var(--ink);
+}
+
+/* 超出可见数量的任务折叠展开 */
+.daily-plan-overflow {
+  min-width: 0;
+  margin-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.daily-plan-overflow > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 0 0;
+  list-style: none;
+  cursor: pointer;
+  border-radius: var(--r-sm);
+  font: 500 12.5px / 1.3 var(--sans);
   color: var(--ink-3);
+}
+.daily-plan-overflow > summary::-webkit-details-marker {
+  display: none;
+}
+.daily-plan-overflow > summary::marker {
+  content: "";
+}
+.daily-plan-overflow > summary:hover {
+  color: var(--ink);
+}
+.daily-plan-overflow > summary:focus-visible {
+  outline: 2px solid var(--terra);
+  outline-offset: 2px;
+}
+.daily-plan-overflow > summary svg {
+  flex: none;
+  transition: transform 0.2s var(--ease);
+}
+.daily-plan-overflow[open] > summary svg {
+  transform: rotate(180deg);
+}
+.daily-plan-overflow > .daily-plan-list {
+  padding-top: 2px;
+}
+
+/* 空状态：可主动选课 */
+.daily-plan-empty {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  min-width: 0;
+  margin-top: 10px;
+  padding: 12px 13px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--card-2);
+}
+.daily-plan-empty p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+}
+.daily-plan-empty .daily-plan-cta {
+  height: 36px;
+  padding: 0 14px;
+  font-weight: 600;
 }
 
 /* 原待办区：默认折叠为详细进度，保留全部链接。 */
@@ -183,11 +338,11 @@
   .daily-plan {
     padding: 12px 14px;
   }
-  .daily-plan-more > summary {
-    padding: 10px 13px;
+  .daily-plan-next {
+    padding: 10px 12px;
   }
-  .daily-plan-more-body {
-    padding: 10px;
+  .daily-plan-task {
+    gap: 6px 8px;
   }
   .daily-plan-meta {
     font-size: 12px;
@@ -195,9 +350,41 @@
   .daily-plan-cta {
     height: 32px;
   }
+  .daily-plan-cta.is-compact {
+    height: 34px;
+  }
+  .daily-plan-next .daily-plan-cta,
+  .daily-plan-empty .daily-plan-cta {
+    height: 40px;
+  }
+  .daily-plan-more > summary {
+    padding: 10px 13px;
+  }
+  .daily-plan-more-body {
+    padding: 10px;
+  }
+}
+@media (max-width: 359px) {
+  .daily-plan-count {
+    padding: 2px 6px;
+    font-size: 11.5px;
+  }
+  .daily-plan-task {
+    gap: 6px;
+  }
+  .daily-plan-cta.is-compact {
+    padding: 0 6px;
+    font-size: 12px;
+  }
+  .daily-plan-next .daily-plan-cta,
+  .daily-plan-empty .daily-plan-cta {
+    justify-self: stretch;
+    justify-content: center;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .daily-plan-cta,
+  .daily-plan-overflow > summary svg,
   .daily-plan-more-chevron {
     transition: none;
   }
