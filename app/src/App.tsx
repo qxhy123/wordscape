@@ -4,9 +4,11 @@ import { AtlasContext } from "./atlas/context";
 import { loadAtlas } from "./atlas/data";
 import type { Atlas } from "./atlas/types";
 import { APP_EN, APP_NAME, APP_TAGLINE, WORD_ATLAS_URL } from "./config";
+import { stopAudio } from "./lib/audio";
 import { openWord, useLocation } from "./lib/router";
 import { Today } from "./pages/Today";
 import { GlobalPlayer } from "./reader/extras/GlobalPlayer";
+import { pauseCourseAudio } from "./reader/extras/playback";
 import { store, useStore } from "./store/store";
 import { AmbienceController, AmbiencePicker } from "./ui/Ambience";
 import { Logo } from "./ui/Logo";
@@ -18,6 +20,7 @@ import { Toasts } from "./ui/Toast";
 const BooksPage = lazy(() => import("./pages/Books").then((m) => ({ default: m.BooksPage })));
 const LessonPage = lazy(() => import("./pages/Lesson").then((m) => ({ default: m.LessonPage })));
 const ListenPage = lazy(() => import("./pages/Listen").then((m) => ({ default: m.ListenPage })));
+const ShadowPage = lazy(() => import("./pages/Shadow").then((m) => ({ default: m.ShadowPage })));
 const SpokenPage = lazy(() => import("./pages/Spoken").then((m) => ({ default: m.SpokenPage })));
 const WorkshopPage = lazy(() => import("./pages/Workshop").then((m) => ({ default: m.WorkshopPage })));
 const ReadPage = lazy(() => import("./pages/Read").then((m) => ({ default: m.ReadPage })));
@@ -106,10 +109,17 @@ function Shell() {
   const activeBook = useStore((s) => s.settings.activeBook);
   const [palette, setPalette] = useState(false);
   const [splash, setSplash] = useState(shouldShowSplash);
-  const focus = route.page === "learn" || route.page === "listen";
+  const focus = route.page === "learn" || route.page === "listen" || route.page === "shadow";
 
   useEffect(() => {
     if (route.page !== "today") setSplash(false);
+  }, [route.page]);
+
+  // 进入影子跟读：暂停课文引擎并停止其他音频；离开时不自动续播。
+  useEffect(() => {
+    if (route.page !== "shadow") return;
+    pauseCourseAudio();
+    stopAudio();
   }, [route.page]);
 
   useEffect(() => {
@@ -136,7 +146,7 @@ function Shell() {
       ? route.id
       : route.page === "spoken"
         ? route.ep ?? ""
-        : route.page === "listen"
+        : route.page === "listen" || route.page === "shadow"
           ? `${route.book}/${route.lesson}`
           : "",
   ]);
@@ -146,7 +156,7 @@ function Shell() {
     route.page === page ||
     (page === "practice" && route.page === "review") ||
     (page === "books" &&
-      ["lesson", "listen", "workshop", "read", "compose", "grammar", "grammar-map", "bookmarks", "irregular"].includes(route.page)) ||
+      ["lesson", "listen", "shadow", "workshop", "read", "compose", "grammar", "grammar-map", "bookmarks", "irregular"].includes(route.page)) ||
     (page === "books" && route.page === "tool" && route.tool !== "readings" && route.tool !== "jvocab") ||
     (page === "atlas" && (route.page === "word" || (route.page === "tool" && (route.tool === "readings" || route.tool === "jvocab"))));
   const navHref = (page: (typeof NAV)[number]["page"]) =>
@@ -205,6 +215,7 @@ function Shell() {
             {route.page === "books" && <BooksPage route={route} />}
             {route.page === "lesson" && <LessonPage route={route} />}
             {route.page === "listen" && <ListenPage route={route} />}
+            {route.page === "shadow" && <ShadowPage route={route} />}
             {route.page === "spoken" && <SpokenPage route={route} />}
             {route.page === "workshop" && <WorkshopPage route={route} />}
             {route.page === "read" && <ReadPage route={route} />}

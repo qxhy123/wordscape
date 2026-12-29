@@ -5,6 +5,7 @@ import {
   BookOpen,
   ChevronLeft,
   FileText,
+  Footprints,
   Headphones,
   Languages,
   Loader2,
@@ -23,6 +24,7 @@ import type { AudioPrefs } from "../reader/extras/audioPrefs";
 import { ReadExtrasProvider, useAudioSnapshot, useReadExtras } from "../reader/extras/context";
 import { PlayerPanel } from "../reader/extras/PlayerPanel";
 import "../styles/listen.css";
+import "../styles/shadow-entry.css";
 
 type ListenRoute = Extract<Route, { page: "listen" }>;
 type ListenMode = "pure" | "bilingual" | "original" | "translation";
@@ -231,12 +233,20 @@ function ListenStage({ lessonHref, readHref }: { lessonHref: string; readHref: s
     <div className="ls-page">
       <header className="ls-header">
         <div className="ls-header-inner">
-          <nav className="ls-back-links" aria-label="返回">
+          <nav className="ls-back-links" aria-label="听力页导航">
             <a className="ls-back" href={lessonHref}>
               <ChevronLeft size={16} aria-hidden="true" /> 返回课堂
             </a>
             <a className="ls-back" href={readHref}>
               <BookOpen size={15} aria-hidden="true" /> 返回精读
+            </a>
+            <a
+              className="ls-back ls-shadow-link"
+              href={href({ page: "shadow", book: book.id, lesson: lesson.id, s: activeId ?? undefined })}
+              aria-label="影子跟读当前句"
+              title={activeId ? `影子跟读 ${activeId}` : "影子跟读当前句"}
+            >
+              <Footprints size={15} aria-hidden="true" /> 影子跟读
             </a>
           </nav>
           <div className="ls-head-row">

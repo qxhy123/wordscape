@@ -1,0 +1,199 @@
+/* 影子跟读入口：课堂专业听力入口旁、精读播放条、播放器 Sheet 与沉浸听力页。
+   赭黄强调与录音训练（话筒）区分；「留白跟读」开关保持原样。 */
+
+/* ---------- 课堂专业听力入口 ---------- */
+.nce-listen-actions .nce-shadow-link {
+  flex: none;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px;
+  border-color: color-mix(in oklab, var(--ochre) 48%, var(--line-strong));
+  background: var(--card);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.nce-listen-actions .nce-shadow-link svg {
+  flex: none;
+  color: var(--ochre);
+}
+.nce-listen-actions .nce-shadow-link:hover {
+  border-color: var(--ochre);
+  background: var(--ochre-soft);
+  color: var(--ink);
+}
+.nce-listen-actions .nce-shadow-link:focus-visible {
+  outline: 2px solid var(--ochre);
+  outline-offset: 2px;
+}
+
+/* ---------- 精读播放条 ---------- */
+.player-shadow-shortcut {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 13px;
+  border: 1px solid color-mix(in oklab, var(--ochre) 48%, var(--line-strong));
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font: 600 13.5px/1 var(--sans);
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition:
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    background-color 0.2s var(--ease),
+    transform 0.22s var(--spring);
+}
+.player-shadow-shortcut svg {
+  flex: none;
+  color: var(--ochre);
+}
+.player-shadow-shortcut:hover {
+  border-color: var(--ochre);
+  background: var(--ochre-soft);
+  color: var(--ink);
+}
+.player-shadow-shortcut:active {
+  transform: scale(0.97);
+}
+.player-shadow-shortcut:focus-visible {
+  outline: 2px solid var(--ochre);
+  outline-offset: 2px;
+}
+
+/* ---------- 播放器 Sheet ---------- */
+.player-sheet-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-bottom: 10px;
+  padding-right: 44px;
+}
+.player-sheet-links .player-listen-link {
+  margin-bottom: 0;
+  max-width: 100%;
+}
+.player-shadow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid color-mix(in oklab, var(--ochre) 48%, var(--line-strong));
+  border-radius: 999px;
+  background: var(--ochre-soft);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    background-color 0.2s var(--ease);
+}
+.player-shadow-link svg {
+  flex: none;
+  color: var(--ochre);
+}
+.player-shadow-link:hover {
+  border-color: var(--ochre);
+  background: var(--card);
+  color: var(--ink);
+}
+.player-shadow-link:focus-visible {
+  outline: 2px solid var(--ochre);
+  outline-offset: 2px;
+}
+
+/* ---------- 沉浸听力页 ---------- */
+.ls-back.ls-shadow-link {
+  border-color: color-mix(in oklab, var(--ochre) 48%, var(--line-strong));
+  background: var(--ochre-soft);
+  color: var(--ink);
+  font-weight: 600;
+}
+.ls-back.ls-shadow-link svg {
+  color: var(--ochre);
+}
+.ls-back.ls-shadow-link:hover {
+  border-color: var(--ochre);
+  background: var(--card);
+  color: var(--ink);
+}
+.ls-back.ls-shadow-link:focus-visible {
+  border-radius: 999px;
+  outline: 2px solid var(--ochre);
+  outline-offset: 2px;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 759px) {
+  .nce-listen-actions .nce-shadow-link {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .rd-audio-player .player-shadow-shortcut {
+    height: 34px;
+    padding: 0 10px;
+    gap: 4px;
+    font-size: 12.5px;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .nce-listen-actions .nce-shadow-link {
+    height: 36px;
+    padding: 0 12px;
+    font-size: 12.5px;
+  }
+  .rd-audio-player .player-shadow-shortcut {
+    width: 34px;
+    padding: 0;
+    justify-content: center;
+  }
+  .rd-audio-player .player-shadow-shortcut-label {
+    display: none;
+  }
+  /* 播放器、沉浸听力与影子跟读一并收成紧凑图标，避免 320px 精读条换行遮挡正文。 */
+  .rd-page .rd-audio-player .player-open {
+    width: 34px;
+    padding: 0;
+    gap: 0;
+    justify-content: center;
+    font-size: 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .nce-listen-actions .nce-shadow-link {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 340px) {
+  .rd-audio-player .player-shadow-shortcut {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nce-listen-actions .nce-shadow-link,
+  .player-shadow-shortcut,
+  .player-shadow-link,
+  .ls-back.ls-shadow-link {
+    transition: none;
+  }
+  .player-shadow-shortcut:active {
+    transform: none;
+  }
+}

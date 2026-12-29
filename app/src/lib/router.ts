@@ -14,6 +14,8 @@ export type Route =
   | { page: "lesson"; id: string; tab?: "read" | "vocab" | "notes" | "dictation" }
   /** 独立听力页：book 为 1–10，lesson 为课程课号（L01）。 */
   | { page: "listen"; book: BookId; lesson: string }
+  /** 影子跟读页：book 为 1–10，lesson 为课程课号（L01），s 定位到句子。 */
+  | { page: "shadow"; book: BookId; lesson: string; s?: string }
   | { page: "spoken"; ep?: string; tab?: SpokenTab }
   /** 整课工坊：id 为原阅读器课号（L05）或 review / blitz / gauntlet / endless；缺省为讨伐地图。 */
   | { page: "workshop"; book: BookId; id?: string; stage?: string }
@@ -77,6 +79,10 @@ export function parse(hash: string): Location {
   } else if (seg[0] === "listen" && seg[1] && seg[2]) {
     const n = Number(seg[1]);
     if (Number.isInteger(n) && n >= 1 && n <= 10) route = { page: "listen", book: n, lesson: safeDecode(seg[2]) };
+  } else if (seg[0] === "shadow" && seg[1] && seg[2]) {
+    const n = Number(seg[1]);
+    if (Number.isInteger(n) && n >= 1 && n <= 10)
+      route = { page: "shadow", book: n, lesson: safeDecode(seg[2]), s: params.get("s") || undefined };
   } else if ((seg[0] === "read" || seg[0] === "compose" || seg[0] === "grammar") && seg[1]) {
     const n = Number(seg[1]);
     if (Number.isInteger(n) && n >= 1 && n <= 10) {
@@ -160,6 +166,9 @@ export function href(route: Route, word?: string | null) {
     if (route.tab && route.tab !== "read") params.set("tab", route.tab);
   } else if (route.page === "listen") {
     base = `#/listen/${route.book}/${encodeURIComponent(route.lesson)}`;
+  } else if (route.page === "shadow") {
+    base = `#/shadow/${route.book}/${encodeURIComponent(route.lesson)}`;
+    if (route.s) params.set("s", route.s);
   } else if (route.page === "read") {
     base = `#/read/${route.book}/${encodeURIComponent(route.lesson)}`;
     for (const k of ["s", "p", "view", "tag", "topic"] as const) if (route[k]) params.set(k, route[k] as string);

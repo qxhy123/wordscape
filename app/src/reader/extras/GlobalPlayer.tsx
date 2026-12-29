@@ -93,6 +93,7 @@ function ActiveGlobalPlayer({ engine, videoOpen }: { engine: SentenceAudioEngine
 
 export function GlobalPlayer() {
   const engine = useActiveEngine();
+  const route = useLocation().route;
   const [videoOpen, setVideoOpen] = useState(false);
 
   useEffect(() => {
@@ -109,6 +110,7 @@ export function GlobalPlayer() {
     };
   }, []);
 
-  if (!engine) return null;
+  // 影子跟读页自行接管声音与媒体控件：隐藏迷你播放器并卸载控件绑定以让出 mediaSession。
+  if (!engine || route.page === "shadow") return null;
   return <ActiveGlobalPlayer engine={engine} videoOpen={videoOpen} />;
 }

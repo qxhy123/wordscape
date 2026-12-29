@@ -11,6 +11,7 @@ import {
   Eye,
   EyeOff,
   FileText,
+  Footprints,
   Headphones,
   HelpCircle,
   Lightbulb,
@@ -72,6 +73,7 @@ import { lineSenses, LineSensesContext, useBookSenseTags } from "../ui/lineSense
 import { InteractiveSentence } from "../ui/WordLookup";
 import "../styles/nce.css";
 import "../styles/lesson-player.css";
+import "../styles/shadow-entry.css";
 
 type LessonTab = "read" | "vocab" | "notes" | "dictation";
 type ViewMode = "both" | "en" | "zh";
@@ -483,6 +485,10 @@ export function LessonListeningPanel() {
       </div>
       <div className="nce-listen-actions">
         <PlayerPanel />
+        <a className="btn btn-ghost nce-shadow-link" href={href({ page: "shadow", book: book.id, lesson: lesson.id, s: snap.currentId ?? undefined })} title="影子跟读当前句">
+          <Footprints size={16} aria-hidden="true" />
+          <span>影子跟读</span>
+        </a>
         <a className="btn btn-primary nce-listen-link" href={href({ page: "listen", book: book.id, lesson: lesson.id })}>
           <Headphones size={16} aria-hidden="true" />
           <span>进入沉浸听力</span>

@@ -4,6 +4,7 @@ import {
   ArrowRight,
   Eye,
   EyeOff,
+  Footprints,
   Headphones,
   ListMusic,
   Pause,
@@ -31,6 +32,7 @@ import { useAudioSnapshot, useReadExtras } from "./context";
 import { readPosition } from "./listeningPosition";
 import { PlaylistEditor } from "./PlaylistEditor";
 import "../../styles/player-panel.css";
+import "../../styles/shadow-entry.css";
 
 const SPEEDS: readonly AudioPrefs["speed"][] = ["0.6", "0.8", "1", "1.2", "1.5"];
 const SLEEP: readonly AudioPrefs["sleepMinutes"][] = ["15", "30", "45", "60"];
@@ -45,7 +47,7 @@ const fmtTime = (sec: number) => {
 const shortText = (text: string, max = 16) => (text.length > max ? `${text.slice(0, max)}…` : text);
 
 export function PlayerPanel() {
-  const { engine, book, lesson, blind } = useReadExtras();
+  const { engine, book, lesson, blind, activeSentenceId } = useReadExtras();
   const s = useAudioSnapshot();
   const route = useLocation().route;
   const uid = useId();
@@ -54,7 +56,12 @@ export function PlayerPanel() {
   const panelListenId = `${uid}-panel-listen`;
   const panelPlaylistId = `${uid}-panel-playlist`;
   const listenHref = href({ page: "listen", book: book.id, lesson: lesson.id });
+  const shadowId = s.playing
+    ? s.currentId
+    : activeSentenceId ?? (route.page === "read" ? route.s : undefined) ?? s.currentId ?? s.resumeId;
+  const shadowHref = href({ page: "shadow", book: book.id, lesson: lesson.id, s: shadowId ?? undefined });
   const showListenLink = route.page !== "listen";
+  const showShadowLink = route.page !== "shadow";
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState<Tab>("listen");
   const [showMeaning, setShowMeaning] = useState(false);
@@ -195,18 +202,35 @@ export function PlayerPanel() {
       </button>
 
       <Sheet open={open} onClose={close} label="听力播放器" className="player-sheet">
-        {showListenLink && (
-          <a
-            className="player-listen-link"
-            href={listenHref}
-            aria-label="进入沉浸听力页"
-            title="进入沉浸听力页"
-            onClick={close}
-          >
-            <Headphones size={14} aria-hidden="true" />
-            <span>沉浸听力</span>
-            <ArrowRight size={13} className="player-listen-arrow" aria-hidden="true" />
-          </a>
+        {(showListenLink || showShadowLink) && (
+          <div className="player-sheet-links">
+            {showListenLink && (
+              <a
+                className="player-listen-link"
+                href={listenHref}
+                aria-label="进入沉浸听力页"
+                title="进入沉浸听力页"
+                onClick={close}
+              >
+                <Headphones size={14} aria-hidden="true" />
+                <span>沉浸听力</span>
+                <ArrowRight size={13} className="player-listen-arrow" aria-hidden="true" />
+              </a>
+            )}
+            {showShadowLink && (
+              <a
+                className="player-shadow-link"
+                href={shadowHref}
+                aria-label="影子跟读当前句"
+                title={s.currentId ? `影子跟读 ${s.currentId}` : "影子跟读当前句"}
+                onClick={close}
+              >
+                <Footprints size={14} aria-hidden="true" />
+                <span>影子跟读</span>
+                <ArrowRight size={13} className="player-listen-arrow" aria-hidden="true" />
+              </a>
+            )}
+          </div>
         )}
         <header className="player-head">
           <div className="player-head-main">

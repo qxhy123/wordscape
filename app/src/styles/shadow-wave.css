@@ -1,0 +1,288 @@
+/* 影子跟读 · 双轨波形对比（真实 Web Audio 分桶峰值；不评分、不上传） */
+
+.sw-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink);
+}
+
+.sw-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.sw-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
+.sw-title svg {
+  flex: none;
+  color: var(--terra);
+}
+
+.sw-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  min-width: 0;
+}
+
+.sw-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card-2);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.sw-chip i {
+  flex: none;
+  align-self: center;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.sw-chip-native i {
+  background: var(--sky);
+}
+
+.sw-chip-mine i {
+  background: var(--terra);
+}
+
+.sw-chip b {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.sw-chip small {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.sw-chart {
+  min-width: 0;
+}
+
+.sw-canvas {
+  position: relative;
+}
+
+.sw-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.sw-band {
+  fill: var(--card-2);
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.sw-extra {
+  fill: var(--ochre-soft);
+}
+
+.sw-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+
+.sw-base {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  opacity: 0.6;
+}
+
+.sw-marker {
+  stroke: var(--ochre);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 4;
+}
+
+.sw-wave-native {
+  fill: none;
+  stroke: var(--sky);
+  stroke-linecap: round;
+}
+
+.sw-wave-mine {
+  fill: none;
+  stroke: var(--terra);
+  stroke-linecap: round;
+}
+
+.sw-tag {
+  position: absolute;
+  left: 8px;
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--card) 82%, transparent);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+  pointer-events: none;
+}
+
+.sw-tag::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 4px;
+  border-radius: 50%;
+}
+
+.sw-tag-native {
+  top: 8%;
+}
+
+.sw-tag-native::before {
+  background: var(--sky);
+}
+
+.sw-tag-mine {
+  top: 57%;
+}
+
+.sw-tag-mine::before {
+  background: var(--terra);
+}
+
+.sw-axis {
+  position: relative;
+  height: 14px;
+  margin-top: 2px;
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1;
+  color: var(--ink-3);
+}
+
+.sw-axis span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.sw-summary,
+.sw-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.sw-summary {
+  color: var(--ink-2);
+}
+
+.sw-note {
+  color: var(--ink-3);
+}
+
+.sw-state {
+  padding: 16px 12px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--card-2);
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.sw-empty {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.sw-empty-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--sky-soft);
+  color: var(--sky);
+}
+
+.sw-empty-text {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-3);
+}
+
+@media (max-width: 360px) {
+  .sw-card {
+    gap: 8px;
+    padding: 10px;
+    border-radius: var(--r-sm);
+  }
+
+  .sw-head {
+    gap: 6px;
+  }
+
+  .sw-title {
+    font-size: 15px;
+  }
+
+  .sw-chips {
+    gap: 4px 6px;
+  }
+
+  .sw-chip {
+    gap: 4px;
+    padding: 2px 7px;
+    font-size: 11px;
+  }
+
+  .sw-chip b {
+    font-size: 11px;
+  }
+
+  .sw-chip small {
+    font-size: 10px;
+  }
+}

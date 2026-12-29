@@ -1,13 +1,14 @@
 // 课文听读工具栏（连读整课 / 继续 / 停止 / 下一句 + 播放设置 + 播放器入口）与底部迷你播放器。
-import { Gauge, Headphones, ListMusic, Mic, Pause, Play, Radio, Repeat, Settings2, SkipBack, SkipForward, Square } from "lucide-react";
+import { Footprints, Gauge, Headphones, ListMusic, Mic, Pause, Play, Radio, Repeat, Settings2, SkipBack, SkipForward, Square } from "lucide-react";
 import { useEffect, useRef } from "react";
-import { href } from "../../lib/router";
+import { href, useLocation } from "../../lib/router";
 import { styleNote, type AudioPrefs } from "./audioPrefs";
 import { useAudioSnapshot, useReadExtras } from "./context";
 import { readPosition } from "./listeningPosition";
 import { usePlaylist } from "./playlist";
 import { PlayerPanel } from "./PlayerPanel";
 import "../../styles/mobile-player.css";
+import "../../styles/shadow-entry.css";
 
 const SPEEDS: readonly AudioPrefs["speed"][] = ["0.6", "0.8", "1", "1.2", "1.5"];
 const RADIO_ORDER: readonly AudioPrefs["autoAdvance"][] = ["off", "next", "completed", "playlist"];
@@ -19,12 +20,17 @@ const clock = (sec: number) => {
 };
 
 export function SentenceAudioBar() {
-  const { engine, book, lesson } = useReadExtras();
+  const { engine, book, lesson, activeSentenceId } = useReadExtras();
   const s = useAudioSnapshot();
+  const route = useLocation().route;
   const playlist = usePlaylist(book.id);
   const ja = book.lang === "ja";
   const p = s.prefs;
   const listenHref = href({ page: "listen", book: book.id, lesson: lesson.id });
+  const shadowId = s.playing
+    ? s.currentId
+    : activeSentenceId ?? (route.page === "read" ? route.s : undefined) ?? s.currentId ?? s.resumeId;
+  const shadowHref = href({ page: "shadow", book: book.id, lesson: lesson.id, s: shadowId ?? undefined });
   const playerSlot = useRef<HTMLDivElement>(null);
   const saved = readPosition(book.id, lesson.id);
   const range = s.range;
@@ -130,6 +136,15 @@ export function SentenceAudioBar() {
           <a className="player-listen-shortcut" href={listenHref} aria-label="进入沉浸听力页" title="进入沉浸听力页">
             <Headphones size={15} aria-hidden="true" />
             <span className="player-listen-shortcut-label">沉浸听力</span>
+          </a>
+          <a
+            className="player-shadow-shortcut"
+            href={shadowHref}
+            aria-label="影子跟读当前句"
+            title={s.currentId ? `影子跟读 ${s.currentId}` : "影子跟读当前句"}
+          >
+            <Footprints size={15} aria-hidden="true" />
+            <span className="player-shadow-shortcut-label">影子跟读</span>
           </a>
         </div>
         <details className="rd-audio-settings">
