@@ -1,0 +1,239 @@
+/* 复习中心 · 易错知识点：样式限定在 .weak-topics 内，颜色全部走主题变量。 */
+
+.weak-topics {
+  display: block;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r);
+  background: var(--card);
+  color: var(--ink-2);
+  box-shadow: var(--shadow-sm);
+}
+
+.weak-topics .wt-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-height: 44px;
+  padding: 11px 16px;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink-2);
+  transition:
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+
+.weak-topics .wt-head::-webkit-details-marker {
+  display: none;
+}
+
+.weak-topics .wt-head:hover {
+  background: var(--card-2);
+  color: var(--ink);
+}
+
+.weak-topics .wt-head:focus-visible {
+  outline: 2px solid var(--terra);
+  outline-offset: -3px;
+}
+
+.weak-topics .wt-arrow {
+  flex: none;
+  color: var(--ink-3);
+  transition: transform 0.2s var(--ease);
+}
+
+.weak-topics[open] .wt-arrow {
+  transform: rotate(90deg);
+}
+
+.weak-topics .wt-title {
+  color: var(--ink);
+  font: 600 14px/1.4 var(--sans);
+}
+
+.weak-topics .wt-hint {
+  color: var(--ink-3);
+  font: 400 12.5px/1.45 var(--sans);
+}
+
+.weak-topics .wt-body {
+  display: grid;
+  gap: 10px;
+  padding: 12px 16px 14px;
+  border-top: 1px dashed var(--line);
+}
+
+.weak-topics .wt-status {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.weak-topics .wt-groups {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.weak-topics .wt-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--card-2);
+}
+
+.weak-topics .wt-main {
+  flex: 1 1 160px;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.weak-topics .wt-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+
+.weak-topics .wt-lang,
+.weak-topics .wt-source {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font: 600 11.5px/1 var(--sans);
+  white-space: nowrap;
+}
+
+.weak-topics .wt-lang.is-en {
+  background: var(--sky-soft);
+  color: var(--ink-2);
+}
+
+.weak-topics .wt-lang.is-ja {
+  background: var(--ochre-soft);
+  color: var(--ink-2);
+}
+
+.weak-topics .wt-source {
+  background: var(--paper-2);
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.weak-topics .wt-label {
+  color: var(--ink);
+  font: 600 14px/1.45 var(--serif);
+  overflow-wrap: anywhere;
+}
+
+.weak-topics .wt-count {
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.weak-topics .wt-start {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--terra-ink);
+  font: 600 13px/1 var(--sans);
+  white-space: nowrap;
+  transition:
+    border-color 0.2s var(--ease),
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease),
+    transform 0.2s var(--spring);
+}
+
+.weak-topics .wt-start:hover {
+  border-color: var(--terra);
+  background: var(--terra-soft);
+}
+
+.weak-topics .wt-start:active {
+  transform: scale(0.97);
+}
+
+.weak-topics .wt-start:focus-visible {
+  outline: 2px solid var(--terra);
+  outline-offset: 2px;
+}
+
+.weak-topics .wt-note {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+@media (max-width: 720px) {
+  .weak-topics .wt-head {
+    padding: 10px 12px;
+  }
+
+  .weak-topics .wt-body {
+    padding: 10px 12px 12px;
+  }
+
+  .weak-topics .wt-group {
+    padding: 9px 10px;
+  }
+
+  .weak-topics .wt-start {
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .weak-topics .wt-group {
+    align-items: stretch;
+  }
+
+  .weak-topics .wt-main {
+    flex-basis: 100%;
+  }
+
+  .weak-topics .wt-start {
+    width: 100%;
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .weak-topics .wt-head,
+  .weak-topics .wt-arrow,
+  .weak-topics .wt-start {
+    transition: none;
+  }
+
+  .weak-topics .wt-start:active {
+    transform: none;
+  }
+}

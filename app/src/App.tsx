@@ -37,6 +37,7 @@ const About = lazy(() => import("./pages/About").then((m) => ({ default: m.About
 const Learn = lazy(() => import("./pages/Learn").then((m) => ({ default: m.Learn })));
 const Me = lazy(() => import("./pages/Me").then((m) => ({ default: m.Me })));
 const Practice = lazy(() => import("./pages/Practice").then((m) => ({ default: m.Practice })));
+const ReviewPage = lazy(() => import("./pages/Review").then((m) => ({ default: m.ReviewPage })));
 const Splash = lazy(() => import("./ui/Splash").then((m) => ({ default: m.Splash })));
 
 const NAV: { page: "today" | "books" | "spoken" | "atlas" | "practice" | "me"; label: string; icon: typeof Compass }[] = [
@@ -143,6 +144,7 @@ function Shell() {
   const dark = theme === "dark" || (theme === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
   const navActive = (page: (typeof NAV)[number]["page"]) =>
     route.page === page ||
+    (page === "practice" && route.page === "review") ||
     (page === "books" &&
       ["lesson", "listen", "workshop", "read", "compose", "grammar", "grammar-map", "bookmarks", "irregular"].includes(route.page)) ||
     (page === "books" && route.page === "tool" && route.tool !== "readings" && route.tool !== "jvocab") ||
@@ -220,6 +222,7 @@ function Shell() {
             {route.page === "word" && <WordPage id={route.id} sense={route.sense} />}
             {route.page === "learn" && <Learn />}
             {route.page === "practice" && <Practice />}
+            {route.page === "review" && <ReviewPage />}
             {route.page === "me" && <Me />}
             {route.page === "about" && <About />}
           </Suspense>

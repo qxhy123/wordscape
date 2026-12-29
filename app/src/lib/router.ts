@@ -40,6 +40,7 @@ export type Route =
   | { page: "atlas"; topic?: string; level?: string; q?: string; view?: string }
   | { page: "learn" }
   | { page: "practice" }
+  | { page: "review" }
   | { page: "me" }
   | { page: "about" }
   /** sense：从课文打开时文中所用的词义（0 起）。 */
@@ -134,6 +135,7 @@ export function parse(hash: string): Location {
     };
   } else if (seg[0] === "learn") route = { page: "learn" };
   else if (seg[0] === "practice") route = { page: "practice" };
+  else if (seg[0] === "review") route = { page: "review" };
   else if (seg[0] === "me") route = { page: "me" };
   else if (seg[0] === "about") route = { page: "about" };
   else if (seg[0] === "w" && seg[1]) {

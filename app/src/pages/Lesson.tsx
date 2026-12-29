@@ -47,6 +47,7 @@ import { ALL_ROLES, toggleRole } from "../lib/syntaxFocus";
 import { roleSpans, useLessonRoles } from "../reader/lessonRoles";
 import { JP_ROLE_LABELS, ROLE_ORDER, ROLE_LABELS, type RoleId, type SentenceRoles } from "../reader/types";
 import { go, href, openWord, type Route } from "../lib/router";
+import { recordDictation } from "../review/dictation";
 import { cue } from "../lib/sound";
 import { accepts } from "../lib/spelling";
 import { clean } from "../lib/typing";
@@ -100,6 +101,23 @@ function isTypingTarget(target: EventTarget | null): boolean {
   if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return true;
   if (target.isContentEditable) return true;
   return false;
+}
+
+function readHashSid(): string | null {
+  if (typeof window === "undefined") return null;
+  const query = window.location.hash.split("?")[1];
+  return query ? new URLSearchParams(query).get("sid") : null;
+}
+
+/** 听写深链的句号（`?sid=`）不经 router 解析，直接读取 hash 并跟随 hashchange。 */
+function useHashSid(): string | null {
+  const [sid, setSid] = useState<string | null>(readHashSid);
+  useEffect(() => {
+    const sync = () => setSid(readHashSid());
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+  return sid;
 }
 
 /* ---------- Sentence renderer with optional lesson-vocab underline highlight ---------- */
@@ -340,6 +358,7 @@ function CuratedFallbackNotes({
   loadingEntries: boolean;
 }) {
   const senseTags = useBookSenseTags(lesson.book);
+  const isJa = lesson.lang === "ja";
   const entriesWithNotes = useMemo(
     () => entries.filter((e) => e.tip || e.col.length > 0 || e.senses.length > 0),
     [entries],
@@ -357,7 +376,7 @@ function CuratedFallbackNotes({
       {lesson.questionEn && (
         <section className="nce-notes-block">
           <h4>听前核心问题 · Listening Focus</h4>
-          <p className="nce-notes-q-en" lang="en">
+          <p className="nce-notes-q-en" lang={isJa ? "ja" : "en"}>
             <InteractiveSentence text={lesson.questionEn} word={NO_HIGHLIGHT} entryId="" />
           </p>
           {lesson.questionZh && <p className="nce-notes-q-zh">{lesson.questionZh}</p>}
@@ -369,7 +388,11 @@ function CuratedFallbackNotes({
         {loadingEntries && !entriesWithNotes.length ? (
           <p className="muted">正在整理本课词条用法…</p>
         ) : entriesWithNotes.length === 0 ? (
-          <p className="muted">本课暂无关联词条用法卡片，可直接在精读区点击任意英文单词查看词典释义。</p>
+          <p className="muted">
+            {isJa
+              ? "本课暂无关联词条用法卡片，可在精读区逐句听读并查看语法分析。"
+              : "本课暂无关联词条用法卡片，可直接在精读区点击任意英文单词查看词典释义。"}
+          </p>
         ) : (
           <div className="nce-notes-entry-list">
             {entriesWithNotes.map((entry) => (
@@ -418,7 +441,7 @@ function CuratedFallbackNotes({
           <ul className="nce-notes-key-lines">
             {lesson.lines.slice(0, 3).map((line, i) => (
               <li key={i}>
-                <div lang="en">
+                <div lang={isJa ? "ja" : "en"}>
                   <LineSensesContext.Provider value={lineSenses(senseTags, line.sid)}>
                     <InteractiveSentence text={line.en} word={NO_HIGHLIGHT} entryId="" />
                   </LineSensesContext.Provider>
@@ -601,6 +624,7 @@ function LessonClassroom({ route, lesson }: { route: Extract<Route, { page: "les
   );
   const progress = useStore((s) => s.progress);
   const settings = useStore((s) => s.settings);
+  const hashSid = useHashSid();
 
   const tab: LessonTab = route.tab ?? "read";
   const viewMode: ViewMode = settings.lessonView ?? "both";
@@ -632,6 +656,7 @@ function LessonClassroom({ route, lesson }: { route: Extract<Route, { page: "les
   const [dictShowCharDiff, setDictShowCharDiff] = useState(false);
   const [dictResults, setDictResults] = useState<Record<number, { typed: string; eval: DictationEval }>>({});
   const dictInputRef = useRef<HTMLTextAreaElement | null>(null);
+  const dictLessonRef = useRef<string | undefined>(lesson?.id);
 
   const lineElsRef = useRef<Record<number, HTMLDivElement | null>>({});
   const rateMenuRef = useRef<HTMLDivElement | null>(null);
@@ -856,6 +881,19 @@ function LessonClassroom({ route, lesson }: { route: Extract<Route, { page: "les
   const currentDictLine = dictLines[safeDictIdx];
   const currentDictResult = dictResults[safeDictIdx];
 
+  // 从复习中心或分享链接进入时，定位到 `?sid=` 指定的听写句。
+  useEffect(() => {
+    const sameLesson = dictLessonRef.current === lesson?.id;
+    dictLessonRef.current = lesson?.id;
+    const sid = readHashSid();
+    if (!sid) return;
+    const idx = dictLines.findIndex((line) => line.sid === sid);
+    if (idx < 0) return;
+    setDictIdx(idx);
+    setDictInput(sameLesson ? dictResults[idx]?.typed ?? "" : "");
+    setDictShowCharDiff(false);
+  }, [hashSid, lesson?.id, route.tab]);
+
   const playDictSentence = useCallback(
     (idx: number) => {
       audio.playLine(idx, "once");
@@ -892,7 +930,7 @@ function LessonClassroom({ route, lesson }: { route: Extract<Route, { page: "les
   const handleDictSubmit = () => {
     if (!lesson || !currentDictLine) return;
     if (!dictInput.trim()) {
-      toast("请先输入听到的英文句子", "warn");
+      toast(`请先输入听到的${isJa ? "日语" : "英语"}句子`, "warn");
       dictInputRef.current?.focus();
       return;
     }
@@ -905,6 +943,7 @@ function LessonClassroom({ route, lesson }: { route: Extract<Route, { page: "les
 
     const attempted = Object.values(nextResults);
     const avgPct = Math.round(attempted.reduce((s, r) => s + r.eval.accuracy, 0) / attempted.length);
+    if (currentDictLine.sid) recordDictation(lesson.id, currentDictLine.sid, evalRes.accuracy);
     recordLessonDictation(lesson.id, avgPct);
 
     if (evalRes.accuracy >= 85) {
@@ -1063,7 +1102,7 @@ function LessonClassroom({ route, lesson }: { route: Extract<Route, { page: "les
               </button>
             )}
           </div>
-          <p className="nce-warmup-en" lang="en">
+          <p className="nce-warmup-en" lang={textLang}>
             <InteractiveSentence text={lesson.questionEn} word={NO_HIGHLIGHT} entryId="" />
           </p>
           {showQuestionZh && lesson.questionZh && (
@@ -1243,7 +1282,7 @@ function LessonClassroom({ route, lesson }: { route: Extract<Route, { page: "les
           )}
 
           <p className="nce-read-hint">
-            点击句子播放该句（播完即停，不串句）；点 <Repeat1 size={13} className="nce-inline-ico" aria-hidden="true" /> 开启单句无限复读；底栏播放键可连播全课；点击英文单词弹出图文速查。
+            点击句子播放该句（播完即停，不串句）；点 <Repeat1 size={13} className="nce-inline-ico" aria-hidden="true" /> 开启单句无限复读；底栏播放键可连播全课{isJa ? "" : "；点击英文单词弹出图文速查"}。
           </p>
 
           <div className={`nce-lines${syntaxColor ? " is-syntax-on" : ""}`}>
@@ -1531,7 +1570,7 @@ function LessonClassroom({ route, lesson }: { route: Extract<Route, { page: "les
                       {lesson.lessonLabel} · {lesson.titleZh || lesson.titleEn}
                     </h2>
                   </div>
-                  <span className="chip">点击笔记内英文词可速查</span>
+                  {!isJa && <span className="chip">点击笔记内英文词可速查</span>}
                 </div>
                 <MarkdownView source={lesson.notes} interactiveWords />
               </>
@@ -1638,18 +1677,18 @@ function LessonClassroom({ route, lesson }: { route: Extract<Route, { page: "les
                 )}
 
                 <label className="nce-dict-label" htmlFor="nce-dict-input">
-                  听音频并默写英文句子（按 <kbd>Tab</kbd> 或 <kbd>⌘R</kbd> 重听，按 <kbd>Enter</kbd> 提交）
+                  听音频并默写{isJa ? "日语" : "英语"}句子（按 <kbd>Tab</kbd> 或 <kbd>⌘R</kbd> 重听，按 <kbd>Enter</kbd> 提交）
                 </label>
                 <textarea
                   id="nce-dict-input"
                   ref={dictInputRef}
                   className="nce-dict-textarea"
-                  lang="en"
+                  lang={textLang}
                   rows={3}
                   spellCheck={false}
                   autoCapitalize="off"
                   autoCorrect="off"
-                  placeholder="Type what you hear…"
+                  placeholder={isJa ? "聞こえた文を入力…" : "Type what you hear…"}
                   value={dictInput}
                   disabled={!!currentDictResult}
                   onChange={(e) => setDictInput(e.target.value)}
@@ -1702,7 +1741,7 @@ function LessonClassroom({ route, lesson }: { route: Extract<Route, { page: "les
                       <div className="nce-dict-diff-box">
                         <div className="nce-dict-diff-row">
                           <span className="nce-dict-diff-tag">你的听写</span>
-                          <p className="nce-dict-tokens" lang="en">
+                          <p className="nce-dict-tokens" lang={textLang}>
                             {currentDictResult.eval.typedWords.map((t, idx) => (
                               <span key={idx} className={`nce-tok is-${t.kind}`}>
                                 {t.word}
@@ -1712,7 +1751,7 @@ function LessonClassroom({ route, lesson }: { route: Extract<Route, { page: "les
                         </div>
                         <div className="nce-dict-diff-row">
                           <span className="nce-dict-diff-tag">原文对照</span>
-                          <p className="nce-dict-tokens" lang="en">
+                          <p className="nce-dict-tokens" lang={textLang}>
                             {currentDictResult.eval.expectedWords.map((t, idx) => (
                               <span key={idx} className={`nce-tok is-${t.kind}`}>
                                 {t.word}
@@ -1725,7 +1764,7 @@ function LessonClassroom({ route, lesson }: { route: Extract<Route, { page: "les
                       <div className="nce-dict-diff-box">
                         <div className="nce-dict-diff-row">
                           <span className="nce-dict-diff-tag">字母对比</span>
-                          <p className="nce-dict-chars" lang="en">
+                          <p className="nce-dict-chars" lang={textLang}>
                             {currentDictResult.eval.charDiff.typed.map((t, idx) => (
                               <span key={idx} className={`nce-ch is-${t.kind}`}>
                                 {t.ch}
@@ -1735,7 +1774,7 @@ function LessonClassroom({ route, lesson }: { route: Extract<Route, { page: "les
                         </div>
                         <div className="nce-dict-diff-row">
                           <span className="nce-dict-diff-tag">正确原文</span>
-                          <p className="nce-dict-chars" lang="en">
+                          <p className="nce-dict-chars" lang={textLang}>
                             {currentDictResult.eval.charDiff.expected.map((t, idx) => (
                               <span key={idx} className={`nce-ch is-${t.kind}`}>
                                 {t.ch}

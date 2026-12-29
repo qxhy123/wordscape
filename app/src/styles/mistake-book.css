@@ -1,0 +1,490 @@
+/* 复习中心 · 错题本与薄弱分析：全部颜色走主题变量，兼容深浅色、320px 窄屏与减少动态效果。 */
+
+.mistake-book {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.mistake-book.review-panel {
+  padding: 22px;
+}
+
+.mistake-book :is(p, dl, dd, h2) {
+  margin: 0;
+}
+
+.mistake-book ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mistake-book :is(a, button):focus-visible,
+.mistake-book input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--terra);
+  outline-offset: 2px;
+}
+
+/* ---------- 头部 ---------- */
+
+.review-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 14px;
+  min-width: 0;
+}
+
+.review-panel-head > div {
+  min-width: 0;
+}
+
+.review-panel-head .eyebrow {
+  margin-bottom: 4px;
+}
+
+.review-panel-title {
+  font: 600 clamp(18px, 2.4vw, 22px) / 1.25 var(--serif);
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.review-panel-head .btn {
+  flex: none;
+  height: 40px;
+  padding: 0 16px;
+  font-size: 13.5px;
+}
+
+.review-intro {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 薄弱分析 ---------- */
+
+.review-mistake-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.review-mistake-stats > div {
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--card-2);
+}
+
+.review-mistake-stats dt {
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+.review-mistake-stats dd {
+  margin-top: 2px;
+  font: 600 22px / 1.1 var(--serif);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.review-mistake-stats dd small {
+  margin-left: 3px;
+  font: 500 11.5px / 1 var(--sans);
+  color: var(--ink-3);
+}
+
+.review-breakdown {
+  display: grid;
+  gap: 8px;
+}
+
+.review-bar-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.review-bar-label {
+  white-space: nowrap;
+}
+
+.review-bar {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--paper-2);
+  overflow: hidden;
+}
+
+.review-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--terra);
+  transition: width 0.25s var(--ease);
+}
+
+.review-bar-row.is-word .review-bar i {
+  background: var(--sky);
+}
+
+.review-bar-row.is-sentence .review-bar i {
+  background: var(--sage);
+}
+
+.review-bar-row.is-dictation .review-bar i {
+  background: var(--ochre);
+}
+
+.review-bar-meta {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.review-diagnosis {
+  padding: 9px 12px;
+  border-radius: var(--r-sm);
+  background: var(--paper-2);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 搜索与筛选 ---------- */
+
+.review-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  min-width: 0;
+}
+
+.review-search {
+  flex: 1 1 220px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: 38px;
+  padding: 0 8px 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink-3);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.review-search:focus-within {
+  border-color: var(--terra);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--terra) 14%, transparent);
+}
+
+.review-search > svg {
+  flex: none;
+}
+
+.review-search input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--ink);
+  font: 400 14px / 1.3 var(--sans);
+}
+
+.review-search input:focus-visible {
+  outline: none;
+}
+
+.review-search input::placeholder {
+  color: var(--ink-3);
+  opacity: 1;
+}
+
+.review-search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.review-search-clear {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  color: var(--ink-3);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.review-search-clear:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.review-filters .segmented {
+  max-width: 100%;
+}
+
+/* ---------- 选择操作 ---------- */
+
+.review-weak-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.review-select-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.review-select-actions .chip-btn {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 12.5px;
+}
+
+/* ---------- 错题列表 ---------- */
+
+.review-weak-list {
+  display: grid;
+  gap: 8px;
+}
+
+.review-weak-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px 10px;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--card-2);
+  transition:
+    border-color 0.2s var(--ease),
+    background-color 0.2s var(--ease);
+}
+
+.review-weak-item:hover {
+  border-color: var(--line-strong);
+}
+
+.review-weak-item.is-selected {
+  border-color: color-mix(in oklab, var(--terra) 34%, var(--line-strong));
+  background: var(--card);
+}
+
+.review-weak-check {
+  display: grid;
+  place-items: center;
+  padding-top: 2px;
+}
+
+.review-weak-check input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--terra);
+  cursor: pointer;
+}
+
+.review-weak-main {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.review-weak-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  min-width: 0;
+}
+
+.review-tag {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font: 600 11px / 1.35 var(--sans);
+  white-space: nowrap;
+}
+
+.review-tag.is-word {
+  background: var(--sky-soft);
+  color: var(--sky);
+}
+
+.review-tag.is-sentence {
+  background: var(--sage-soft);
+  color: var(--sage-ink);
+}
+
+.review-tag.is-dictation {
+  background: var(--ochre-soft);
+  color: var(--ochre);
+}
+
+.review-tag.is-lang-en,
+.review-tag.is-lang-ja {
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  color: var(--ink-2);
+}
+
+.review-tag.is-mastered {
+  background: var(--sage-soft);
+  color: var(--sage-ink);
+}
+
+.review-weak-label {
+  min-width: 0;
+  font-size: 11.5px;
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+}
+
+.review-weak-front {
+  font: 600 14.5px / 1.45 var(--serif);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.review-weak-back {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.review-weak-meta {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.review-weak-link {
+  align-self: center;
+  white-space: nowrap;
+  font-size: 12.5px;
+}
+
+.review-weak-link svg {
+  flex: none;
+}
+
+/* ---------- 响应式 ---------- */
+
+@media (max-width: 559px) {
+  .mistake-book.review-panel {
+    padding: 16px 14px;
+  }
+
+  .review-mistake-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .review-panel-head .btn {
+    height: 40px;
+    padding: 0 14px;
+  }
+
+  .review-search input {
+    font-size: 16px;
+  }
+
+  .review-weak-item {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 10px;
+  }
+
+  .review-weak-link {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .review-bar-row {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+
+  .review-bar-meta {
+    grid-column: 2;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 480px) {
+  .review-search {
+    flex-basis: 100%;
+  }
+
+  .review-filters .segmented {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .mistake-book.review-panel {
+    padding: 12px;
+  }
+
+  .review-panel-title {
+    font-size: 20px;
+  }
+
+  .review-panel-head .btn {
+    width: 100%;
+  }
+
+  .review-mistake-stats {
+    gap: 8px;
+  }
+
+  .review-mistake-stats > div {
+    padding: 10px;
+  }
+
+  .review-weak-foot {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mistake-book :is(a, button),
+  .mistake-book .review-search,
+  .mistake-book .review-weak-item,
+  .mistake-book .review-bar i {
+    transition: none;
+  }
+}

@@ -3,6 +3,7 @@ import {
   ArrowRight,
   BookMarked,
   BookOpen,
+  BrainCircuit,
   ChevronDown,
   Hammer,
   Languages,
@@ -21,6 +22,7 @@ import type { LangPref } from "./TodayHub";
 import "../styles/daily-plan.css";
 
 const JVOCAB = href({ page: "tool", tool: "jvocab", rest: [], params: {} });
+const REVIEW = href({ page: "review" });
 
 export interface RecommendedLesson {
   lang: "en" | "ja";
@@ -289,7 +291,14 @@ export function DailyPlan({
     <section className="daily-plan" aria-labelledby="daily-plan-title">
       <div className="daily-plan-head">
         <h2 id="daily-plan-title">今日计划</h2>
-        <span>{tasks.length ? `${tasks.length} 项` : "暂无待办"}</span>
+        <div className="daily-plan-head-side">
+          <span>{tasks.length ? `${tasks.length} 项` : "暂无待办"}</span>
+          <a className="daily-plan-review-link" href={REVIEW}>
+            <BrainCircuit size={14} aria-hidden="true" />
+            <span>复习中心</span>
+            <ArrowRight size={12} aria-hidden="true" />
+          </a>
+        </div>
       </div>
       <div className="daily-plan-brief">
         <ReadingGoal lang={lang} />

@@ -14,9 +14,10 @@
 }
 .daily-plan-head {
   display: flex;
-  align-items: baseline;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px 8px;
   margin-bottom: 4px;
 }
 .daily-plan-head h2 {
@@ -24,12 +25,56 @@
   font: 600 clamp(17px, 2.2vw, 20px) / 1.25 var(--serif);
   color: var(--ink);
 }
-.daily-plan-head > span {
+.daily-plan-head-side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px 8px;
+  min-width: 0;
+  margin-left: auto;
+}
+.daily-plan-head-side > span {
   flex: none;
   font: 500 12px / 1.2 var(--sans);
   color: var(--ink-3);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+.daily-plan-review-link {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 10px 0 9px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--terra) 34%, var(--line-strong));
+  background: var(--terra-soft);
+  color: var(--terra-ink);
+  font: 600 12.5px / 1 var(--sans);
+  white-space: nowrap;
+  transition:
+    border-color 0.2s var(--ease),
+    background-color 0.2s,
+    transform 0.25s var(--spring);
+}
+.daily-plan-review-link:hover {
+  border-color: var(--terra);
+  background: color-mix(in oklab, var(--terra-soft) 70%, var(--card));
+}
+.daily-plan-review-link:active {
+  transform: scale(0.97);
+}
+.daily-plan-review-link:focus-visible {
+  outline: 2px solid var(--terra);
+  outline-offset: 2px;
+}
+.daily-plan-review-link svg:last-child {
+  transition: transform 0.25s var(--spring);
+}
+.daily-plan-review-link:hover svg:last-child {
+  transform: translateX(2px);
 }
 .daily-plan-brief {
   display: grid;
@@ -387,5 +432,118 @@
   .daily-plan-overflow > summary svg,
   .daily-plan-more-chevron {
     transition: none;
+  }
+}
+
+/* ---------- 练习页 · 智能复习中心入口 ---------- */
+
+.practice-review-entry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  border-radius: var(--r);
+  border: 1px solid color-mix(in oklab, var(--terra) 32%, var(--line-strong));
+  background: linear-gradient(100deg, var(--terra-soft), var(--card) 68%);
+  box-shadow: var(--shadow-sm);
+  transition:
+    border-color 0.2s var(--ease),
+    transform 0.25s var(--spring),
+    box-shadow 0.25s;
+}
+.practice-review-entry:hover {
+  border-color: var(--terra);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+}
+.practice-review-entry:active {
+  transform: scale(0.995);
+}
+.practice-review-entry:focus-visible {
+  outline: 2px solid var(--terra);
+  outline-offset: 2px;
+}
+.practice-review-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--terra);
+  box-shadow: var(--shadow-sm);
+}
+.practice-review-copy {
+  flex: 1 1 160px;
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.practice-review-copy strong {
+  font: 600 16px / 1.3 var(--serif);
+  color: var(--ink);
+}
+.practice-review-copy small {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+}
+.practice-review-go {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  font: 600 13px / 1 var(--sans);
+  color: var(--terra-ink);
+  white-space: nowrap;
+}
+.practice-review-go svg {
+  transition: transform 0.25s var(--spring);
+}
+.practice-review-entry:hover .practice-review-go svg {
+  transform: translateX(2px);
+}
+
+@media (max-width: 559px) {
+  .daily-plan-review-link {
+    height: 32px;
+  }
+  .practice-review-entry {
+    flex-wrap: wrap;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 359px) {
+  .daily-plan-head-side {
+    gap: 4px 6px;
+  }
+  .daily-plan-review-link {
+    padding: 0 8px 0 7px;
+    font-size: 12px;
+  }
+  .practice-review-go {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .daily-plan-review-link,
+  .daily-plan-review-link svg:last-child,
+  .practice-review-entry,
+  .practice-review-go svg {
+    transition: none;
+  }
+  .practice-review-entry:hover,
+  .practice-review-entry:hover .practice-review-go svg,
+  .daily-plan-review-link:hover svg:last-child {
+    transform: none;
   }
 }

@@ -1,10 +1,11 @@
-import { Delete, Eraser, Headphones, Keyboard, RotateCcw, Type } from "lucide-react";
+import { ArrowRight, BrainCircuit, Delete, Eraser, Headphones, Keyboard, RotateCcw, Type } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { hintOnce } from "../store/hints";
 import { prefetch, useAtlas } from "../atlas/context";
 import type { BookId, Entry } from "../atlas/types";
 import { play, stopAudio } from "../lib/audio";
 import { diffSpelling } from "../lib/diff";
+import { href } from "../lib/router";
 import { cue } from "../lib/sound";
 import { accepts, acceptsSentence } from "../lib/spelling";
 import { hashSeed } from "../lib/text";
@@ -13,6 +14,7 @@ import { store, useStore } from "../store/store";
 import { AmbiencePicker } from "../ui/Ambience";
 import { Illustration } from "../ui/Illustration";
 import { toast } from "../ui/Toast";
+import "../styles/daily-plan.css";
 import "../styles/me-extras.css";
 
 type Mode = "word" | "sentence" | "dictation";
@@ -86,6 +88,18 @@ export function Practice() {
         <h1 className="display">让手，也记住它们。</h1>
         <p className="lede">新概念核心词与例句打字练习，只练拼写与手感，不会改动 FSRS 记忆进度。</p>
       </header>
+      <a className="practice-review-entry" href={href({ page: "review" })}>
+        <span className="practice-review-icon" aria-hidden="true">
+          <BrainCircuit size={20} />
+        </span>
+        <span className="practice-review-copy">
+          <strong>智能复习中心</strong>
+          <small>英语 · 日语 · 词汇 / 难句 / 听写，到期项统一复习</small>
+        </span>
+        <span className="practice-review-go">
+          进入 <ArrowRight size={14} aria-hidden="true" />
+        </span>
+      </a>
       <div className="practice-grid">
         <section className="panel">
           <h3 className="eyebrow">模式</h3>
