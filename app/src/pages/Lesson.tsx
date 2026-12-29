@@ -37,8 +37,12 @@ import type { Atlas, Entry, LessonLine, LessonUnit, WordRef } from "../atlas/typ
 import { diffSpelling, type ExpectedToken, type TypedToken } from "../lib/diff";
 import { LessonReport } from "../course/LessonReport";
 import { useCourseProgress } from "../course/progress";
-import { useLessonAudio, type LoopMode } from "../lib/lessonAudio";
+import { loadCourseIndex, loadCourseLesson, type CourseIndex, type CourseLesson } from "../course/data";
+import { useLessonAudio } from "../lib/classroomAudio";
+import type { LoopMode } from "../lib/lessonAudio";
 import { VolumeControl } from "../ui/VolumeControl";
+import { PlayerPanel } from "../reader/extras/PlayerPanel";
+import { ReadExtrasProvider, useAudioSnapshot, useOptionalExtras, useReadExtras } from "../reader/extras/context";
 import { ALL_ROLES, toggleRole } from "../lib/syntaxFocus";
 import { roleSpans, useLessonRoles } from "../reader/lessonRoles";
 import { JP_ROLE_LABELS, ROLE_ORDER, ROLE_LABELS, type RoleId, type SentenceRoles } from "../reader/types";
@@ -66,12 +70,14 @@ import { lookupWordInAtlas } from "../lib/wordTokens";
 import { lineSenses, LineSensesContext, useBookSenseTags } from "../ui/lineSenses";
 import { InteractiveSentence } from "../ui/WordLookup";
 import "../styles/nce.css";
+import "../styles/lesson-player.css";
 
 type LessonTab = "read" | "vocab" | "notes" | "dictation";
 type ViewMode = "both" | "en" | "zh";
 
 const NO_HIGHLIGHT = "\u0000";
-const DOCK_RATES = [0.75, 0.85, 1, 1.25, 1.5] as const;
+// 与精读播放器 / audioPrefs 的语速档位保持一致。
+const DOCK_RATES = [0.6, 0.8, 1, 1.2, 1.5] as const;
 
 const LOOP_LABELS: Record<LoopMode, string> = { off: "顺序", line: "单句", lesson: "全课" };
 const LOOP_OPTIONS: { mode: LoopMode; label: string; hint: string }[] = [
@@ -427,11 +433,167 @@ function CuratedFallbackNotes({
   );
 }
 
+/* ---------- Listening entries (only rendered inside a ReadExtrasProvider) ---------- */
+
+export function LessonListeningPanel() {
+  const { engine, book, lesson } = useReadExtras();
+  const snap = useAudioSnapshot();
+  const total = engine.sentences.length;
+  const idx = snap.currentId ? engine.positionOf(snap.currentId) : -1;
+  const status = snap.playing
+    ? idx >= 0
+      ? `正在播放 · 第 ${idx + 1}/${total} 句`
+      : "正在播放"
+    : snap.currentId || snap.canResume
+      ? idx >= 0
+        ? `已暂停 · 第 ${idx + 1}/${total} 句`
+        : "已暂停 · 可继续听读"
+      : `共 ${total} 句 · 整课连读 / A-B 循环 / 留白跟读`;
+  return (
+    <section className="nce-listen-bar" aria-label="沉浸听力">
+      <div className="nce-listen-copy">
+        <span className="nce-listen-kicker">
+          <Headphones size={14} aria-hidden="true" /> 沉浸听力
+        </span>
+        <h2 className="nce-listen-title">专业听力播放器</h2>
+        <p className="nce-listen-status">{status}</p>
+      </div>
+      <div className="nce-listen-actions">
+        <PlayerPanel />
+        <a className="btn btn-primary nce-listen-link" href={href({ page: "listen", book: book.id, lesson: lesson.id })}>
+          <Headphones size={16} aria-hidden="true" />
+          <span>进入沉浸听力</span>
+          <ArrowRight size={15} aria-hidden="true" />
+        </a>
+      </div>
+    </section>
+  );
+}
+
+export function LessonListeningBar() {
+  const extras = useOptionalExtras();
+  if (!extras) return null;
+  return <LessonListeningPanel />;
+}
+
+export function LessonDockPlayer() {
+  const extras = useOptionalExtras();
+  if (!extras) return null;
+  return (
+    <div className="nce-dock-player">
+      <PlayerPanel />
+    </div>
+  );
+}
+
 /* ---------- Main Lesson Classroom Page ---------- */
 
+type CourseLoad =
+  | { key: string; status: "loading" }
+  | { key: string; status: "ready"; index: CourseIndex; course: CourseLesson }
+  | { key: string; status: "missing" };
+
 export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }> }) {
-  const atlas = useAtlas();
   const { lesson, error } = useLesson(route.id);
+  const [course, setCourse] = useState<CourseLoad | null>(null);
+  const bookId = lesson?.book;
+  // 课堂编号（如 b3-01）与课程文件课号（如 L01）不同，课程数据一律按 lesson.lessonId 载入。
+  const mappedId = lesson?.lessonId;
+  const courseKey = bookId !== undefined && mappedId ? `${bookId}/${mappedId}` : "";
+
+  useEffect(() => {
+    if (bookId === undefined || !mappedId) return;
+    const key = `${bookId}/${mappedId}`;
+    let alive = true;
+    setCourse((prev) => (prev && prev.key === key && prev.status === "ready" ? prev : { key, status: "loading" }));
+    Promise.all([loadCourseIndex(bookId), loadCourseLesson(bookId, mappedId)])
+      .then(([index, loaded]) => {
+        if (alive) setCourse({ key, status: "ready", index, course: loaded });
+      })
+      .catch(() => {
+        if (alive) setCourse({ key, status: "missing" });
+      });
+    return () => {
+      alive = false;
+    };
+  }, [bookId, mappedId]);
+
+  if (error) {
+    const missingPack = error.startsWith("LESSON_PACK_MISSING:");
+    return (
+      <div className="page nce-lesson-page">
+        <div className="nce-empty">
+          <BookOpen size={32} />
+          <h3>{missingPack ? "未检测到新概念课文资源包" : "课文加载失败"}</h3>
+          <p className="muted">
+            {missingPack
+              ? "公开开源仓库不包含受版权保护的《新概念英语》正文与录音。你可以前往「我的 → 外置资源源」配置自己的 Cloudflare R2 / 静态资源地址，或先学习词光 7,298 词与《现代版走遍美国》口语剧场。"
+              : error}
+          </p>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 10, justifyContent: "center" }}>
+            {missingPack && (
+              <a href={href({ page: "me" })} className="btn btn-primary">
+                配置外置资源源 (R2)
+              </a>
+            )}
+            <a href={href({ page: "spoken" })} className={missingPack ? "btn btn-ghost" : "btn btn-primary"}>
+              {missingPack ? "去口语剧场" : "返回教材目录"}
+            </a>
+            {missingPack && (
+              <a href={href({ page: "books" })} className="btn btn-ghost">
+                返回教材目录
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!lesson) {
+    return (
+      <div className="page nce-lesson-page">
+        <div className="nce-empty">
+          <Loader2 size={28} className="nce-spin" />
+          <p className="muted">正在打开课文教室…</p>
+        </div>
+      </div>
+    );
+  }
+
+  const coursePending = Boolean(mappedId) && (!course || course.key !== courseKey || course.status === "loading");
+  if (coursePending) {
+    return (
+      <div className="page nce-lesson-page">
+        <div className="nce-empty">
+          <Loader2 size={28} className="nce-spin" />
+          <p className="muted">正在准备课堂听力…</p>
+        </div>
+      </div>
+    );
+  }
+
+  const mapped = course && courseKey && course.key === courseKey && course.status === "ready" ? course : null;
+  if (mapped) {
+    return (
+      <ReadExtrasProvider
+        key={courseKey}
+        book={mapped.index.book}
+        index={mapped.index}
+        lesson={mapped.course.lesson}
+        surface="lesson"
+      >
+        <LessonClassroom route={route} lesson={lesson} />
+      </ReadExtrasProvider>
+    );
+  }
+
+  // 课程数据缺失时保留旧课堂回退；无 Provider 时不渲染播放器入口。
+  return <LessonClassroom route={route} lesson={lesson} />;
+}
+
+function LessonClassroom({ route, lesson }: { route: Extract<Route, { page: "lesson" }>; lesson: LessonUnit }) {
+  const atlas = useAtlas();
   const senseTags = useBookSenseTags(lesson?.book);
   const sensesByLine = useMemo(
     () => (senseTags && lesson ? lesson.lines.map((l) => lineSenses(senseTags, l.sid)) : null),
@@ -581,6 +743,9 @@ export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (isTypingTarget(e.target)) return;
+      // 弹窗 / 气泡面板（播放器、学习报告、查词、音量等）打开时不触发背景快捷键。
+      if (document.querySelector('[role="dialog"], .sheet-root')) return;
+      if ((e.key === " " || e.code === "Space") && (e.target instanceof HTMLButtonElement || e.target instanceof HTMLAnchorElement)) return;
       if (e.key === " " || e.code === "Space") {
         e.preventDefault();
         audio.togglePlay();
@@ -682,7 +847,6 @@ export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }
     }
     store.progress((p) => ({ ...p, session }));
     if (settings.sfx) void cue("start");
-    audio.stop();
     go({ page: "learn" });
   };
 
@@ -772,50 +936,6 @@ export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }
     const avg = Math.round(vals.reduce((sum, r) => sum + r.eval.accuracy, 0) / vals.length);
     return { count: vals.length, avg };
   }, [dictResults]);
-
-  // Loading / error states
-  if (error) {
-    const missingPack = error.startsWith("LESSON_PACK_MISSING:");
-    return (
-      <div className="page nce-lesson-page">
-        <div className="nce-empty">
-          <BookOpen size={32} />
-          <h3>{missingPack ? "未检测到新概念课文资源包" : "课文加载失败"}</h3>
-          <p className="muted">
-            {missingPack
-              ? "公开开源仓库不包含受版权保护的《新概念英语》正文与录音。你可以前往「我的 → 外置资源源」配置自己的 Cloudflare R2 / 静态资源地址，或先学习词光 7,298 词与《现代版走遍美国》口语剧场。"
-              : error}
-          </p>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 10, justifyContent: "center" }}>
-            {missingPack && (
-              <a href={href({ page: "me" })} className="btn btn-primary">
-                配置外置资源源 (R2)
-              </a>
-            )}
-            <a href={href({ page: "spoken" })} className={missingPack ? "btn btn-ghost" : "btn btn-primary"}>
-              {missingPack ? "去口语剧场" : "返回教材目录"}
-            </a>
-            {missingPack && (
-              <a href={href({ page: "books" })} className="btn btn-ghost">
-                返回教材目录
-              </a>
-            )}
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (!lesson) {
-    return (
-      <div className="page nce-lesson-page">
-        <div className="nce-empty">
-          <Loader2 size={28} className="nce-spin" />
-          <p className="muted">正在打开课文教室…</p>
-        </div>
-      </div>
-    );
-  }
 
   const totalDuration = audio.duration > 0 ? audio.duration : lesson.duration;
   const progressPct = totalDuration > 0 ? Math.min(100, (audio.currentTime / totalDuration) * 100) : 0;
@@ -1010,6 +1130,7 @@ export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }
       {/* TAB 1: 精读点读 */}
       {tab === "read" && (
         <section className="nce-panel" role="tabpanel" aria-label="精读点读">
+          <LessonListeningBar />
           <div className="nce-read-toolbar">
             <div className="segmented" role="group" aria-label="双语显示模式">
               {(
@@ -1701,7 +1822,7 @@ export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }
       {/* Sticky Bottom Audio Dock (portaled to body so .page entry transform never traps fixed positioning) */}
       {typeof document !== "undefined" &&
         createPortal(
-          <aside className="nce-dock" aria-label="课文音频播放器">
+          <aside className="nce-dock nce-lesson-dock" aria-label="课文音频播放器">
         <div className="nce-dock-inner">
           {/* Transport buttons */}
           <div className="nce-dock-transport">
@@ -1833,6 +1954,7 @@ export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }
                 onClick={() => setLoopMenuOpen((v) => !v)}
                 aria-expanded={loopMenuOpen}
                 aria-haspopup="menu"
+                aria-label={`播放模式：${LOOP_LABELS[audio.loopMode]}`}
                 title={`播放模式：${LOOP_LABELS[audio.loopMode]}（点击选择）`}
               >
                 {audio.loopMode === "line" ? <Repeat1 size={15} /> : <Repeat size={15} />}
@@ -1877,6 +1999,8 @@ export function LessonPage({ route }: { route: Extract<Route, { page: "lesson" }
               <Mic size={15} />
               <span className="nce-dock-pill-label">跟读</span>
             </button>
+
+            <LessonDockPlayer />
           </div>
         </div>
       </aside>,

@@ -1,6 +1,7 @@
 // 课文听读工具栏（连读整课 / 继续 / 停止 / 下一句 + 播放设置 + 播放器入口）与底部迷你播放器。
 import { Gauge, Headphones, ListMusic, Mic, Pause, Play, Radio, Repeat, Settings2, SkipBack, SkipForward, Square } from "lucide-react";
 import { useEffect, useRef } from "react";
+import { href } from "../../lib/router";
 import { styleNote, type AudioPrefs } from "./audioPrefs";
 import { useAudioSnapshot, useReadExtras } from "./context";
 import { readPosition } from "./listeningPosition";
@@ -23,6 +24,7 @@ export function SentenceAudioBar() {
   const playlist = usePlaylist(book.id);
   const ja = book.lang === "ja";
   const p = s.prefs;
+  const listenHref = href({ page: "listen", book: book.id, lesson: lesson.id });
   const playerSlot = useRef<HTMLDivElement>(null);
   const saved = readPosition(book.id, lesson.id);
   const range = s.range;
@@ -125,6 +127,10 @@ export function SentenceAudioBar() {
         )}
         <div className="rd-audio-player" ref={playerSlot}>
           <PlayerPanel />
+          <a className="player-listen-shortcut" href={listenHref} aria-label="进入沉浸听力页" title="进入沉浸听力页">
+            <Headphones size={15} aria-hidden="true" />
+            <span className="player-listen-shortcut-label">沉浸听力</span>
+          </a>
         </div>
         <details className="rd-audio-settings">
           <summary>

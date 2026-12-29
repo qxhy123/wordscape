@@ -232,6 +232,45 @@ export abstract class EngineCore {
       savePosition(this.book.id, this.lesson.id, { id: sid, offset: target, mode: this.resume?.mode ?? this.snap.mode });
     }
   }
+  /**
+   * 暂停时设置断点（如拖动整课进度条）：更新 resume、持久化、current 与快照。
+   * 不启播、不触碰音频元素或其他音源，保留当前循环模式与 A-B 范围。
+   */
+  setPausedPosition(pos: number, offset = 0): boolean {
+    if (this.snap.playing || !Number.isFinite(pos)) return false;
+    const p = Math.max(0, Math.min(this.sentences.length - 1, Math.trunc(pos)));
+    const s = this.sentences[p];
+    if (!s) return false;
+    const raw = Number(offset);
+    let off = Number.isFinite(raw) && raw > 0 ? raw : 0;
+    const total = this.entryDuration(s.id);
+    if (total > 0) off = Math.min(off, total);
+    const mode = this.resume?.mode ?? this.snap.mode;
+    const loop = this.resume?.loop ?? this.snap.loop;
+    const range = this.resume?.range ?? this.snap.range;
+    this.current = p;
+    this.resume = {
+      position: p,
+      mode,
+      loop,
+      offset: off,
+      range: range ? { ...range } : null,
+    };
+    savePosition(this.book.id, this.lesson.id, { id: s.id, offset: off, mode });
+    this.set({
+      currentId: s.id,
+      playingId: null,
+      playing: false,
+      mode,
+      loop,
+      loopSentenceId: loop === "sentence" ? s.id : this.snap.loopSentenceId,
+      range: range ? { ...range } : null,
+      canResume: true,
+      resumeId: s.id,
+      nextId: this.idAt(this.nextSpoken(p + 1)),
+    });
+    return true;
+  }
 
   // ---- 断点 ----
   protected persistPosition(pos: number, offset = 0) {

@@ -1,0 +1,258 @@
+/* 全局迷你播放器：固定紧凑条，避开底部导航、课堂听读 dock 与安全区，兼容 320px 和深浅色。 */
+
+.gp-bar {
+  position: fixed;
+  z-index: 45;
+  left: 50%;
+  bottom: calc(var(--tab, 0px) + 12px);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(560px, calc(100vw - 24px));
+  min-width: 0;
+  padding: 7px 8px 7px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--card) 94%, transparent);
+  backdrop-filter: saturate(1.4) blur(16px);
+  -webkit-backdrop-filter: saturate(1.4) blur(16px);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  font-family: var(--sans);
+  animation: gp-in 0.26s var(--ease) both;
+}
+
+@keyframes gp-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.gp-meta {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+  overflow: hidden;
+}
+
+.gp-title {
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.gp-sub {
+  overflow: hidden;
+  color: var(--ink-3);
+  font-size: 11px;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.gp-sub b {
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+.gp-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+}
+
+.gp-btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  line-height: 1;
+  text-decoration: none;
+  transition: background-color 0.18s, border-color 0.18s, color 0.18s, transform 0.2s var(--spring);
+}
+
+.gp-btn svg {
+  flex: none;
+}
+
+.gp-btn:hover {
+  border-color: var(--line);
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.gp-btn:active {
+  transform: scale(0.95);
+}
+
+.gp-btn:focus-visible {
+  outline: 2px solid var(--terra);
+  outline-offset: 2px;
+}
+
+.gp-play {
+  width: 36px;
+  height: 36px;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: var(--shadow-sm);
+}
+
+.gp-play:hover {
+  border-color: var(--terra);
+  background: var(--terra);
+  color: var(--card);
+}
+
+.gp-listen {
+  gap: 5px;
+  width: auto;
+  padding: 0 10px 0 9px;
+  border-color: var(--line-strong);
+  background: var(--card);
+  color: var(--terra-ink);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.gp-listen:hover {
+  border-color: var(--terra);
+  background: var(--terra-soft);
+  color: var(--terra-ink);
+}
+
+.gp-close:hover {
+  color: var(--terra-ink);
+}
+
+/* 为固定迷你条留出页面底部空间，避免遮挡正文与页脚。 */
+body.gp-has-mini .app {
+  padding-bottom: calc(var(--tab, 0px) + 76px);
+}
+
+.app.is-focus .gp-bar {
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+}
+
+body.gp-has-mini .app.is-focus {
+  padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+}
+
+/* 其他课堂页固定 dock 上方：不遮挡课堂听读条。 */
+body:has(.nce-dock) .gp-bar {
+  bottom: calc(var(--tab, 0px) + 132px);
+}
+
+body.gp-has-mini:has(.nce-dock) .app {
+  padding-bottom: calc(var(--tab, 0px) + 196px);
+}
+
+@media (min-width: 760px) {
+  .gp-bar,
+  .app.is-focus .gp-bar {
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+  body.gp-has-mini .app,
+  body.gp-has-mini .app.is-focus {
+    padding-bottom: 80px;
+  }
+  body:has(.nce-dock) .gp-bar {
+    bottom: 92px;
+  }
+  body.gp-has-mini:has(.nce-dock) .app {
+    padding-bottom: 156px;
+  }
+}
+
+@media (max-width: 420px) {
+  .gp-bar {
+    gap: 6px;
+    width: calc(100vw - 16px);
+    padding: 6px 6px 6px 11px;
+  }
+  .gp-title {
+    font-size: 12px;
+  }
+  .gp-sub {
+    font-size: 10.5px;
+  }
+  .gp-book {
+    display: none;
+  }
+  .gp-actions {
+    gap: 2px;
+  }
+  .gp-btn {
+    width: 32px;
+    height: 32px;
+  }
+  .gp-play {
+    width: 34px;
+    height: 34px;
+  }
+  .gp-listen {
+    width: 32px;
+    padding: 0;
+  }
+  .gp-listen-label {
+    display: none;
+  }
+}
+
+@media (max-width: 340px) {
+  .gp-bar {
+    gap: 4px;
+    width: calc(100vw - 12px);
+    padding: 5px 5px 5px 10px;
+  }
+  .gp-btn {
+    width: 30px;
+    height: 30px;
+  }
+  .gp-play {
+    width: 32px;
+    height: 32px;
+  }
+  .gp-listen {
+    width: 30px;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .gp-bar {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gp-bar {
+    animation: none;
+  }
+  .gp-btn {
+    transition: none;
+  }
+}

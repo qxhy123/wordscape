@@ -1,5 +1,6 @@
 // 系统媒体控件（锁屏 / 耳机 / 通知栏）：把逐句听读引擎接到 Media Session API，复用引擎写入的元数据。
 import { useEffect } from "react";
+import { sentenceText } from "../../course/data";
 import type { SentenceAudioEngine } from "./audioEngine";
 
 const ACTIONS = ["play", "pause", "stop", "previoustrack", "nexttrack", "seekto", "seekforward", "seekbackward"] as const;
@@ -41,6 +42,23 @@ function clearPosition(ms: MediaSession) {
   }
 }
 
+/** 按引擎快照恢复当前句元数据（格式同引擎 mark）；内容未变时不重建 MediaMetadata。 */
+function syncMetadata(ms: MediaSession, engine: SentenceAudioEngine, sid: string | null): void {
+  if (!sid || typeof MediaMetadata === "undefined") return;
+  const s = engine.sentences.find((x) => x.id === sid);
+  if (!s) return;
+  const title = sentenceText(s);
+  const artist = `${engine.lesson.id} · ${engine.lesson.title}`;
+  const album = engine.book.title;
+  try {
+    const cur = ms.metadata;
+    if (cur && cur.title === title && cur.artist === artist && cur.album === album) return;
+    ms.metadata = new MediaMetadata({ title, artist, album });
+  } catch {
+    // ignore
+  }
+}
+
 export function useMediaControls(engine: SentenceAudioEngine, videoOpen: boolean): void {
   // 卸载或换引擎：只释放仍由自己持有的控件/元数据，避免覆盖新实例或视频接管后的状态。
   useEffect(() => {
@@ -77,6 +95,7 @@ export function useMediaControls(engine: SentenceAudioEngine, videoOpen: boolean
       if (owner !== mine) return;
       const s = engine.getSnapshot();
       setPlaybackState(ms, s.playing ? "playing" : s.resumeId || s.canResume ? "paused" : "none");
+      syncMetadata(ms, engine, s.playingId ?? s.currentId ?? s.resumeId);
       const total = s.currentId ? engine.duration() : 0;
       if (Number.isFinite(total) && total > 0) {
         const t = engine.time();

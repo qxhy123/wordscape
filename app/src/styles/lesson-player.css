@@ -1,0 +1,209 @@
+/* 课堂页：主阅读区沉浸听力入口与底部 dock 播放器入口。 */
+
+.nce-listen-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  min-width: 0;
+  margin: 0 0 16px;
+  padding: 16px 18px;
+  border-radius: var(--r-lg);
+  border: 1px solid color-mix(in oklab, var(--terra) 32%, var(--line-strong));
+  background: linear-gradient(
+    120deg,
+    color-mix(in oklab, var(--terra) 9%, var(--card)) 0%,
+    color-mix(in oklab, var(--sky) 9%, var(--card)) 100%
+  );
+  box-shadow: var(--shadow-sm);
+}
+.nce-listen-copy {
+  display: grid;
+  gap: 4px;
+  flex: 1 1 220px;
+  min-width: 0;
+}
+.nce-listen-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--terra-ink);
+}
+.nce-listen-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(18px, 2.6vw, 22px);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.nce-listen-status {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+.nce-listen-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.nce-listen-actions .player-open {
+  flex: none;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 13.5px;
+}
+.nce-listen-actions .player-open svg {
+  color: var(--terra);
+}
+.nce-listen-actions .player-open:hover svg {
+  color: var(--terra-ink);
+}
+.nce-listen-link {
+  flex: none;
+  height: 38px;
+  padding: 0 14px;
+  font-size: 13.5px;
+}
+.nce-listen-link svg {
+  flex: none;
+}
+.nce-listen-actions .player-open:focus-visible,
+.nce-listen-link:focus-visible {
+  outline: 2px solid var(--terra);
+  outline-offset: 2px;
+}
+
+/* 底部 dock 的播放器入口：沿用 dock 胶囊尺寸，避免挤占进度条。 */
+.nce-dock-player {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  min-width: 0;
+}
+.nce-dock-player .player-open {
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink-2);
+  font: 600 12.5px/1 var(--sans);
+  box-shadow: none;
+}
+.nce-dock-player .player-open svg {
+  width: 15px;
+  height: 15px;
+  color: var(--terra);
+}
+.nce-dock-player .player-open:hover {
+  border-color: var(--ink-4);
+  background: var(--card);
+  color: var(--ink);
+}
+.nce-dock-player .player-open:focus-visible {
+  outline: 2px solid var(--terra);
+  outline-offset: 2px;
+}
+
+@media (max-width: 759px) {
+  /* 小屏目录与上/下课导航可换行，避免步骤按钮溢出视口。 */
+  .nce-lesson-nav {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+  .nce-lesson-step {
+    flex-wrap: wrap;
+    margin-left: auto;
+    min-width: 0;
+    max-width: 100%;
+  }
+  /* 底栏控件可换行，给播放器入口留出空间且不遮挡内容。 */
+  .page.nce-lesson-page {
+    padding-bottom: calc(var(--tab) + 196px);
+  }
+  .nce-lesson-dock .nce-dock-controls {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 8px;
+  }
+  .nce-lesson-dock .vol-popover {
+    left: 0;
+    right: auto;
+  }
+  .nce-listen-bar {
+    padding: 14px;
+  }
+  .nce-listen-actions {
+    width: 100%;
+  }
+  .nce-listen-actions .player-open,
+  .nce-listen-link {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 420px) {
+  .nce-lesson-dock .nce-dock-pill {
+    padding: 0 9px;
+  }
+  .nce-dock-player .player-open {
+    gap: 4px;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+  .nce-listen-bar {
+    gap: 10px;
+    padding: 12px;
+  }
+  .nce-listen-actions .player-open,
+  .nce-listen-link {
+    height: 36px;
+    padding: 0 12px;
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 360px) {
+  .nce-dock.nce-lesson-dock {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .nce-lesson-dock .nce-dock-controls {
+    gap: 2px 4px;
+  }
+  .nce-lesson-dock .nce-dock-pill {
+    padding: 0 8px;
+    font-size: 11.5px;
+  }
+  .nce-lesson-dock .nce-dock-pill svg {
+    width: 14px;
+    height: 14px;
+  }
+  .nce-dock-player .player-open {
+    gap: 3px;
+    padding: 0 8px;
+    font-size: 11.5px;
+  }
+  .nce-dock-player .player-open svg {
+    width: 14px;
+    height: 14px;
+  }
+  .nce-listen-actions .player-open,
+  .nce-listen-link {
+    flex: 1 1 100%;
+  }
+  /* 极窄屏若底栏换行，全局迷你条继续让位于课堂 dock。 */
+  body:has(.nce-dock.nce-lesson-dock) .gp-bar {
+    bottom: calc(var(--tab) + 232px);
+  }
+}

@@ -1,6 +1,7 @@
 // 英日精读专业听力播放器：Sheet 内完成逐句精听、句内拖动、A-B 循环与播放列表切换。
 // 播放状态全部来自共享音频引擎；面板只订阅与展示，打开/关闭不打断正在播放的音频。
 import {
+  ArrowRight,
   Eye,
   EyeOff,
   Headphones,
@@ -15,6 +16,7 @@ import {
 import {
   useCallback,
   useEffect,
+  useId,
   useMemo,
   useRef,
   useState,
@@ -22,6 +24,7 @@ import {
   type KeyboardEvent,
 } from "react";
 import { sentenceText, type RawSentence } from "../../course/data";
+import { href, useLocation } from "../../lib/router";
 import { Sheet } from "../../ui/Sheet";
 import type { AudioPrefs } from "./audioPrefs";
 import { useAudioSnapshot, useReadExtras } from "./context";
@@ -44,6 +47,14 @@ const shortText = (text: string, max = 16) => (text.length > max ? `${text.slice
 export function PlayerPanel() {
   const { engine, book, lesson, blind } = useReadExtras();
   const s = useAudioSnapshot();
+  const route = useLocation().route;
+  const uid = useId();
+  const tabListenId = `${uid}-tab-listen`;
+  const tabPlaylistId = `${uid}-tab-playlist`;
+  const panelListenId = `${uid}-panel-listen`;
+  const panelPlaylistId = `${uid}-panel-playlist`;
+  const listenHref = href({ page: "listen", book: book.id, lesson: lesson.id });
+  const showListenLink = route.page !== "listen";
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState<Tab>("listen");
   const [showMeaning, setShowMeaning] = useState(false);
@@ -130,7 +141,8 @@ export function PlayerPanel() {
     e.preventDefault();
     const next: Tab = tab === "listen" ? "playlist" : "listen";
     setTab(next);
-    requestAnimationFrame(() => document.getElementById(next === "listen" ? "player-tab-listen" : "player-tab-playlist")?.focus());
+    const nextId = next === "listen" ? tabListenId : tabPlaylistId;
+    requestAnimationFrame(() => document.getElementById(nextId)?.focus());
   };
 
   const pos = resumeId ? engine.positionOf(resumeId) : -1;
@@ -183,6 +195,19 @@ export function PlayerPanel() {
       </button>
 
       <Sheet open={open} onClose={close} label="听力播放器" className="player-sheet">
+        {showListenLink && (
+          <a
+            className="player-listen-link"
+            href={listenHref}
+            aria-label="进入沉浸听力页"
+            title="进入沉浸听力页"
+            onClick={close}
+          >
+            <Headphones size={14} aria-hidden="true" />
+            <span>沉浸听力</span>
+            <ArrowRight size={13} className="player-listen-arrow" aria-hidden="true" />
+          </a>
+        )}
         <header className="player-head">
           <div className="player-head-main">
             <p className="player-eyebrow">
@@ -219,9 +244,9 @@ export function PlayerPanel() {
           <button
             type="button"
             role="tab"
-            id="player-tab-listen"
+            id={tabListenId}
             aria-selected={tab === "listen"}
-            aria-controls="player-panel-listen"
+            aria-controls={panelListenId}
             tabIndex={tab === "listen" ? 0 : -1}
             className={`player-tab${tab === "listen" ? " is-on" : ""}`}
             onClick={() => setTab("listen")}
@@ -231,9 +256,9 @@ export function PlayerPanel() {
           <button
             type="button"
             role="tab"
-            id="player-tab-playlist"
+            id={tabPlaylistId}
             aria-selected={tab === "playlist"}
-            aria-controls="player-panel-playlist"
+            aria-controls={panelPlaylistId}
             tabIndex={tab === "playlist" ? 0 : -1}
             className={`player-tab${tab === "playlist" ? " is-on" : ""}`}
             onClick={() => setTab("playlist")}
@@ -243,7 +268,7 @@ export function PlayerPanel() {
         </div>
 
         {tab === "listen" ? (
-          <div className="player-view" role="tabpanel" id="player-panel-listen" aria-labelledby="player-tab-listen">
+          <div className="player-view" role="tabpanel" id={panelListenId} aria-labelledby={tabListenId}>
             <section className="player-now" aria-label="当前句">
               <div className="player-now-top">
                 <span className="player-now-meta">
@@ -463,8 +488,8 @@ export function PlayerPanel() {
           <div
             className="player-view player-playlist"
             role="tabpanel"
-            id="player-panel-playlist"
-            aria-labelledby="player-tab-playlist"
+            id={panelPlaylistId}
+            aria-labelledby={tabPlaylistId}
           >
             <PlaylistEditor />
           </div>

@@ -1,4 +1,5 @@
 import { APP_EN, APP_NAME } from "../config";
+import { pauseCourseAudio } from "../reader/extras/playback";
 import { bindElementVolume } from "./audioVolume";
 import { duck } from "./sound";
 
@@ -252,6 +253,7 @@ export async function play(
   rate = 1,
   meta?: MediaMeta,
 ) {
+  pauseCourseAudio();
   if (activePlaylist?.getState().playing) {
     activePlaylist.pause();
   }
@@ -445,6 +447,7 @@ export class AudioPlaylist {
     const track = this.state.tracks[this.state.index];
     if (!track) return;
 
+    pauseCourseAudio();
     if (
       activePlaylist &&
       activePlaylist !== this &&
@@ -562,6 +565,7 @@ export class AudioPlaylist {
     ) {
       activePlaylist.pause();
     }
+    pauseCourseAudio();
     activePlaylist = this;
     stopSingleShot();
 
